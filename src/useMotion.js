@@ -9,8 +9,20 @@ export function useMotion(root, route, ready = true) {
   media.add('(prefers-reduced-motion: no-preference)', () => {
    const ctx = gsap.context(() => {
     gsap.from('.hero > *', {y:28, autoAlpha:0, stagger:.12, duration:1, ease:'power3.out', clearProps:'all'});
-    gsap.utils.toArray('.reveal, .about-text-column, .artifact-display, .events-heading').forEach(el => {
+    const staggerGroups = '.crew-grid, .chapter-list, .faq-list, .mission-strip, .section-intro';
+    gsap.utils.toArray('.reveal, .events-heading').filter(el => !el.parentElement.closest(staggerGroups)).forEach(el => {
      gsap.fromTo(el,{y:35,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,ease:'power2.out',clearProps:'all',scrollTrigger:{trigger:el,start:'top 94%',once:true}});
+    });
+    const origin = root.current.querySelector('.about-text-column');
+    if (origin) {
+     const sequence = origin.querySelectorAll(':scope > .archive-eyebrow, .origin-title-line, :scope > .about-lead, :scope > .about-description, :scope > .about-primary-btn');
+     gsap.fromTo(sequence,{y:28,autoAlpha:0},{y:0,autoAlpha:1,stagger:.16,duration:.8,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:origin,start:'top 88%',once:true}});
+    }
+    gsap.utils.toArray(staggerGroups).forEach(group => {
+     gsap.fromTo([...group.children],{y:24,autoAlpha:0},{y:0,autoAlpha:1,stagger:.18,duration:.75,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:group,start:'top 91%',once:true}});
+    });
+    gsap.utils.toArray('.artifact-display').forEach(el => {
+     gsap.fromTo(el,{y:30,autoAlpha:0,scale:.94},{y:0,autoAlpha:1,scale:1,duration:1.2,delay:.3,ease:'power3.out',clearProps:'all',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
     });
     gsap.utils.toArray('.timeline-path').forEach(path => {
      const length=path.getTotalLength();

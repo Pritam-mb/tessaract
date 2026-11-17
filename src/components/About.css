@@ -26,6 +26,11 @@
 @media(max-width:760px){.origin-background{object-position:62% center}.origin-shade{background:linear-gradient(180deg,#070e12bf 0%,#070e1273 45%,#070e1226 68%,#080c0eeb 100%),linear-gradient(90deg,#080c0e66,transparent 85%)}}
 
 /* Stage the unframed artifact above the photographed pedestal. */
-.about-section .artifact-display{border:0;background:none;padding:0;position:relative;left:-8vw;top:20px;max-width:none}
+.about-section .artifact-display{border:0;background:none;padding:0;position:relative;left:-8vw;top:-5px;max-width:none}
 @media(min-width:1600px){.about-section .artifact-display{left:-7vw}}
-@media(max-width:760px){.about-section .artifact-display{left:0;top:-20px;max-width:520px}}
+@media(max-width:760px){.about-section .artifact-display{left:0;top:-40px;max-width:520px}}
+
+.origin-title-line{display:block}
+.tesseract-light-spill{inset:-7%;background:radial-gradient(ellipse,#b2f9ff80 0%,#42d8ff55 18%,#129cf333 39%,#087ac312 58%,transparent 73%);filter:blur(22px)}
+.tesseract-3d-stage:before{content:'';position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#67e5ff55;filter:blur(35px);pointer-events:none;z-index:0}
+.tesseract-3d-stage:after{content:'';position:absolute;left:25%;bottom:9%;width:50%;height:10%;border-radius:50%;background:radial-gradient(ellipse,#88eaff66,#169fff22 50%,transparent 75%);filter:blur(14px);pointer-events:none;z-index:0}

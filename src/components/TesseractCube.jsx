@@ -74,7 +74,7 @@ export default function TesseractCube() {
           float core = exp(-length((uv - .5) * vec2(1.0, .85)) * 5.0);
           float pulse = .5 + .5 * sin(time * .65 + uv.y * 2.0);
           crystal *= .94 + .06 * pulse;
-          crystal += vec3(.045, .14, .18) * core * (.7 + .3 * pulse);
+          crystal += vec3(.06, .20, .26) * core * (.7 + .3 * pulse);
           // Thin icy seams, rather than a neon wireframe.
           float edge = min(min(uv.x, 1.0-uv.x), min(uv.y, 1.0-uv.y));
           crystal = mix(crystal * 1.05, crystal, smoothstep(.0,.035,edge));
@@ -88,13 +88,13 @@ export default function TesseractCube() {
     artifact.add(new THREE.Mesh(geometry, material));
 
     // A soft optical bloom sits behind the solid crystal, never over its detail.
-    const glowGeometry = new THREE.PlaneGeometry(8.4, 8.4);
+    const glowGeometry = new THREE.PlaneGeometry(9.2, 9.2);
     const glowMaterial = new THREE.ShaderMaterial({
       uniforms: { time: uniforms.time },
       transparent: true, depthWrite: false,
       blending: THREE.AdditiveBlending,
       vertexShader: `varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-      fragmentShader: `uniform float time; varying vec2 vUv; void main(){float d=length(vUv-.5);float pulse=.85+.15*sin(time*1.4);float a=exp(-d*d*18.)*.78*pulse*(1.0-smoothstep(.22,.5,d));gl_FragColor=vec4(.04,.65,1.,a);}`,
+      fragmentShader: `uniform float time; varying vec2 vUv; void main(){float d=length(vUv-.5);float pulse=.85+.15*sin(time*1.4);float a=exp(-d*d*18.)*.95*pulse*(1.0-smoothstep(.22,.5,d));gl_FragColor=vec4(.08,.78,1.,a);}`,
     });
     const glow = new THREE.Mesh(glowGeometry, glowMaterial);
     glow.position.z = -1.8;

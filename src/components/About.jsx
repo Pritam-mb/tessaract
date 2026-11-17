@@ -10,7 +10,7 @@ export default function About() {
   <div className="about-content">
    <div className="about-text-column">
     <p className="archive-eyebrow">01 / THE ORIGIN</p>
-    <h2 className="about-title">ONE CUBE.<br/>INFINITE<br/><em>CONSEQUENCES.</em></h2>
+    <h2 className="about-title"><span className="origin-title-line">ONE CUBE.</span><span className="origin-title-line">INFINITE</span><em className="origin-title-line">CONSEQUENCES.</em></h2>
     <p className="about-lead">The Tesseract is missing.<br/>And every timeline is a suspect.</p>
     <p className="about-description">It began with Loki. A stolen cube. A broken timeline. Now the Tesseract is lost somewhere in the multiverse, and the TVA has forbidden anyone from crossing its branches.</p>
     <p className="about-description">At GNIT’s Tesseract 2.0, you are the variant they didn’t account for. Enter five realities, prove yourself across 25 events, and earn the stones that can bring the artifact home.</p>
