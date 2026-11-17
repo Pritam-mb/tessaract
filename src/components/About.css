@@ -14,3 +14,18 @@
 @keyframes tesseract-bloom{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:.95;transform:scale(1.06)}}
 @media(max-width:760px){.tesseract-3d-stage{height:330px}}
 @media(prefers-reduced-motion:reduce){.tesseract-light-spill{animation:none}}
+
+/* Original PNG is served unchanged; shading is separate from the image. */
+.about-section{isolation:isolate}
+.origin-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:-3;pointer-events:none}
+.origin-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#060d11d9 0%,#070e128c 44%,#0710191a 78%),linear-gradient(0deg,#080c0ef2,transparent 25%,transparent 80%,#080c0e99)}
+.about-section .about-description{color:#bdc7c9;text-shadow:0 1px 8px #0008}
+.about-section .about-lead{text-shadow:0 2px 15px #0009}
+.about-section .artifact-display{background:radial-gradient(ellipse,#123c5129,transparent 70%);border-color:#9edcf521}
+.about-section .mission-strip{background:linear-gradient(90deg,#080c0e99,#080c0e44);padding-inline:15px}
+@media(max-width:760px){.origin-background{object-position:62% center}.origin-shade{background:linear-gradient(180deg,#070e12bf 0%,#070e1273 45%,#070e1226 68%,#080c0eeb 100%),linear-gradient(90deg,#080c0e66,transparent 85%)}}
+
+/* Stage the unframed artifact above the photographed pedestal. */
+.about-section .artifact-display{border:0;background:none;padding:0;position:relative;left:-8vw;top:20px;max-width:none}
+@media(min-width:1600px){.about-section .artifact-display{left:-7vw}}
+@media(max-width:760px){.about-section .artifact-display{left:0;top:-20px;max-width:520px}}

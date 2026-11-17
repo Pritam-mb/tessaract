@@ -12,6 +12,9 @@ with sync_playwright() as p:
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
     page.goto('http://127.0.0.1:5173', wait_until='networkidle')
+    page.locator('.loki-preloader').wait_for(state='detached', timeout=10000)
+    assert page.locator('.App').get_attribute('inert') is None
+    assert page.locator('.origin-background').evaluate('(image) => image.complete && image.naturalWidth > 1000')
     page.locator('video').evaluate('(video) => video.pause()')
     print('Home loaded', flush=True)
     page.locator('#about').scroll_into_view_if_needed()
@@ -43,6 +46,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='MY MISSION',exact=False).click()
     assert page.locator('.event-card').count()==1
     page.reload(wait_until='networkidle')
+    page.locator('.loki-preloader').wait_for(state='detached', timeout=10000)
     page.get_by_role('button',name='MY MISSION',exact=False).click()
     assert page.locator('.event-card').count()==1, 'Shortlist did not survive reload'
     page.get_by_role('button',name='MY MISSION',exact=False).click()
@@ -59,6 +63,7 @@ with sync_playwright() as p:
     assert page.locator('details[open]').count()==1
     page.set_viewport_size({'width':390,'height':844})
     page.goto('http://127.0.0.1:5173/#home', wait_until='networkidle')
+    page.locator('.loki-preloader').wait_for(state='detached', timeout=10000)
     page.wait_for_timeout(1000)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile horizontal overflow'
     page.get_by_role('button',name='MENU').click()
@@ -70,6 +75,7 @@ with sync_playwright() as p:
     print('Mobile passed', flush=True)
     page.emulate_media(reduced_motion='reduce')
     page.reload(wait_until='networkidle')
+    page.locator('.loki-preloader').wait_for(state='detached', timeout=10000)
     assert page.locator('.events-heading').is_visible()
     print(json.dumps({'checks':'desktop, mobile, cube drag, stone filter, search, modal, shortlist, persistence, empty state, FAQ, navigation, reduced motion','browser_errors':errors},indent=2))
     browser.close()

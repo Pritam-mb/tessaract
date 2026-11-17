@@ -2,8 +2,9 @@ import { useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
-export function useMotion(root, route) {
+export function useMotion(root, route, ready = true) {
  useLayoutEffect(() => {
+  if (!ready) return;
   const media = gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)', () => {
    const ctx = gsap.context(() => {
@@ -20,5 +21,5 @@ export function useMotion(root, route) {
   });
   ScrollTrigger.refresh();
   return () => media.revert();
- },[route,root]);
+ },[route,root,ready]);
 }

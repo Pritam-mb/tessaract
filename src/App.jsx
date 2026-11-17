@@ -1,13 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Home from './components/Home';
 import About from './components/About';
 import Events from './components/Events';
 import Navigation from './components/Navigation';
+import Preloader from './components/Preloader';
 import FestivalSections, { FestivalFooter } from './components/FestivalSections';
 import { useMotion } from './useMotion';
 import './index.css';
 import './festival.css';
 export default function App() {
+ const [loading,setLoading] = useState(true);
+ const finishLoading = useCallback(() => setLoading(false),[]);
  const [eventPage,setEventPage] = useState(location.hash.startsWith('#/events'));
  const root = useRef(null);
  useEffect(() => {
@@ -23,11 +26,11 @@ export default function App() {
   navigate(); window.addEventListener('hashchange',navigate);
   return () => window.removeEventListener('hashchange',navigate);
  },[]);
- useMotion(root,eventPage);
- return <div className="App" ref={root}>
+ useMotion(root,eventPage,!loading);
+ return <>{loading && <Preloader onComplete={finishLoading}/>}<div className="App" ref={root} inert={loading ? '' : undefined} aria-hidden={loading ? true : undefined} aria-busy={loading}>
   <a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus();}}>Skip to content</a>
   <Navigation eventPage={eventPage}/>
   <main id="main-content" tabIndex={-1}>{eventPage ? <Events key="explorer" standalone/> : <><Home/><About/><Events key="home-events"/><FestivalSections/></>}</main>
   <FestivalFooter/>
- </div>;
+ </div></>;
 }
