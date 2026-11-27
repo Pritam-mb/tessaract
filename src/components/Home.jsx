@@ -1,7 +1,8 @@
 import React, { useRef, useEffect } from "react";
 import "./Home.css";
-import bgVideo from "../../assets/gemini_generated_video_2bb1638e.mp4";
 import bgPoster from "../../assets/Tesseract 4.0_ Timelines in Haze.png";
+
+const bgVideo = "/assets/gemini_generated_video_2bb1638e.mp4";
 
 const Home = () => {
   const videoRef = useRef(null);
