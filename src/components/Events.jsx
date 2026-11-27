@@ -9,15 +9,91 @@ const SUBTITLES = {
   time: 'LOGIC & CHALLENGE',
   reality: 'DESIGN & BUILD',
   power: 'ROBOTICS & HARDWARE',
-  mind: 'IDEAS & INNOVATION',
+  mind: 'ARENA & INNOVATION',
 };
 
 const PORTAL_LAYOUT = [
-  { id: 'space', pos: 'portal-left-top', stream: 'M 498 345 C 405 320, 300 288, 175 215', sub: 'M 330 296 C 280 260, 225 268, 130 295' },
-  { id: 'reality', pos: 'portal-left-bottom', stream: 'M 496 365 C 395 375, 290 408, 150 432', sub: 'M 310 388 C 250 415, 210 448, 120 478' },
-  { id: 'time', pos: 'portal-right-top', stream: 'M 505 342 C 598 310, 705 262, 835 198', sub: 'M 665 282 C 725 258, 790 250, 885 218' },
-  { id: 'power', pos: 'portal-right-mid', stream: 'M 508 358 C 618 342, 735 348, 865 320', sub: 'M 695 346 C 770 368, 835 385, 925 368' },
-  { id: 'mind', pos: 'portal-right-bottom', stream: 'M 504 374 C 588 415, 675 445, 765 448', sub: 'M 635 426 C 690 456, 755 478, 845 485' },
+  {
+    id: 'space',
+    pos: 'portal-left-top',
+    stream: 'M 500 345 C 415 322, 315 278, 175 215',
+    forks: [
+      'M 382 308 C 338 258, 286 210, 215 162',
+      'M 326 286 C 288 265, 248 272, 185 288',
+      'M 262 254 C 218 228, 165 218, 92 192',
+      'M 218 234 C 175 188, 128 158, 52 138',
+      'M 288 266 C 258 212, 232 170, 176 128',
+    ],
+    twigs: [
+      'M 302 224 C 272 186, 245 156, 202 126',
+      'M 185 206 C 144 196, 102 204, 48 222',
+    ],
+    junctions: [[382, 308], [326, 286], [262, 254], [175, 215]],
+  },
+  {
+    id: 'reality',
+    pos: 'portal-left-bottom',
+    stream: 'M 500 362 C 405 376, 300 404, 150 432',
+    forks: [
+      'M 398 378 C 344 412, 284 446, 205 492',
+      'M 332 394 C 282 372, 232 365, 162 356',
+      'M 255 412 C 198 440, 140 468, 58 508',
+      'M 196 424 C 138 416, 88 402, 22 390',
+    ],
+    twigs: [
+      'M 308 426 C 276 462, 246 492, 198 525',
+      'M 162 456 C 118 476, 78 490, 26 518',
+    ],
+    junctions: [[398, 378], [332, 394], [255, 412], [150, 432]],
+  },
+  {
+    id: 'time',
+    pos: 'portal-right-top',
+    stream: 'M 500 344 C 588 308, 695 258, 835 198',
+    forks: [
+      'M 612 296 C 654 246, 704 198, 772 152',
+      'M 678 268 C 722 252, 768 258, 832 268',
+      'M 738 242 C 792 206, 852 178, 932 146',
+      'M 785 220 C 840 198, 902 192, 978 190',
+    ],
+    twigs: [
+      'M 692 212 C 722 174, 754 146, 796 116',
+      'M 848 188 C 888 158, 932 138, 988 118',
+    ],
+    junctions: [[612, 296], [678, 268], [738, 242], [835, 198]],
+  },
+  {
+    id: 'power',
+    pos: 'portal-right-mid',
+    stream: 'M 500 356 C 612 344, 732 346, 865 320',
+    forks: [
+      'M 624 348 C 682 322, 742 302, 818 282',
+      'M 698 344 C 758 364, 822 384, 908 402',
+      'M 768 338 C 836 324, 906 312, 988 294',
+      'M 822 328 C 878 344, 936 356, 998 362',
+    ],
+    twigs: [
+      'M 734 306 C 776 286, 820 274, 876 258',
+      'M 806 378 C 858 402, 914 418, 982 434',
+    ],
+    junctions: [[624, 348], [698, 344], [768, 338], [865, 320]],
+  },
+  {
+    id: 'mind',
+    pos: 'portal-right-bottom',
+    stream: 'M 500 370 C 585 412, 672 442, 765 448',
+    forks: [
+      'M 605 414 C 654 452, 710 486, 788 524',
+      'M 672 436 C 728 424, 786 420, 858 424',
+      'M 720 444 C 788 464, 856 488, 944 516',
+      'M 642 426 C 674 470, 704 504, 738 542',
+    ],
+    twigs: [
+      'M 688 476 C 728 506, 772 528, 826 550',
+      'M 812 472 C 862 486, 916 494, 980 502',
+    ],
+    junctions: [[605, 414], [672, 436], [720, 444], [765, 448]],
+  },
 ];
 
 function TimelineIcon({ id }) {
@@ -336,43 +412,99 @@ export default function Events({ standalone = false }) {
           {/* Central Temporal Nexus Halo */}
           <ellipse cx="500" cy="360" rx="190" ry="150" fill="url(#nexusCore)" />
 
-          {/* Ambient Secondary Golden Strands */}
-          <path d="M 492 355 C 360 320, 210 295, -20 350" stroke="#e4b35a" strokeOpacity="0.28" strokeWidth="1.2" fill="none" />
-          <path d="M 508 355 C 640 315, 790 285, 1020 315" stroke="#e4b35a" strokeOpacity="0.28" strokeWidth="1.2" fill="none" />
-          <path d="M 495 370 C 370 400, 220 435, -10 495" stroke="#d8a24a" strokeOpacity="0.22" strokeWidth="1" fill="none" />
-          <path d="M 505 370 C 635 405, 780 450, 1015 490" stroke="#d8a24a" strokeOpacity="0.22" strokeWidth="1" fill="none" />
+          {/* Central Sacred Timeline Spine */}
+          <path
+            d="M 500 545 C 500 470, 500 405, 500 335"
+            stroke="#ffe8a6"
+            strokeWidth="2.4"
+            strokeOpacity="0.85"
+            filter="url(#goldGlow)"
+            fill="none"
+          />
+          <path
+            d="M 500 545 C 500 470, 500 405, 500 335"
+            stroke="#e8b354"
+            strokeWidth="9"
+            strokeOpacity="0.22"
+            filter="url(#wideAura)"
+            fill="none"
+          />
 
-          {/* 5 Interactive Timeline Branches */}
+          {/* 5 Recursive Branching Timelines */}
           {PORTAL_LAYOUT.map((branch) => {
             const idx = realms.findIndex((r) => r.id === branch.id);
             const r = realms[idx];
             const isActive = idx === focusIndex;
             return (
               <g key={branch.id} className={isActive ? 'stream-group active' : 'stream-group'}>
+                {/* Soft outer aura along main branch */}
                 <path
                   d={branch.stream}
                   stroke={isActive ? r.color : '#d9a44b'}
-                  strokeWidth={isActive ? 10 : 5}
-                  strokeOpacity={isActive ? 0.35 : 0.12}
+                  strokeWidth={isActive ? 11 : 5}
+                  strokeOpacity={isActive ? 0.34 : 0.12}
                   filter="url(#wideAura)"
                   fill="none"
                 />
+                {/* Continuous glowing primary branch */}
                 <path
                   d={branch.stream}
                   className="stream-filament"
-                  stroke={isActive ? '#ffeeb8' : '#e4b768'}
-                  strokeWidth={isActive ? 2.4 : 1.15}
-                  strokeOpacity={isActive ? 0.95 : 0.45}
+                  stroke={isActive ? '#fff1c2' : '#e4b768'}
+                  strokeWidth={isActive ? 2.6 : 1.35}
+                  strokeOpacity={isActive ? 0.96 : 0.52}
+                  strokeLinecap="round"
                   filter={isActive ? 'url(#goldGlow)' : undefined}
                   fill="none"
                 />
-                <path
-                  d={branch.sub}
-                  stroke={isActive ? r.color : '#d5a352'}
-                  strokeWidth={isActive ? 1.5 : 0.8}
-                  strokeOpacity={isActive ? 0.72 : 0.25}
-                  fill="none"
-                />
+                {/* Secondary branches forking out from the primary branch */}
+                {branch.forks.map((d, fi) => (
+                  <g key={fi}>
+                    <path
+                      d={d}
+                      stroke={isActive ? r.color : '#d8a653'}
+                      strokeWidth={isActive ? 4.5 : 2}
+                      strokeOpacity={isActive ? 0.2 : 0.08}
+                      filter="url(#wideAura)"
+                      fill="none"
+                    />
+                    <path
+                      d={d}
+                      className="stream-fork"
+                      stroke={isActive ? '#fde49e' : '#deb062'}
+                      strokeWidth={isActive ? 1.55 : 0.9}
+                      strokeOpacity={isActive ? 0.85 : 0.38}
+                      strokeLinecap="round"
+                      filter={isActive ? 'url(#goldGlow)' : undefined}
+                      fill="none"
+                    />
+                  </g>
+                ))}
+                {/* Tertiary fine tendrils branching out from sub-branches */}
+                {branch.twigs.map((d, ti) => (
+                  <path
+                    key={ti}
+                    d={d}
+                    className="stream-twig"
+                    stroke={isActive ? r.color : '#c9984c'}
+                    strokeWidth={isActive ? 1.05 : 0.65}
+                    strokeOpacity={isActive ? 0.68 : 0.24}
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                ))}
+                {/* Luminous fork junction nodes */}
+                {branch.junctions.map(([cx, cy], ji) => (
+                  <circle
+                    key={ji}
+                    cx={cx}
+                    cy={cy}
+                    r={isActive ? 2.6 : 1.5}
+                    fill={isActive ? '#fff4cc' : '#e5b96d'}
+                    fillOpacity={isActive ? 0.9 : 0.45}
+                    filter={isActive ? 'url(#goldGlow)' : undefined}
+                  />
+                ))}
               </g>
             );
           })}

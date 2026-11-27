@@ -97,16 +97,23 @@
   pointer-events: none;
   z-index: 1;
 }
-.stream-filament {
+.stream-filament,
+.stream-fork,
+.stream-twig {
   transition: stroke 0.35s ease, stroke-width 0.35s ease, stroke-opacity 0.35s ease;
 }
 .stream-group.active .stream-filament {
-  stroke-dasharray: 12 6;
-  animation: streamFlow 22s linear infinite;
+  animation: streamPulse 3.6s ease-in-out infinite;
 }
-@keyframes streamFlow {
-  to {
-    stroke-dashoffset: -360;
+.stream-group.active .stream-fork {
+  animation: streamPulse 3.6s ease-in-out 0.35s infinite;
+}
+@keyframes streamPulse {
+  0%, 100% {
+    stroke-opacity: 0.88;
+  }
+  50% {
+    stroke-opacity: 1;
   }
 }
 
@@ -839,9 +846,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stream-group.active .stream-filament {
+  .stream-group.active .stream-filament,
+  .stream-group.active .stream-fork {
     animation: none;
   }
+  .stream-filament,
+  .stream-fork,
+  .stream-twig,
   .timeline-portal,
   .timeline-node,
   .node-icon-wrap,

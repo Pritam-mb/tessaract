@@ -1,8 +1,78 @@
-// Provisional programme: replace with the official event list before launch.
+// Official Tesseract 2.0 event lineup (prizes & fees intentionally omitted for now).
 export const realms = [
- {id:'space',name:'Space',color:'#52bdff',era:'THE AVENGERS',domain:'CODE & COMPUTATION',quote:'Distance is an illusion. Build beyond it.',events:[['Nexus Hack','Build a solution that could change your world.','Hackathon'],['Variant Protocol','Outsmart the clock with algorithms and logic.','Competitive coding'],['Web Weaver','Turn a brief into an unforgettable web experience.','Web development'],['Neural Nexus','Train intelligence for a new reality.','AI / ML'],['Firewall Breach','Follow the clues. Capture the flag.','Cybersecurity']]},
- {id:'time',name:'Time',color:'#65db9e',era:'LOKI / THE TVA',domain:'LOGIC & DISCOVERY',quote:'The clock belongs to the TVA. The moment is yours.',events:[['Timeline Paradox','Untangle a sequence of mind-bending puzzles.','Logic challenge'],['Debug the Loop','Find the faults before the timeline repeats.','Debugging'],['Quantum Quest','Follow a trail of clues across campus.','Treasure hunt'],['Tech Oracle','Put your knowledge of technology to the test.','Tech quiz'],['Minute to Midnight','Solve quick-fire challenges against the clock.','Speed challenge']]},
- {id:'reality',name:'Reality',color:'#ff6b78',era:'INFINITY WAR',domain:'DESIGN & CREATION',quote:'Rewrite what is possible.',events:[['Reality Render','Give an impossible world a visual identity.','Design'],['Portal Prototype','Design an experience worth stepping into.','UI / UX'],['Beyond the Frame','Tell a story through a different lens.','Photography'],['Multiverse in Motion','Bring your alternate reality to the screen.','Short film'],['World Builders','Create an immersive three-dimensional world.','3D modelling']]},
- {id:'power',name:'Power',color:'#bc8aff',era:'ENDGAME',domain:'ROBOTS & ARENAS',quote:'Whatever it takes. Prove it in the arena.',events:[['Battle of Bots','Engineer a machine built for the arena.','Robo wars'],['Line of Destiny','Build an autonomous bot that stays on course.','Line follower'],['Robo Rush','Navigate obstacles with precision and control.','Robo race'],['Circuit Breaker','Bring your circuit from concept to reality.','Electronics'],['Final Respawn','Assemble your squad and take the arena.','Esports']]},
- {id:'mind',name:'Mind',color:'#f4cd71',era:'DOOMSDAY',domain:'IDEAS & INNOVATION',quote:'The next reality starts with an idea.',events:[['Doomsday Pitch','Pitch a bold answer to a real-world problem.','Startup pitch'],['Future Blueprint','Present research that points to what comes next.','Paper presentation'],['Connected Realities','Prototype a smarter connected world.','IoT'],['The Last Simulation','Model a solution before building it.','Simulation'],['Nexus Showcase','Show the multiverse what you have made.','Project exhibition']]}
+ {
+  id: 'space',
+  name: 'Space',
+  color: '#52bdff',
+  era: 'TECH & CODE',
+  domain: 'CODE, AI & CYBERSECURITY',
+  quote: 'Distance is an illusion. Outcode every timeline.',
+  events: [
+   ['Super Coder', 'Solve algorithmic challenges under pressure in Solo and Team rounds.', 'Competitive coding'],
+   ['CTF', 'Follow encrypted trails, uncover vulnerabilities, and capture the flag.', 'Cybersecurity'],
+   ['Promptwar', 'Outthink rivals in a high-speed AI prompting showdown.', 'Prompt engineering'],
+   ['Tech Quiz', 'Put your computing and technology knowledge to the test in Solo and Team formats.', 'Tech quiz'],
+   ['Memocodic', 'Blend coding culture, wit, and technical creativity in Memocodic.', 'Tech creativity']
+  ]
+ },
+ {
+  id: 'time',
+  name: 'Time',
+  color: '#65db9e',
+  era: 'LOGIC & CHALLENGE',
+  domain: 'STRATEGY, LOGIC & ARENA',
+  quote: 'The clock belongs to the TVA. Every move counts.',
+  events: [
+   ['Treasure Hunt', 'Decode trails of cryptic clues across campus before time runs out.', 'Campus quest'],
+   ['Chess', 'Control the board and outmaneuver opponents across tactical rounds.', 'Strategy'],
+   ['Carrom', 'Precision strikes, rebounds, and tactical board control.', 'Indoor sport'],
+   ['Table Tennis', 'Lightning-fast rallies demanding sharp reflexes and timing.', 'Reflex sport'],
+   ['Debate', 'Defend your timeline, counter opposing arguments, and command the stage.', 'Oratory & logic']
+  ]
+ },
+ {
+  id: 'reality',
+  name: 'Reality',
+  color: '#ff6b78',
+  era: 'DESIGN & BUILD',
+  domain: 'DESIGN, ART & PROTOTYPES',
+  quote: 'Reshape how every world looks, feels, and works.',
+  events: [
+   ['UI/UX Design', 'Craft intuitive digital interfaces and seamless user journeys.', 'Product design'],
+   ['Model Display', 'Showcase physical prototypes, engineering builds, and working models.', 'Prototype showcase'],
+   ['Photography', 'Capture light, perspective, and untold stories through your lens.', 'Visual arts'],
+   ['Drawing', 'Sketch and illustrate alternate realities straight onto paper.', 'Fine arts'],
+   ['OnSpot Reel', 'Shoot, edit, and deliver a captivating short reel right on the spot.', 'Filmmaking']
+  ]
+ },
+ {
+  id: 'power',
+  name: 'Power',
+  color: '#bc8aff',
+  era: 'ROBOTICS & HARDWARE',
+  domain: 'BOTS, CIRCUITS & ARENAS',
+  quote: 'Whatever it takes. Prove your engineering in the arena.',
+  events: [
+   ['Robo War (8Kg / 15Kg)', 'Heavy-duty 8Kg and 15Kg combat robots clash in the battle arena.', 'Combat robotics'],
+   ['Terranova', 'Conquer steep ramps, rough obstacles, and harsh tracks with all-terrain bots.', 'Terrain robotics'],
+   ['Line Follower', 'Precision sensors and autonomous control built to stay locked on course.', 'Autonomous robotics'],
+   ['Robo Soccer', 'Fast, agile robots engineered to pass, defend, and score in the arena.', 'Bot soccer'],
+   ['Lap Race', 'Push speed, traction, and handling to clock the fastest track laps.', 'Speed robotics']
+  ]
+ },
+ {
+  id: 'mind',
+  name: 'Mind',
+  color: '#f4cd71',
+  era: 'ARENA & INNOVATION',
+  domain: 'ESPORTS & STUDENT TALENT',
+  quote: 'Every victory starts with a sharper mind.',
+  events: [
+   ['Navin Vidyarthi', 'Spotlight rising student innovators and fresh talent across the festival.', 'Student showcase'],
+   ['BGMI', 'Drop in with your squad, survive every zone, and claim the chicken dinner.', 'Mobile esports'],
+   ['Valorant', 'Coordinate abilities, sharp aim, and tactical plays in 5v5 matches.', 'PC esports'],
+   ['E-Football', 'Outplay rivals on the virtual pitch with precision tactics and skill.', 'Sports gaming'],
+   ['Free Fire', 'Fast-paced survival clashes where every drop and clutch decides the match.', 'Mobile esports']
+  ]
+ }
 ];
