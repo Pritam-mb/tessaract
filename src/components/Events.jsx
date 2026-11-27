@@ -36,10 +36,157 @@ export default function Events({standalone=false}) {
   <div className="events-topline"><span>TVA / BRANCH MONITOR</span><span className="unauthorized">&#9679; UNAUTHORIZED ACCESS</span></div>
   <header className="events-heading"><p className="archive-eyebrow">{standalone?'THE EVENT EXPLORER':'02 / CHOOSE YOUR REALITY'}</p><div><h2>THE TIMELINE<br/>IS IN <em>YOUR HANDS.</em></h2><p>Five stones. Five realities. Twenty-five ways to defy destiny.<br/>Choose a stone. Find your challenge. Build your mission.</p></div></header>
   <div className="timeline-machine">
-   <div className="machine-label"><span>BRANCHING REALITIES</span><span>05 SIGNALS LOCATED</span></div>
-   <svg className="timeline-branches" viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="branchGlow"><feGaussianBlur stdDeviation="3"/></filter></defs>{realms.map((r,i)=><g key={r.id} style={{color:r.color}} opacity={i===active?1:.25}><path className="timeline-path" d={`M 600 248 C 600 150, ${120+i*240} 195, ${120+i*240} 30`} stroke="currentColor" strokeWidth={i===active?3:1} fill="none"/><path d={`M 600 248 C 600 150, ${120+i*240} 195, ${120+i*240} 30`} stroke="currentColor" strokeWidth="7" filter="url(#branchGlow)" fill="none"/></g>)}<path d="M0 247 H1200" stroke="#bb946c" strokeOpacity=".25"/></svg>
-   <div className="stone-tabs" role="tablist" aria-label="Filter by Infinity Stone">{realms.map((r,i)=><button ref={el=>buttons.current[i]=el} key={r.id} role="tab" id={`stone-${r.id}`} aria-selected={i===active} aria-controls="realm-events" tabIndex={i===active||active===-1&&i===0?0:-1} onKeyDown={e=>switchStone(e,i)} onClick={()=>setActive(i)} className={`stone-tab ${i===active?'selected':''}`} style={{'--gem':r.color}}><span className="stone-number">0{i+1} / {r.era}</span><span className="gem-halo"><span className={`gem gem-${r.id}`}><span/></span></span><strong>{r.name.toUpperCase()}</strong><span className="stone-count">05 EVENTS <span>&#8599;</span></span></button>)}</div>
-   <div className="timeline-origin"><span/> SACRED TIMELINE <span/></div>
+    <div className="machine-label"><span>BRANCHING REALITIES</span><span>05 SIGNALS LOCATED</span></div>
+
+    {/* Branched lightning tree SVG */}
+    <div className="branch-visual-container" aria-hidden="true">
+      <svg className="branch-lightning" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glowStrong" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          {realms.map((r)=>(
+            <radialGradient key={r.id} id={`tabGrad-${r.id}`} cx="50%" cy="0%" r="80%">
+              <stop offset="0%" stopColor={r.color} stopOpacity="0.3"/>
+              <stop offset="100%" stopColor={r.color} stopOpacity="0"/>
+            </radialGradient>
+          ))}
+        </defs>
+
+        {/* Trunk */}
+        <path d="M450 300 L450 230" stroke="white" strokeWidth="2.5" fill="none" filter="url(#glow)" opacity="0.9"/>
+        <path d="M450 300 L450 230" stroke="white" strokeWidth="6" fill="none" filter="url(#glowStrong)" opacity="0.4"/>
+
+        {/* 5 Main branches */}
+        {[
+          {cp1x:430,cp1y:200,cp2x:140,cp2y:130,ex:90,  ey:60},
+          {cp1x:440,cp1y:210,cp2x:270,cp2y:140,ex:225, ey:60},
+          {cp1x:450,cp1y:200,cp2x:450,cp2y:140,ex:450, ey:60},
+          {cp1x:460,cp1y:210,cp2x:630,cp2y:140,ex:675, ey:60},
+          {cp1x:470,cp1y:200,cp2x:760,cp2y:130,ex:810, ey:60},
+        ].map((b,i)=>{
+          const r=realms[i];
+          const isActive=i===active;
+          return (
+            <g key={r.id}>
+              {isActive && <ellipse cx={b.ex} cy={30} rx="65" ry="32" fill={`url(#tabGrad-${r.id})`}/>}
+              <path
+                d={`M450 230 C${b.cp1x} ${b.cp1y}, ${b.cp2x} ${b.cp2y}, ${b.ex} ${b.ey}`}
+                stroke={isActive ? r.color : 'rgba(255,255,255,0.18)'}
+                strokeWidth={isActive ? 2.5 : 1.2}
+                fill="none"
+                filter={isActive ? 'url(#glow)' : undefined}
+                style={{transition:'stroke .4s,stroke-width .4s'}}
+              />
+              <path
+                d={`M450 230 C${b.cp1x} ${b.cp1y}, ${b.cp2x} ${b.cp2y}, ${b.ex} ${b.ey}`}
+                stroke={isActive ? r.color : 'rgba(255,255,255,0.07)'}
+                strokeWidth={isActive ? 7 : 3}
+                fill="none"
+                filter="url(#glowStrong)"
+                opacity={isActive ? 0.6 : 0.3}
+                style={{transition:'all .4s'}}
+              />
+              <path
+                d={`M${b.ex} ${b.ey} C${b.ex-18} ${b.ey-22}, ${b.ex-30} ${b.ey-30}, ${b.ex-38} ${b.ey-50}`}
+                stroke={isActive ? r.color : 'rgba(255,255,255,0.12)'}
+                strokeWidth={isActive ? 1.5 : 0.7}
+                fill="none"
+                filter={isActive ? 'url(#glow)' : undefined}
+                style={{transition:'stroke .4s'}}
+              />
+              <path
+                d={`M${b.ex} ${b.ey} C${b.ex+18} ${b.ey-18}, ${b.ex+28} ${b.ey-28}, ${b.ex+35} ${b.ey-48}`}
+                stroke={isActive ? r.color : 'rgba(255,255,255,0.12)'}
+                strokeWidth={isActive ? 1.5 : 0.7}
+                fill="none"
+                filter={isActive ? 'url(#glow)' : undefined}
+                style={{transition:'stroke .4s'}}
+              />
+              <circle
+                cx={b.ex} cy={b.ey}
+                r={isActive ? 5 : 3}
+                fill={isActive ? r.color : 'rgba(255,255,255,0.3)'}
+                filter={isActive ? 'url(#glow)' : undefined}
+                style={{transition:'all .4s'}}
+              />
+            </g>
+          );
+        })}
+        <circle cx="450" cy="230" r="5" fill="white" filter="url(#glowStrong)" opacity="0.9"/>
+        <circle cx="450" cy="230" r="2.5" fill="white"/>
+      </svg>
+    </div>
+
+    {/* 5 category tabs */}
+    <div className="stone-tabs" role="tablist" aria-label="Choose your timeline">
+      {realms.map((r,i)=>{
+        const icons={
+          space:(
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="tab-icon">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+          ),
+          time:(
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="tab-icon">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          ),
+          reality:(
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="tab-icon">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          ),
+          power:(
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="tab-icon">
+              <rect x="6" y="2" width="12" height="10" rx="2"/>
+              <path d="M6 12H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2"/>
+              <line x1="12" y1="2" x2="12" y2="12"/>
+            </svg>
+          ),
+          mind:(
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="tab-icon">
+              <line x1="12" y1="2" x2="12" y2="6"/>
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="12" y1="18" x2="12" y2="22"/>
+              <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/>
+              <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/>
+              <line x1="2" y1="12" x2="6" y2="12"/>
+              <line x1="18" y1="12" x2="22" y2="12"/>
+              <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/>
+              <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/>
+            </svg>
+          ),
+        };
+        const subtitles={space:'TECH & CODE',time:'LOGIC & CHALLENGE',reality:'DESIGN & BUILD',power:'ROBOTICS & HARDWARE',mind:'IDEAS & INNOVATION'};
+        return (
+          <button
+            ref={el=>buttons.current[i]=el}
+            key={r.id}
+            role="tab"
+            id={`stone-${r.id}`}
+            aria-selected={i===active}
+            aria-controls="realm-events"
+            tabIndex={i===active||active===-1&&i===0?0:-1}
+            onKeyDown={e=>switchStone(e,i)}
+            onClick={()=>setActive(i)}
+            className={`stone-tab ${i===active?'selected':''}`}
+            style={{'--gem':r.color}}
+          >
+            <span className="tab-icon-wrap">{icons[r.id]}</span>
+            <strong className="tab-name">{r.name.toUpperCase()}</strong>
+            <span className="tab-sub">{subtitles[r.id]}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div className="timeline-origin"><span/> SACRED TIMELINE <span/></div>
   </div>
   {standalone&&<div className="event-toolbar"><label className="event-search"><span aria-hidden="true">&#9906;</span><input aria-label="Search events" placeholder="Search your next challenge..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search">&#215;</button>}</label><button className={active===-1?'filter-button on':'filter-button'} aria-pressed={active===-1} onClick={()=>setActive(-1)}>ALL REALITIES</button><button className={savedOnly?'filter-button on':'filter-button'} aria-pressed={savedOnly} onClick={()=>setSavedOnly(!savedOnly)}>MY MISSION <span>{saved.length}</span></button></div>}
   <div ref={panel} id="realm-events" role={active===-1?'region':'tabpanel'} aria-labelledby={active===-1?'all-realms-title':`stone-${realm.id}`} tabIndex={0} className="realm-panel">
