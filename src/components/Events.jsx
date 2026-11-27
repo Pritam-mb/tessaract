@@ -5,16 +5,16 @@ import { useShortlist } from '../useShortlist';
 import './Events.css';
 
 const SUBTITLES = {
-  space: 'TECH & CODE',
-  time: 'LOGIC & CHALLENGE',
-  reality: 'DESIGN & BUILD',
-  power: 'ROBOTICS & HARDWARE',
-  mind: 'ARENA & INNOVATION',
+  tech: 'CODE & CYBER',
+  art: 'DESIGN & MEDIA',
+  robotics: 'BOTS & HARDWARE',
+  gaming: 'ESPORTS & STRATEGY',
+  arena: 'QUESTS & TALENT',
 };
 
 const PORTAL_LAYOUT = [
   {
-    id: 'space',
+    id: 'tech',
     pos: 'portal-left-top',
     stream: 'M 500 345 C 415 322, 315 278, 175 215',
     forks: [
@@ -31,7 +31,7 @@ const PORTAL_LAYOUT = [
     junctions: [[382, 308], [326, 286], [262, 254], [175, 215]],
   },
   {
-    id: 'reality',
+    id: 'art',
     pos: 'portal-left-bottom',
     stream: 'M 500 362 C 405 376, 300 404, 150 432',
     forks: [
@@ -47,7 +47,7 @@ const PORTAL_LAYOUT = [
     junctions: [[398, 378], [332, 394], [255, 412], [150, 432]],
   },
   {
-    id: 'time',
+    id: 'gaming',
     pos: 'portal-right-top',
     stream: 'M 500 344 C 588 308, 695 258, 835 198',
     forks: [
@@ -63,7 +63,7 @@ const PORTAL_LAYOUT = [
     junctions: [[612, 296], [678, 268], [738, 242], [835, 198]],
   },
   {
-    id: 'power',
+    id: 'robotics',
     pos: 'portal-right-mid',
     stream: 'M 500 356 C 612 344, 732 346, 865 320',
     forks: [
@@ -79,7 +79,7 @@ const PORTAL_LAYOUT = [
     junctions: [[624, 348], [698, 344], [768, 338], [865, 320]],
   },
   {
-    id: 'mind',
+    id: 'arena',
     pos: 'portal-right-bottom',
     stream: 'M 500 370 C 585 412, 672 442, 765 448',
     forks: [
@@ -98,7 +98,7 @@ const PORTAL_LAYOUT = [
 
 function TimelineIcon({ id }) {
   switch (id) {
-    case 'space':
+    case 'tech':
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="node-icon">
           <polyline points="15 17 20 12 15 7" />
@@ -106,22 +106,16 @@ function TimelineIcon({ id }) {
           <line x1="13" y1="5" x2="11" y2="19" />
         </svg>
       );
-    case 'time':
+    case 'art':
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="node-icon">
-          <circle cx="12" cy="12" r="9.5" />
-          <polyline points="12 7 12 12 15.5 14" />
+          <path d="M12 19l7-7 3 3-7 7-3-3z" />
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+          <path d="M2 2l7.586 7.586" />
+          <circle cx="11" cy="11" r="2" />
         </svg>
       );
-    case 'reality':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="node-icon">
-          <polygon points="12 3 21 7.5 12 12 3 7.5 12 3" />
-          <polyline points="3 12 12 16.5 21 12" />
-          <polyline points="3 16.5 12 21 21 16.5" />
-        </svg>
-      );
-    case 'power':
+    case 'robotics':
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="node-icon">
           <path d="M5 20h10" />
@@ -131,16 +125,25 @@ function TimelineIcon({ id }) {
           <path d="M16.5 9.5L20 11l-1.5 2.5" />
         </svg>
       );
-    case 'mind':
+    case 'gaming':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="node-icon">
+          <rect x="2" y="7" width="20" height="11" rx="5" />
+          <line x1="6" y1="12.5" x2="10" y2="12.5" />
+          <line x1="8" y1="10.5" x2="8" y2="14.5" />
+          <circle cx="15.5" cy="11.5" r="0.8" fill="currentColor" />
+          <circle cx="17.5" cy="13.5" r="0.8" fill="currentColor" />
+        </svg>
+      );
+    case 'arena':
     default:
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="node-icon">
-          <path d="M9 18h6" />
-          <path d="M10 21h4" />
-          <path d="M12 3a6 6 0 0 0-3.5 10.86c.62.46 1 1.18 1 1.95V16h5v-.19c0-.77.38-1.49 1-1.95A6 6 0 0 0 12 3z" />
-          <line x1="12" y1="1" x2="12" y2="1.5" />
-          <line x1="4.2" y1="6.5" x2="4.9" y2="7" />
-          <line x1="19.8" y1="6.5" x2="19.1" y2="7" />
+          <path d="M6 9H4a2 2 0 0 1-2-2V5h4" />
+          <path d="M18 9h2a2 2 0 0 0 2-2V5h-4" />
+          <path d="M6 4h12v6a6 6 0 0 1-12 0V4z" />
+          <line x1="12" y1="16" x2="12" y2="20" />
+          <path d="M8 20h8" />
         </svg>
       );
   }
@@ -148,7 +151,7 @@ function TimelineIcon({ id }) {
 
 function PortalScene({ id, color }) {
   switch (id) {
-    case 'space':
+    case 'tech':
       return (
         <svg viewBox="0 0 220 130" className="portal-art" aria-hidden="true">
           <defs>
@@ -174,26 +177,7 @@ function PortalScene({ id, color }) {
           <text x="110" y="52" textAnchor="middle" fill="#b8f0ff" fontSize="11" fontFamily="monospace">&lt;/&gt;</text>
         </svg>
       );
-    case 'time':
-      return (
-        <svg viewBox="0 0 220 130" className="portal-art" aria-hidden="true">
-          <defs>
-            <linearGradient id="tmSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#071d18" />
-              <stop offset="100%" stopColor="#123e31" />
-            </linearGradient>
-          </defs>
-          <rect width="220" height="130" fill="url(#tmSky)" />
-          <circle cx="110" cy="60" r="44" fill="none" stroke={color} strokeOpacity="0.35" strokeWidth="1" />
-          <circle cx="110" cy="60" r="32" fill="none" stroke="#f0c86d" strokeOpacity="0.45" strokeDasharray="3 4" />
-          <polygon points="75,92 110,24 145,92" fill="#0c2c23" stroke={color} strokeOpacity="0.75" strokeWidth="1.2" />
-          <polygon points="45,98 70,56 95,98" fill="#08211a" stroke={color} strokeOpacity="0.45" />
-          <polygon points="125,98 152,52 178,98" fill="#08211a" stroke={color} strokeOpacity="0.45" />
-          <line x1="110" y1="45" x2="110" y2="62" stroke="#f0c86d" strokeWidth="1.8" />
-          <line x1="110" y1="62" x2="122" y2="69" stroke="#f0c86d" strokeWidth="1.5" />
-        </svg>
-      );
-    case 'reality':
+    case 'art':
       return (
         <svg viewBox="0 0 220 130" className="portal-art" aria-hidden="true">
           <defs>
@@ -210,7 +194,7 @@ function PortalScene({ id, color }) {
           <line x1="0" y1="104" x2="220" y2="104" stroke={color} strokeOpacity="0.5" />
         </svg>
       );
-    case 'power':
+    case 'robotics':
       return (
         <svg viewBox="0 0 220 130" className="portal-art" aria-hidden="true">
           <defs>
@@ -228,7 +212,24 @@ function PortalScene({ id, color }) {
           <ellipse cx="78" cy="118" rx="46" ry="6" fill={color} fillOpacity="0.25" />
         </svg>
       );
-    case 'mind':
+    case 'gaming':
+      return (
+        <svg viewBox="0 0 220 130" className="portal-art" aria-hidden="true">
+          <defs>
+            <linearGradient id="tmSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#071d18" />
+              <stop offset="100%" stopColor="#123e31" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="130" fill="url(#tmSky)" />
+          <circle cx="110" cy="60" r="36" fill="none" stroke={color} strokeOpacity="0.45" strokeWidth="1.2" />
+          <circle cx="110" cy="60" r="22" fill="none" stroke="#f0c86d" strokeOpacity="0.55" strokeDasharray="4 4" />
+          <line x1="110" y1="16" x2="110" y2="104" stroke={color} strokeOpacity="0.35" />
+          <line x1="66" y1="60" x2="154" y2="60" stroke={color} strokeOpacity="0.35" />
+          <circle cx="110" cy="60" r="4" fill={color} />
+        </svg>
+      );
+    case 'arena':
     default:
       return (
         <svg viewBox="0 0 220 130" className="portal-art" aria-hidden="true">
@@ -521,12 +522,12 @@ export default function Events({ standalone = false }) {
             THE MULTIVERSE OF <em>EVENTS</em>
           </h2>
           <p className="multiverse-meta">
-            25 EVENTS <span aria-hidden="true">·</span> 5 TIMELINES <span aria-hidden="true">·</span> ONE TESSERACT
+            25 EVENTS <span aria-hidden="true">·</span> 5 DIVISIONS <span aria-hidden="true">·</span> ONE TESSERACT
           </p>
           <p className="multiverse-quote">
-            Across parallel timelines lie challenges, battles, builds and ideas.
+            Across five divisions lie challenges of code, design, robotics, gaming, and stage.
             <br />
-            Explore each timeline, take part in its events, and bring the Tesseract back to its place.
+            Explore each branch, take part in its events, and bring the Tesseract back to its place.
           </p>
         </header>
 
@@ -671,7 +672,7 @@ export default function Events({ standalone = false }) {
             aria-pressed={active === -1}
             onClick={() => setActive(-1)}
           >
-            ALL TIMELINES
+            ALL DIVISIONS
           </button>
           <button
             className={savedOnly ? 'filter-button on' : 'filter-button'}
@@ -683,7 +684,7 @@ export default function Events({ standalone = false }) {
         </div>
       )}
 
-      {/* Selected Timeline Event Cards */}
+      {/* Selected Division Event Cards */}
       <div
         ref={panel}
         id="realm-events"
@@ -695,14 +696,14 @@ export default function Events({ standalone = false }) {
         <div className="realm-heading">
           <div>
             <p className="archive-eyebrow">
-              {realm?.domain || 'EVERY TIMELINE. EVERY POSSIBILITY.'}
+              {realm?.domain || 'EVERY DIVISION. EVERY CHALLENGE.'}
             </p>
             <h3 id="all-realms-title">
               {savedOnly
                 ? 'Your mission shortlist'
                 : realm
-                ? `The ${realm.name} Timeline`
-                : 'All timelines'}
+                ? `${realm.name} Division`
+                : 'All divisions'}
               <span> / {String(results.length).padStart(2, '0')}</span>
             </h3>
             <p className="realm-quote">
@@ -751,11 +752,11 @@ export default function Events({ standalone = false }) {
         {!results.length && (
           <div className="event-empty">
             <span>&#8769;</span>
-            <h3>{savedOnly ? 'No saved events in this timeline.' : 'No signal found.'}</h3>
+            <h3>{savedOnly ? 'No saved events in this division.' : 'No signal found.'}</h3>
             <p>
               {savedOnly
                 ? 'Open an event brief and add it to your mission.'
-                : 'Try another search or explore a different timeline.'}
+                : 'Try another search or explore a different division.'}
             </p>
             <button
               className="filter-button"
@@ -803,13 +804,13 @@ export default function Events({ standalone = false }) {
               &#215;
             </button>
             <p className="archive-eyebrow">
-              {event.realm.name.toUpperCase()} TIMELINE / {event.item[2].toUpperCase()}
+              {event.realm.name.toUpperCase()} DIVISION / {event.item[2].toUpperCase()}
             </p>
             <h3 id="event-title">{event.item[0]}</h3>
             <p id="event-description">{event.item[1]}</p>
             <div className="brief-facts">
               <div>
-                <span>TIMELINE</span>
+                <span>DIVISION</span>
                 <strong>{event.realm.era}</strong>
               </div>
               <div>
