@@ -25,14 +25,6 @@ const TIMELINE_TITLES = {
   arena: 'ARENA TIMELINE',
 };
 
-const TIMELINE_ANCHORS = [
-  { id: 'tech', pos: 'orb-left-top' },
-  { id: 'art', pos: 'orb-left-bottom' },
-  { id: 'gaming', pos: 'orb-right-top' },
-  { id: 'robotics', pos: 'orb-right-mid' },
-  { id: 'arena', pos: 'orb-right-bottom' },
-];
-
 function TimelineIcon({ id }) {
   switch (id) {
     case 'tech':
@@ -89,17 +81,23 @@ function TimelineIcon({ id }) {
 export default function Events({ standalone = false }) {
   const [active, setActive] = useState(standalone ? -1 : 0);
   const [hovered, setHovered] = useState(null);
+  const [orbitPaused, setOrbitPaused] = useState(false);
+  const [stageUnlocked, setStageUnlocked] = useState(standalone);
+  const [scrollRatio, setScrollRatio] = useState(standalone ? 1 : 0);
+
   const [portalJump, setPortalJump] = useState(null);
-  const [portalProgress, setPortalProgress] = useState(0);
+  const [portalStage, setPortalStage] = useState(0);
   const [event, setEvent] = useState(null);
   const [registerTarget, setRegisterTarget] = useState(null);
   const [query, setQuery] = useState('');
   const [savedOnly, setSavedOnly] = useState(location.hash.includes('?saved'));
   const { saved, toggle } = useShortlist();
+
   const buttons = useRef([]);
   const modal = useRef(null);
   const trigger = useRef(null);
   const panel = useRef(null);
+  const scrollTrackRef = useRef(null);
   const videoRef = useRef(null);
   const portalVideoRef = useRef(null);
   const jumpTimerRef = useRef(null);
@@ -116,22 +114,103 @@ export default function Events({ standalone = false }) {
       item.join(' ').toLowerCase().includes(query.trim().toLowerCase())
   );
 
+  // Scroll-scrub Loki throne video -> play continuously & reveal orbiting icons at scroll end
   useEffect(() => {
     const video = videoRef.current;
+    const track = scrollTrackRef.current;
     if (!video) return;
+
     video.defaultMuted = true;
     video.muted = true;
-    const play = () => video.play().catch(() => {});
-    play();
-    const unlock = () => {
-      if (video.paused) {
-        video.muted = true;
-        play();
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (standalone || reduced || !track) {
+      setStageUnlocked(true);
+      setScrollRatio(1);
+      video.play().catch(() => {});
+      return;
+    }
+
+    let unlockedNow = false;
+    let targetRatio = 0;
+    let smoothRatio = 0;
+    let rafId = null;
+    let seekBusy = false;
+    let pendingTime = null;
+
+    const onSeeked = () => {
+      seekBusy = false;
+      if (pendingTime !== null && !unlockedNow) {
+        const next = pendingTime;
+        pendingTime = null;
+        seekBusy = true;
+        video.currentTime = next;
       }
     };
-    window.addEventListener('click', unlock, { once: true });
-    return () => window.removeEventListener('click', unlock);
-  }, []);
+    video.addEventListener('seeked', onSeeked);
+
+    const readScroll = () => {
+      const rect = track.getBoundingClientRect();
+      const maxScroll = Math.max(1, rect.height - window.innerHeight);
+      const raw = Math.min(1, Math.max(0, -rect.top / maxScroll));
+      targetRatio = raw;
+    };
+
+    const tick = () => {
+      smoothRatio += (targetRatio - smoothRatio) * 0.14;
+      if (Math.abs(targetRatio - smoothRatio) < 0.001) {
+        smoothRatio = targetRatio;
+      }
+
+      const threshold = 0.92;
+      const clamped = Math.min(1, smoothRatio / threshold);
+      setScrollRatio(clamped);
+
+      if (smoothRatio >= threshold) {
+        if (!unlockedNow) {
+          unlockedNow = true;
+          setStageUnlocked(true);
+          video.play().catch(() => {});
+        }
+      } else {
+        if (unlockedNow) {
+          unlockedNow = false;
+          setStageUnlocked(false);
+          video.pause();
+        }
+        if (video.readyState >= 1 && video.duration) {
+          if (!video.paused) video.pause();
+          // Scrub entire 8s Loki video gradually across the long 500vh scroll track
+          const targetTime = clamped * (video.duration * 0.92);
+          if (Math.abs(video.currentTime - targetTime) > 0.03) {
+            if (!seekBusy) {
+              seekBusy = true;
+              video.currentTime = targetTime;
+            } else {
+              pendingTime = targetTime;
+            }
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const onLoaded = () => readScroll();
+    video.addEventListener('loadedmetadata', onLoaded);
+    window.addEventListener('scroll', readScroll, { passive: true });
+    window.addEventListener('resize', readScroll, { passive: true });
+    readScroll();
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      video.removeEventListener('seeked', onSeeked);
+      video.removeEventListener('loadedmetadata', onLoaded);
+      window.removeEventListener('scroll', readScroll);
+      window.removeEventListener('resize', readScroll);
+    };
+  }, [standalone]);
 
   useEffect(() => {
     const sync = () => {
@@ -149,12 +228,12 @@ export default function Events({ standalone = false }) {
     };
   }, []);
 
-  // Play the 3s TVA Time Door video cleanly + drive loading progress bar
+  // Zero-lag TVA Time Door playback (no 60fps React re-render loop)
   useEffect(() => {
     if (!portalJump) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    setPortalProgress(0);
+    setPortalStage(0);
 
     const pv = portalVideoRef.current;
     if (pv) {
@@ -164,22 +243,16 @@ export default function Events({ standalone = false }) {
       pv.play().catch(() => {});
     }
 
-    const durationMs = 2950;
-    const startedAt = performance.now();
-    let rafId = null;
-    const tick = (now) => {
-      const pct = Math.min(100, Math.round(((now - startedAt) / durationMs) * 100));
-      setPortalProgress(pct);
-      if (pct < 100) rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
+    const t1 = setTimeout(() => setPortalStage(1), 950);
+    const t2 = setTimeout(() => setPortalStage(2), 2050);
 
     const onEsc = (e) => {
       if (e.key === 'Escape') finishPortalJump(portalJump.index);
     };
     document.addEventListener('keydown', onEsc);
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      clearTimeout(t1);
+      clearTimeout(t2);
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', onEsc);
     };
@@ -283,112 +356,171 @@ export default function Events({ standalone = false }) {
       className={`events-section ${standalone ? 'event-page' : ''}`}
       style={{ '--stone': realm?.color || '#82cca0' }}
     >
-      {/* Full-Bleed Loki Throne & Timeline Streams Video Stage */}
-      <div className="multiverse-stage">
-        <video
-          ref={videoRef}
-          className="events-bg-video"
-          src={EVENTS_VIDEO}
-          poster={EVENTS_POSTER}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        >
-          <source src={EVENTS_VIDEO} type="video/mp4" />
-        </video>
-        <div className="events-video-scrim" aria-hidden="true" />
+      {/* Hidden preloader so Time Door transition video plays with zero lag */}
+      <video
+        src={TRANSITION_VIDEO}
+        preload="auto"
+        muted
+        playsInline
+        aria-hidden="true"
+        style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+      />
 
-        {/* Compact Top Header */}
-        <header className="multiverse-header">
-          <div className="events-kicker">
-            <span aria-hidden="true" />
-            <span>{standalone ? 'EVENT EXPLORER' : 'EVENTS'}</span>
-            <span aria-hidden="true" />
-          </div>
-          <h2 className="multiverse-title">
-            THE MULTIVERSE OF <em>EVENTS</em>
-          </h2>
-          <p className="multiverse-meta">
-            CHOOSE A TIMELINE PORTAL <span aria-hidden="true">·</span> STEP THROUGH THE TIME DOOR
-          </p>
-        </header>
-
-        {/* Minimal Icon Orbs Placed on Loki's Timeline Streams */}
-        <div className="timeline-overlay-stage">
-          {TIMELINE_ANCHORS.map((anchor) => {
-            const idx = realms.findIndex((r) => r.id === anchor.id);
-            const r = realms[idx];
-            const isActive = idx === focusIndex;
-            return (
-              <button
-                key={r.id}
-                type="button"
-                className={`timeline-orb-btn ${anchor.pos} ${isActive ? 'active' : ''}`}
-                style={{ '--gem': r.color }}
-                onMouseEnter={() => setHovered(idx)}
-                onMouseLeave={() => setHovered(null)}
-                onClick={() => enterTimelineWithPortal(idx)}
-                aria-label={`Enter ${TIMELINE_TITLES[r.id]} (${SUBTITLES[r.id]})`}
-              >
-                <span className="orb-ring" aria-hidden="true">
-                  <span className="orb-core">
-                    <TimelineIcon id={r.id} />
-                  </span>
-                </span>
-                <span className="orb-label">{r.name.toUpperCase()}</span>
-                <span className="orb-hint">{SUBTITLES[r.id]}</span>
-              </button>
-            );
-          })}
-
-          <button
-            type="button"
-            className="explore-timelines-btn"
-            onClick={() => enterTimelineWithPortal(active === -1 ? 0 : active)}
+      {/* Scroll-Scrubbed Sticky Video Stage */}
+      <div
+        ref={scrollTrackRef}
+        className={`events-scroll-track ${standalone ? 'standalone-track' : ''}`}
+      >
+        <div className={`multiverse-stage ${stageUnlocked ? 'stage-unlocked' : 'stage-scrubbing'}`}>
+          <video
+            ref={videoRef}
+            className="events-bg-video"
+            src={EVENTS_VIDEO}
+            poster={EVENTS_POSTER}
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
           >
-            <span>ENTER PORTAL</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
+            <source src={EVENTS_VIDEO} type="video/mp4" />
+          </video>
+          <div className="events-video-scrim" aria-hidden="true" />
 
-        {/* Bottom 5-Node Timeline Selector Bar */}
-        <div className="timeline-bar-wrap">
-          <div className="timeline-track-line" aria-hidden="true">
-            <span className="track-diamond" />
-            <span className="track-diamond" />
-            <span className="track-diamond" />
-            <span className="track-diamond" />
+          {/* Top Header */}
+          <header className="multiverse-header">
+            <div className="events-kicker">
+              <span aria-hidden="true" />
+              <span>{standalone ? 'EVENT EXPLORER' : 'EVENTS'}</span>
+              <span aria-hidden="true" />
+            </div>
+            <h2 className="multiverse-title">
+              THE MULTIVERSE OF <em>EVENTS</em>
+            </h2>
+            <p className="multiverse-meta">
+              {stageUnlocked
+                ? 'CHOOSE A ROTATING PORTAL TO ENTER ITS TIMELINE'
+                : 'SCROLL TO AWAKEN THE TIMELINES'}
+            </p>
+          </header>
+
+          {/* Scrub Progress Prompt (visible while scrolling before icons unlock) */}
+          {!stageUnlocked && (
+            <div className="scrub-prompt" aria-hidden="true">
+              <span>SCROLL TO PLAY TIMELINE · {Math.round(scrollRatio * 100)}%</span>
+              <div className="scrub-bar">
+                <div className="scrub-bar-fill" style={{ transform: `scaleX(${scrollRatio})` }} />
+              </div>
+              <button
+                type="button"
+                className="scrub-jump-btn"
+                onClick={() => {
+                  const track = scrollTrackRef.current;
+                  if (track) {
+                    window.scrollTo({
+                      top: track.offsetTop + track.offsetHeight - window.innerHeight,
+                      behavior: 'smooth',
+                    });
+                  }
+                }}
+              >
+                JUMP TO PORTALS ↓
+              </button>
+            </div>
+          )}
+
+          {/* Rotating Circular Timeline Icon Ring (appears when scroll finishes; pauses on hover) */}
+          <div className={`timeline-overlay-stage ${stageUnlocked ? 'revealed' : ''}`}>
+            <div className={`orbit-wheel ${orbitPaused ? 'paused' : ''}`}>
+              {realms.map((r, idx) => {
+                const angle = idx * 72 - 90;
+                const isActive = idx === focusIndex;
+                return (
+                  <div
+                    key={r.id}
+                    className="orbit-spoke"
+                    style={{ '--spoke-angle': `${angle}deg` }}
+                  >
+                    <div className="orbit-slot">
+                      <button
+                        type="button"
+                        className={`timeline-orb-btn ${isActive ? 'active' : ''}`}
+                        style={{ '--gem': r.color }}
+                        onMouseEnter={() => {
+                          setHovered(idx);
+                          setOrbitPaused(true);
+                        }}
+                        onMouseLeave={() => {
+                          setHovered(null);
+                          setOrbitPaused(false);
+                        }}
+                        onFocus={() => setOrbitPaused(true)}
+                        onBlur={() => setOrbitPaused(false)}
+                        onClick={() => enterTimelineWithPortal(idx)}
+                        aria-label={`Enter ${TIMELINE_TITLES[r.id]} (${SUBTITLES[r.id]})`}
+                      >
+                        <div className="orb-upright">
+                          <span className="orb-ring" aria-hidden="true">
+                            <span className="orb-core">
+                              <TimelineIcon id={r.id} />
+                            </span>
+                          </span>
+                          <span className="orb-label">{r.name.toUpperCase()}</span>
+                          <span className="orb-hint">{SUBTITLES[r.id]}</span>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="explore-timelines-btn"
+              onClick={() => enterTimelineWithPortal(active === -1 ? 0 : active)}
+            >
+              <span>ENTER PORTAL</span>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
-          <div className="timeline-bar" role="tablist" aria-label="Choose a timeline">
-            {realms.map((r, i) => {
-              const isSelected = i === active;
-              return (
-                <button
-                  ref={(el) => (buttons.current[i] = el)}
-                  key={r.id}
-                  role="tab"
-                  id={`stone-${r.id}`}
-                  aria-selected={isSelected}
-                  aria-controls="realm-events"
-                  tabIndex={isSelected || (active === -1 && i === 0) ? 0 : -1}
-                  onKeyDown={(e) => switchTimeline(e, i)}
-                  onMouseEnter={() => setHovered(i)}
-                  onMouseLeave={() => setHovered(null)}
-                  onClick={() => enterTimelineWithPortal(i)}
-                  className={`timeline-node ${isSelected ? 'selected' : ''}`}
-                  style={{ '--gem': r.color }}
-                >
-                  <span className="node-icon-wrap" aria-hidden="true">
-                    <TimelineIcon id={r.id} />
-                  </span>
-                  <strong className="node-name">{r.name.toUpperCase()}</strong>
-                  <span className="node-sub">{SUBTITLES[r.id]}</span>
-                </button>
-              );
-            })}
+
+          {/* Bottom 5-Node Timeline Selector Bar */}
+          <div className={`timeline-bar-wrap ${stageUnlocked ? 'revealed' : ''}`}>
+            <div className="timeline-track-line" aria-hidden="true">
+              <span className="track-diamond" />
+              <span className="track-diamond" />
+              <span className="track-diamond" />
+              <span className="track-diamond" />
+            </div>
+            <div className="timeline-bar" role="tablist" aria-label="Choose a timeline">
+              {realms.map((r, i) => {
+                const isSelected = i === active;
+                return (
+                  <button
+                    ref={(el) => (buttons.current[i] = el)}
+                    key={r.id}
+                    role="tab"
+                    id={`stone-${r.id}`}
+                    aria-selected={isSelected}
+                    aria-controls="realm-events"
+                    tabIndex={isSelected || (active === -1 && i === 0) ? 0 : -1}
+                    onKeyDown={(e) => switchTimeline(e, i)}
+                    onMouseEnter={() => setHovered(i)}
+                    onMouseLeave={() => setHovered(null)}
+                    onClick={() => enterTimelineWithPortal(i)}
+                    className={`timeline-node ${isSelected ? 'selected' : ''}`}
+                    style={{ '--gem': r.color }}
+                  >
+                    <span className="node-icon-wrap" aria-hidden="true">
+                      <TimelineIcon id={r.id} />
+                    </span>
+                    <strong className="node-name">{r.name.toUpperCase()}</strong>
+                    <span className="node-sub">{SUBTITLES[r.id]}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -427,7 +559,7 @@ export default function Events({ standalone = false }) {
         </div>
       )}
 
-      {/* Selected Division Event Cards */}
+      {/* Quick Division Grid Below */}
       <div
         ref={panel}
         id="realm-events"
@@ -523,7 +655,7 @@ export default function Events({ standalone = false }) {
         </a>
       </div>
 
-      {/* TVA Time Door Video Transition Overlay */}
+      {/* Zero-Lag TVA Time Door Portal Transition Overlay */}
       {portalJump && (
         <div
           className="timedoor-transition"
@@ -548,14 +680,20 @@ export default function Events({ standalone = false }) {
             </div>
             <p className="timedoor-moving">ENTERING THE TIME GATE TO</p>
             <h3 className="timedoor-target">{TIMELINE_TITLES[portalJump.realm.id]}</h3>
-            <p className="timedoor-sub">{SUBTITLES[portalJump.realm.id]} · LOADING 05 EVENTS</p>
-            <div className="timedoor-loader" role="progressbar" aria-valuenow={portalProgress} aria-valuemin={0} aria-valuemax={100}>
+            <p className="timedoor-sub">{SUBTITLES[portalJump.realm.id]} · DIVERTING TO BRANCH</p>
+            <div className="timedoor-loader" aria-hidden="true">
               <div className="timedoor-loader-track">
-                <div className="timedoor-loader-fill" style={{ width: `${portalProgress}%` }} />
+                <div className="timedoor-loader-fill-gpu" />
               </div>
               <div className="timedoor-loader-meta">
-                <span>{portalProgress < 35 ? 'OPENING TIME DOOR...' : portalProgress < 75 ? 'LOCKING BRANCH COORDINATES...' : 'CROSSING THRESHOLD...'}</span>
-                <strong>{String(portalProgress).padStart(2, '0')}%</strong>
+                <span>
+                  {portalStage === 0
+                    ? 'OPENING TIME DOOR...'
+                    : portalStage === 1
+                    ? 'LOCKING BRANCH COORDINATES...'
+                    : 'CROSSING THRESHOLD...'}
+                </span>
+                <strong>{portalStage === 0 ? '32%' : portalStage === 1 ? '74%' : '100%'}</strong>
               </div>
             </div>
           </div>
@@ -596,7 +734,7 @@ export default function Events({ standalone = false }) {
               {event.realm.name.toUpperCase()} DIVISION / {event.item[2].toUpperCase()}
             </p>
             <h3 id="event-title">{event.item[0]}</h3>
-            <p id="event-description">{event.item[1]}</p>
+            <p id="event-description">{event.item[3] || event.item[1]}</p>
             <div className="brief-facts">
               <div>
                 <span>DIVISION</span>

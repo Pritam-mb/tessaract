@@ -224,7 +224,108 @@
   gap: 12px;
 }
 
+/* ─── One-by-One Event Pagination Controls ─────────────────────── */
+.pager-strip {
+  max-width: 1120px;
+  margin: 0 auto 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pager-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pager-step-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #9ba8a1;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.pager-step-btn span {
+  font: 700 10px/1 'Orbitron', monospace;
+  color: var(--stone);
+}
+.pager-step-btn small {
+  font: 500 12px/1 'Space Grotesk', sans-serif;
+}
+.pager-step-btn:hover,
+.pager-step-btn.active {
+  border-color: var(--stone);
+  color: #f6f2e8;
+  background: color-mix(in srgb, var(--stone) 14%, transparent);
+}
+
+.pager-counter {
+  font: 600 10px/1 'Orbitron', monospace;
+  letter-spacing: 2.5px;
+  color: #cbb894;
+}
+
+.timeline-sequence.single-view {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.pager-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.pager-nav-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 16px 20px;
+  color: #f0ece1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.pager-nav-btn.next {
+  align-items: flex-end;
+  text-align: right;
+}
+.pager-nav-btn span {
+  font: 600 9px/1 'Orbitron', monospace;
+  letter-spacing: 2px;
+  color: var(--stone);
+}
+.pager-nav-btn strong {
+  font: 600 16px/1.2 'Rajdhani', sans-serif;
+  color: #f6f2e8;
+}
+.pager-nav-btn:hover {
+  border-color: var(--stone);
+  background: color-mix(in srgb, var(--stone) 10%, transparent);
+  transform: translateY(-2px);
+}
+
 @media (max-width: 780px) {
+  .pager-nav {
+    grid-template-columns: 1fr;
+  }
+  .pager-nav-btn.next {
+    align-items: flex-start;
+    text-align: left;
+  }
   .timeline-segment-page {
     padding: 96px 5vw 70px;
   }
