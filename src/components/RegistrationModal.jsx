@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { useAuth } from '../context/AuthContext';
 import { supabase, PAYMENT_CONFIG } from '../lib/supabaseClient';
+import { callEmailApi } from '../lib/apiClient';
 import { getEventPricing } from './eventData';
 import AuthModal from './AuthModal';
 import './PortalPages.css';
@@ -114,15 +115,12 @@ export default function RegistrationModal({ event, realm, onClose }) {
 
       if (insertErr) throw insertErr;
 
-      // Trigger submission acknowledgement email (non-blocking if Resend isn't deployed yet)
+      // Trigger submission acknowledgement email via local/Node backend
       let emailWarning = '';
       try {
-        const { error: fnErr } = await supabase.functions.invoke('send-registration-email', {
-          body: { type: 'submitted', registrationId: inserted.id },
-        });
-        if (fnErr) emailWarning = 'Note: Email notification pending Edge Function setup.';
-      } catch {
-        emailWarning = 'Note: Email notification pending Edge Function setup.';
+        await callEmailApi({ type: 'submitted', registrationId: inserted.id });
+      } catch (mailErr) {
+        emailWarning = `Note: Email could not be sent (${mailErr?.message || 'check backend server'}).`;
       }
 
       setSubmittedReg({ ...inserted, emailWarning });

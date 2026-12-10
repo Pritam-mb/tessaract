@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabaseClient';
+import { callEmailApi } from '../lib/apiClient';
 import AuthModal from './AuthModal';
 import './PortalPages.css';
 
@@ -60,15 +61,13 @@ export default function AdminDashboard() {
       let mailSent = false;
 
       try {
-        const { data, error } = await supabase.functions.invoke('send-registration-email', {
-          body: { type: 'ticket', registrationId: reg.id },
-        });
-        if (!error && !data?.error && data?.registration) {
+        const data = await callEmailApi({ type: 'ticket', registrationId: reg.id });
+        if (data?.registration) {
           updatedReg = data.registration;
           mailSent = Boolean(data?.mail?.sent);
         }
       } catch {
-        // Fallback to direct RLS update when Edge Function is not deployed yet
+        // Fallback to direct RLS update if backend email server is offline
       }
 
       if (!updatedReg) {
@@ -116,18 +115,16 @@ export default function AdminDashboard() {
       let updatedReg = null;
 
       try {
-        const { data, error } = await supabase.functions.invoke('send-registration-email', {
-          body: {
-            type: 'rejected',
-            registrationId: reg.id,
-            reason: cleanReason,
-          },
+        const data = await callEmailApi({
+          type: 'rejected',
+          registrationId: reg.id,
+          reason: cleanReason,
         });
-        if (!error && !data?.error && data?.registration) {
+        if (data?.registration) {
           updatedReg = data.registration;
         }
       } catch {
-        // Fallback to direct RLS update when Edge Function is not deployed yet
+        // Fallback to direct RLS update if backend email server is offline
       }
 
       if (!updatedReg) {

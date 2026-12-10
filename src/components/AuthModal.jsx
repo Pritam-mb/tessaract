@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { supabase } from '../lib/supabaseClient';
+import { callEmailApi } from '../lib/apiClient';
 import './PortalPages.css';
 
 export default function AuthModal({ onClose, onSuccess, initialMode = 'signin', embedded = false }) {
@@ -16,27 +16,16 @@ export default function AuthModal({ onClose, onSuccess, initialMode = 'signin', 
   const [notice, setNotice] = useState('');
 
   async function requestOtp() {
-    if (!supabase) return;
     setError('');
     setNotice('');
     setBusy(true);
     try {
-      const { data, error: fnErr } = await supabase.functions.invoke('send-registration-email', {
-        body: { type: 'send_otp', email: email.trim() },
-      });
-      if (fnErr || data?.error) {
-        let errMsg = data?.error || fnErr?.message || 'Could not send OTP email.';
-        if (fnErr?.context && typeof fnErr.context.json === 'function') {
-          const parsed = await fnErr.context.json().catch(() => null);
-          if (parsed?.error) errMsg = parsed.error;
-        }
-        throw new Error(errMsg);
-      }
+      await callEmailApi({ type: 'send_otp', email: email.trim() });
       setOtpStep(true);
       setOtp('');
       setNotice(`3-digit OTP sent to ${email.trim()}. Check your inbox and paste it below.`);
     } catch (err) {
-      setError(err?.message || 'Failed to send OTP. Check Edge Function secrets.');
+      setError(err?.message || 'Failed to send OTP. Ensure backend server is running.');
     } finally {
       setBusy(false);
     }
@@ -68,23 +57,13 @@ export default function AuthModal({ onClose, onSuccess, initialMode = 'signin', 
 
     setBusy(true);
     try {
-      const { data, error: fnErr } = await supabase.functions.invoke('send-registration-email', {
-        body: {
-          type: 'verify_otp',
-          email: email.trim(),
-          password,
-          fullName: fullName.trim(),
-          otp: otp.trim(),
-        },
+      await callEmailApi({
+        type: 'verify_otp',
+        email: email.trim(),
+        password,
+        fullName: fullName.trim(),
+        otp: otp.trim(),
       });
-      if (fnErr || data?.error) {
-        let errMsg = data?.error || fnErr?.message || 'OTP verification failed.';
-        if (fnErr?.context && typeof fnErr.context.json === 'function') {
-          const parsed = await fnErr.context.json().catch(() => null);
-          if (parsed?.error) errMsg = parsed.error;
-        }
-        throw new Error(errMsg);
-      }
 
       await signIn({ email: email.trim(), password });
       onSuccess?.();

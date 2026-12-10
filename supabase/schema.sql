@@ -103,7 +103,7 @@ create policy "Users and organizers view payment screenshots"
     )
   );
 
--- 4. Email OTP table (only accessed via Edge Function service role)
+-- 4. Email OTP table (only accessed via backend service role)
 create table if not exists public.email_otps (
   email text primary key,
   otp_hash text not null,
@@ -113,6 +113,12 @@ create table if not exists public.email_otps (
 );
 
 alter table public.email_otps enable row level security;
+
+-- Table privileges (RLS policies still enforce per-user / organizer access)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.registrations to authenticated, service_role;
+grant select, insert, update, delete on public.admin_emails to authenticated, service_role;
+grant select, insert, update, delete on public.email_otps to service_role;
 
 -- EXAMPLE: After running this script, add your organizer email(s):
 -- insert into public.admin_emails (email) values ('tesseract.2k26@gmail.com');
