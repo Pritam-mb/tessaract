@@ -7,37 +7,42 @@ import Preloader from './components/Preloader';
 import FestivalSections, { FestivalFooter } from './components/FestivalSections';
 import AccountPortal from './components/AccountPortal';
 import AdminDashboard from './components/AdminDashboard';
+import TimelinePage from './components/TimelinePage';
 import { AuthProvider } from './context/AuthContext';
 import { useMotion } from './useMotion';
 import './index.css';
 import './festival.css';
 
-function getRoute(hash) {
-  if (hash.startsWith('#/events')) return 'events';
-  if (hash.startsWith('#/account')) return 'account';
-  if (hash.startsWith('#/admin')) return 'admin';
-  return 'home';
+function parseRoute(hash) {
+  if (hash.startsWith('#/events')) return { route: 'events', divisionId: null };
+  if (hash.startsWith('#/timeline/')) {
+    const divisionId = hash.slice('#/timeline/'.length).split('?')[0].toLowerCase();
+    return { route: 'timeline', divisionId };
+  }
+  if (hash.startsWith('#/account')) return { route: 'account', divisionId: null };
+  if (hash.startsWith('#/admin')) return { route: 'admin', divisionId: null };
+  return { route: 'home', divisionId: null };
 }
 
 export default function App() {
   const [loading, setLoading] = useState(true);
   const finishLoading = useCallback(() => setLoading(false), []);
-  const [route, setRoute] = useState(() => getRoute(location.hash));
+  const [{ route, divisionId }, setNavState] = useState(() => parseRoute(location.hash));
   const root = useRef(null);
   const isSubPage = route !== 'home';
 
   useEffect(() => {
     const navigate = () => {
-      const next = getRoute(location.hash);
-      setRoute(next);
-      if (next === 'events') document.title = 'Event Explorer | Tesseract 2.0';
-      else if (next === 'account') document.title = 'My Tickets & Account | Tesseract 2.0';
-      else if (next === 'admin') document.title = 'Organizer Verification Queue | Tesseract 2.0';
-      else document.title = 'Tesseract 2.0 | Into the Multiverse';
+      const next = parseRoute(location.hash);
+      setNavState(next);
+      if (next.route === 'events') document.title = 'Event Explorer | Tesseract 2.0';
+      else if (next.route === 'account') document.title = 'My Tickets & Account | Tesseract 2.0';
+      else if (next.route === 'admin') document.title = 'Organizer Verification Queue | Tesseract 2.0';
+      else if (next.route !== 'timeline') document.title = 'Tesseract 2.0 | Into the Multiverse';
 
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
-          if (next !== 'home') window.scrollTo({ top: 0, behavior: 'instant' });
+          if (next.route !== 'home') window.scrollTo({ top: 0, behavior: 'instant' });
           else document.getElementById(location.hash.slice(1) || 'home')?.scrollIntoView({ behavior: 'instant' });
         })
       );
@@ -73,13 +78,15 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           {route === 'events' ? (
             <Events key="explorer" standalone />
+          ) : route === 'timeline' ? (
+            <TimelinePage key={divisionId} divisionId={divisionId} />
           ) : route === 'account' ? (
             <AccountPortal />
           ) : route === 'admin' ? (
             <AdminDashboard />
           ) : (
             <>
-              <Home />
+              <Home ready={!loading} />
               <About />
               <Events key="home-events" />
               <FestivalSections />

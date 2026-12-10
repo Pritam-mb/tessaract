@@ -31,15 +31,14 @@
   opacity: 1 !important;
 }
 
-/* Subtle top & bottom lighting gradients to frame the scene */
+/* Balanced radial vignette so centered hero text reads crisply over the TVA control room */
 .home::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 120px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 100%);
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 56% at 50% 48%, rgba(4, 8, 9, 0.58) 0%, rgba(4, 8, 9, 0.22) 65%, rgba(4, 8, 9, 0.5) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 20%);
   z-index: 1;
   pointer-events: none;
 }
@@ -164,14 +163,18 @@
   box-shadow: 0 0 16px rgba(229, 138, 43, 0.4);
 }
 
-/* Hero Section */
+/* Hero Section — centered horizontally, positioned just below the hanging TVA TV monitor */
 .hero {
   position: relative;
   z-index: 2;
-  margin-left: 20.5vw;
-  max-width: 480px;
-  margin-top: calc(28vh - 80px);
-  margin-bottom: 20px;
+  margin: clamp(195px, 29vh, 325px) auto auto;
+  max-width: 680px;
+  width: 100%;
+  padding: 12px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .subheading {
@@ -180,24 +183,43 @@
   font-weight: 600;
   letter-spacing: 5px;
   color: #cdc3b3;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .title {
   font-family: 'Orbitron', sans-serif;
-  font-size: 46px;
+  font-size: clamp(30px, 3.1vw, 46px);
   font-weight: 800;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   color: #ffffff;
   margin: 0 0 14px 0;
   line-height: 1.1;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
 }
 
-.title span {
+.title .title-version {
   color: #e58a2b;
   text-shadow: 0 0 18px rgba(229, 138, 43, 0.45);
+}
+
+.hyper-text {
+  display: inline-flex;
+  align-items: baseline;
+  cursor: pointer;
+}
+
+.hyper-char {
+  display: inline-block;
+  color: #ffffff;
+  width: 0.84em;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.hyper-char.hyper-space {
+  width: 0.35em;
 }
 
 .tagline {
@@ -206,28 +228,31 @@
   font-weight: 600;
   letter-spacing: 6px;
   color: #afa494;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .description {
-  border-left: 2px solid #e58a2b;
-  padding-left: 18px;
-  margin-bottom: 28px;
+  border-top: 1px solid rgba(229, 138, 43, 0.45);
+  padding-top: 12px;
+  margin-bottom: 22px;
+  max-width: 460px;
 }
 
 .description p {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 14px;
   line-height: 1.6;
-  color: #d6ccbe;
+  color: #e4ddd0;
   margin: 0 0 3px 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 
 .cta {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
@@ -392,8 +417,8 @@
     display: none;
   }
   .hero {
-    margin-left: 24px;
-    margin-right: 24px;
+    margin: clamp(160px, 25vh, 260px) auto auto;
+    padding: 16px 20px;
   }
   .title {
     font-size: 36px;

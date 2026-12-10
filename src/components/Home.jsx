@@ -1,10 +1,11 @@
 import React, { useRef, useEffect } from "react";
+import { HyperText } from "./HyperText";
 import "./Home.css";
-import bgPoster from "../../assets/Tesseract 4.0_ Timelines in Haze.png";
 
-const bgVideo = "/assets/gemini_generated_video_2bb1638e.mp4";
+const bgVideo = "/assets/dashboard.mp4";
+const bgPoster = "/assets/dashboard-poster.png";
 
-const Home = () => {
+const Home = ({ ready = true }) => {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -71,7 +72,10 @@ const Home = () => {
       <section className="hero">
         <p className="subheading">GNIT PRESENTS</p>
         <h1 className="title">
-          TESSERACT <span>2.0</span>
+          <HyperText as="span" duration={950} delay={120} trigger={ready} animateOnHover>
+            TESSERACT
+          </HyperText>{" "}
+          <span className="title-version">2.0</span>
         </h1>
         <p className="tagline">A MULTI-TIMELINE TECH FEST</p>
 

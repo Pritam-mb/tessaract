@@ -1,343 +1,418 @@
-/* ─── Events / Multiverse Section ──────────────────────────────── */
+/* ─── Events / Multiverse Section (Video + Minimal Icon Orbs + Time Door) */
 .events-section {
-  background: #060a08;
+  background: #040907;
   color: #f0ece1;
-  padding: 0 0 0;
+  padding: 0;
   position: relative;
   overflow: hidden;
   scroll-margin-top: 20px;
 }
 
-/* ─── Multiverse Hero Stage (Image 1 Aesthetic) ─────────────────── */
+/* ─── Full-Bleed Loki Throne Video Stage ───────────────────────── */
 .multiverse-stage {
   position: relative;
   width: 100%;
   min-height: 760px;
-  padding: 58px 6vw 28px;
+  padding: 36px 4vw 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
-  background:
-    radial-gradient(ellipse 65% 50% at 50% 42%, rgba(28, 72, 48, 0.42) 0%, rgba(10, 26, 20, 0.65) 48%, #050807 100%),
-    linear-gradient(180deg, #040706 0%, #091611 45%, #050908 100%);
+  background: #040907;
   overflow: hidden;
+  isolation: isolate;
 }
 
-/* Top Citadel Architectural Dome Halo */
-.multiverse-dome {
-  position: absolute;
-  top: -190px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(920px, 110vw);
-  height: 460px;
-  border-radius: 50%;
-  border: 1px solid rgba(196, 166, 108, 0.16);
-  box-shadow:
-    inset 0 0 90px rgba(84, 178, 122, 0.14),
-    0 0 110px rgba(212, 168, 86, 0.08);
-  background: radial-gradient(circle at 50% 70%, rgba(114, 182, 134, 0.12), transparent 68%);
-  pointer-events: none;
-  z-index: 0;
-}
-.multiverse-dome::after {
-  content: '';
-  position: absolute;
-  inset: 38px;
-  border-radius: 50%;
-  border: 1px dashed rgba(196, 166, 108, 0.14);
-}
-
-/* Atmospheric Bottom Mist */
-.multiverse-mist {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 210px;
-  background: linear-gradient(to top, #050807 15%, rgba(10, 28, 22, 0.62) 60%, transparent 100%);
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* Side Decorative TVA Banners (wide viewports) */
-.tva-banner {
-  position: absolute;
-  top: 24px;
-  width: 68px;
-  height: 195px;
-  background: linear-gradient(180deg, rgba(16, 44, 30, 0.72), rgba(10, 28, 20, 0.3));
-  border-left: 1px solid rgba(204, 172, 104, 0.25);
-  border-right: 1px solid rgba(204, 172, 104, 0.25);
-  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
-  display: grid;
-  place-items: center;
-  color: rgba(219, 182, 102, 0.65);
-  pointer-events: none;
-  z-index: 1;
-}
-.tva-banner svg {
-  width: 32px;
-  height: 32px;
-}
-.tva-banner-left {
-  left: 2.2vw;
-  transform: perspective(500px) rotateY(14deg);
-}
-.tva-banner-right {
-  right: 2.2vw;
-  transform: perspective(500px) rotateY(-14deg);
-}
-
-/* Full-stage Golden Streams SVG */
-.multiverse-streams {
+.events-bg-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
   pointer-events: none;
-  z-index: 1;
-}
-.stream-filament,
-.stream-fork,
-.stream-twig {
-  transition: stroke 0.35s ease, stroke-width 0.35s ease, stroke-opacity 0.35s ease;
-}
-.stream-group.active .stream-filament {
-  animation: streamPulse 3.6s ease-in-out infinite;
-}
-.stream-group.active .stream-fork {
-  animation: streamPulse 3.6s ease-in-out 0.35s infinite;
-}
-@keyframes streamPulse {
-  0%, 100% {
-    stroke-opacity: 0.88;
-  }
-  50% {
-    stroke-opacity: 1;
-  }
 }
 
-/* ─── Header ───────────────────────────────────────────────────── */
+/* Soft edge scrim only — keeps Loki, throne & timeline streams completely vivid */
+.events-video-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 8, 6, 0.7) 0%, rgba(3, 8, 6, 0.05) 22%, rgba(3, 8, 6, 0.04) 74%, #040907 100%),
+    radial-gradient(ellipse 52% 56% at 50% 48%, transparent 45%, rgba(2, 7, 5, 0.42) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ─── Top Header ───────────────────────────────────────────────── */
 .multiverse-header {
   position: relative;
   z-index: 4;
   text-align: center;
-  max-width: 780px;
+  max-width: 720px;
   margin: 0 auto;
 }
 .events-kicker {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font: 600 10px/1 'Orbitron', monospace;
+  font: 600 9.5px/1 'Orbitron', monospace;
   letter-spacing: 4px;
-  color: #d6c39c;
-  margin-bottom: 14px;
+  color: #dfd0ad;
+  margin-bottom: 8px;
 }
 .events-kicker span:first-child,
 .events-kicker span:last-child {
-  width: 30px;
+  width: 28px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(214, 195, 156, 0.7));
+  background: linear-gradient(90deg, transparent, rgba(223, 208, 173, 0.7));
 }
 .events-kicker span:last-child {
-  background: linear-gradient(270deg, transparent, rgba(214, 195, 156, 0.7));
+  background: linear-gradient(270deg, transparent, rgba(223, 208, 173, 0.7));
 }
 .multiverse-title {
   font-family: 'Cinzel', 'Rajdhani', serif;
-  font-size: clamp(28px, 3.8vw, 52px);
+  font-size: clamp(26px, 3.3vw, 44px);
   font-weight: 600;
   letter-spacing: 3px;
-  line-height: 1.12;
-  margin: 0 0 12px;
-  color: #f4efe4;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.75);
+  line-height: 1.1;
+  margin: 0 0 8px;
+  color: #f6f2e8;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.9);
 }
 .multiverse-title em {
   font-style: normal;
   color: #82cca0;
-  text-shadow: 0 0 26px rgba(130, 204, 160, 0.3);
+  text-shadow: 0 0 24px rgba(130, 204, 160, 0.45);
 }
 .multiverse-meta {
-  font: 500 11px/1.4 'Orbitron', 'Rajdhani', sans-serif;
+  font: 500 10px/1.3 'Orbitron', 'Rajdhani', sans-serif;
   letter-spacing: 3.5px;
-  color: #cbb894;
-  margin: 0 0 20px;
+  color: #d6c39c;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 .multiverse-meta span {
-  margin: 0 8px;
+  margin: 0 7px;
   opacity: 0.65;
 }
-.multiverse-quote {
-  display: inline-block;
-  text-align: left;
-  font: 400 12.5px/1.7 'Space Grotesk', sans-serif;
-  color: rgba(235, 232, 222, 0.82);
-  border-left: 1.5px solid rgba(218, 178, 99, 0.65);
-  padding: 2px 0 2px 16px;
-  margin: 0 auto;
-  max-width: 540px;
-}
 
-/* ─── Central Interactive Canvas (Keeper + Floating Portal Windows) */
-.multiverse-canvas {
+/* ─── Minimal Glowing Icon Orbs Placed Directly on Timeline Streams */
+.timeline-overlay-stage {
   position: relative;
-  width: 100%;
-  max-width: 1220px;
-  height: 410px;
-  margin: 10px auto 0;
   z-index: 4;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.nexus-keeper {
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 265px;
-  height: 330px;
-  pointer-events: none;
-  z-index: 2;
-}
-.keeper-svg {
   width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 28px rgba(242, 196, 100, 0.2));
+  max-width: 1360px;
+  height: 495px;
+  margin: 4px auto 0;
 }
 
-/* Floating Portal Preview Windows */
-.timeline-portal {
+.timeline-orb-btn {
   position: absolute;
   appearance: none;
   background: none;
   border: 0;
-  padding: 0;
+  padding: 6px;
   cursor: pointer;
-  z-index: 3;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #f2efe4;
+  transition: transform 0.3s ease;
 }
-.portal-frame {
-  position: relative;
-  width: 186px;
-  height: 108px;
-  border-radius: 4px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--gem) 45%, rgba(235, 195, 118, 0.45));
-  background: #0a1412;
+
+.orb-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--gem) 55%, rgba(244, 205, 113, 0.5));
+  background: radial-gradient(circle, color-mix(in srgb, var(--gem) 16%, rgba(4, 12, 9, 0.78)), rgba(4, 10, 8, 0.85));
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.72),
-    0 0 18px color-mix(in srgb, var(--gem) 24%, transparent);
-  transition: border-color 0.3s, box-shadow 0.35s;
+    0 0 24px color-mix(in srgb, var(--gem) 32%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--gem) 18%, transparent);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-.portal-art {
+
+.orb-core {
   width: 100%;
   height: 100%;
-  display: block;
-  object-fit: cover;
-  opacity: 0.92;
-}
-.portal-overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 18px 10px 7px;
-  background: linear-gradient(to top, rgba(4, 8, 7, 0.92) 15%, transparent 100%);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px;
-}
-.portal-tag {
-  font: 700 9px/1 'Orbitron', monospace;
-  letter-spacing: 2px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--gem) 45%, transparent);
+  display: grid;
+  place-items: center;
   color: var(--gem);
 }
-.portal-sub {
-  font: 600 7px/1 monospace;
-  letter-spacing: 1px;
-  color: rgba(230, 226, 214, 0.68);
+.orb-core .node-icon {
+  width: 26px;
+  height: 26px;
 }
 
-/* Specific Portal Positions + Perspective Tilts matching Image 1 */
-.portal-left-top {
-  left: 6%;
-  top: 22px;
-  transform: perspective(650px) rotateY(18deg) rotateZ(-4deg);
+.orb-label {
+  font: 700 10.5px/1 'Orbitron', monospace;
+  letter-spacing: 3px;
+  color: #f6f2e8;
+  text-shadow: 0 2px 10px #000, 0 0 14px color-mix(in srgb, var(--gem) 50%, transparent);
 }
-.portal-left-bottom {
-  left: 2%;
-  top: 174px;
-  transform: perspective(650px) rotateY(22deg) rotateZ(4deg);
-}
-.portal-right-top {
-  right: 8%;
-  top: 12px;
-  transform: perspective(650px) rotateY(-18deg) rotateZ(4deg);
-}
-.portal-right-mid {
-  right: 2%;
-  top: 146px;
-  transform: perspective(650px) rotateY(-22deg) rotateZ(-3deg);
-}
-.portal-right-bottom {
-  right: 14%;
-  top: 274px;
-  transform: perspective(650px) rotateY(-14deg) rotateZ(2deg);
+.orb-hint {
+  font: 600 8px/1 'Rajdhani', monospace;
+  letter-spacing: 1.6px;
+  color: color-mix(in srgb, var(--gem) 75%, #d6dfd8);
+  background: rgba(4, 10, 8, 0.78);
+  border: 1px solid color-mix(in srgb, var(--gem) 35%, transparent);
+  padding: 3px 8px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
 }
 
-.timeline-portal:hover,
-.timeline-portal.active {
-  z-index: 5;
-  transform: perspective(650px) rotateY(0deg) rotateZ(0deg) translateY(-6px) scale(1.06);
+.timeline-orb-btn:hover,
+.timeline-orb-btn.active {
+  transform: translateY(-4px) scale(1.06);
+  z-index: 6;
 }
-.timeline-portal:hover .portal-frame,
-.timeline-portal.active .portal-frame {
+.timeline-orb-btn:hover .orb-ring,
+.timeline-orb-btn.active .orb-ring {
   border-color: var(--gem);
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.8),
-    0 0 28px color-mix(in srgb, var(--gem) 55%, transparent);
+    0 0 36px color-mix(in srgb, var(--gem) 65%, transparent),
+    0 0 16px rgba(244, 205, 113, 0.45);
+}
+.timeline-orb-btn:hover .orb-label,
+.timeline-orb-btn.active .orb-label {
+  color: var(--gem);
+}
+.timeline-orb-btn:hover .orb-hint,
+.timeline-orb-btn.active .orb-hint {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Centered Chamfered EXPLORE TIMELINES Button */
+/* Exact Placement Along Loki's Left & Right Golden Streams */
+.orb-left-top {
+  left: 11%;
+  top: 78px;
+}
+.orb-left-bottom {
+  left: 14%;
+  top: 290px;
+}
+.orb-right-top {
+  right: 12%;
+  top: 66px;
+}
+.orb-right-mid {
+  right: 8%;
+  top: 215px;
+}
+.orb-right-bottom {
+  right: 16%;
+  top: 348px;
+}
+
+/* Centered Chamfered ENTER PORTAL Button */
 .explore-timelines-btn {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
   z-index: 6;
-  margin-bottom: 22px;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 28px;
-  background: rgba(16, 18, 15, 0.88);
-  color: #f3deb0;
-  border: 1px solid rgba(219, 179, 102, 0.65);
-  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
-  font: 600 10.5px/1 'Orbitron', monospace;
-  letter-spacing: 3px;
+  gap: 10px;
+  padding: 11px 24px;
+  background: rgba(9, 14, 11, 0.88);
+  color: #f5e2b8;
+  border: 1px solid rgba(219, 179, 102, 0.72);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+  font: 600 10px/1 'Orbitron', monospace;
+  letter-spacing: 2.5px;
   cursor: pointer;
-  box-shadow: 0 0 28px rgba(219, 179, 102, 0.22);
+  box-shadow: 0 0 26px rgba(219, 179, 102, 0.28);
   transition: transform 0.25s, color 0.25s, background 0.25s, box-shadow 0.25s;
 }
 .explore-timelines-btn:hover {
-  transform: translateY(-2px);
-  background: rgba(34, 30, 18, 0.96);
-  color: #fff6de;
-  box-shadow: 0 0 36px rgba(242, 196, 100, 0.42);
+  transform: translateX(-50%) translateY(-2px);
+  background: rgba(24, 28, 18, 0.96);
+  color: #fff8e2;
+  box-shadow: 0 0 34px rgba(242, 196, 100, 0.5);
 }
 
-/* ─── Bottom 5-Node Timeline Bar (Exact Image 1 Style) ──────────── */
+/* ─── TVA Time Door Fullscreen Transformation Overlay ──────────── */
+.timedoor-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  background: #030406;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: doorOverlayFade 0.28s ease-out;
+}
+@keyframes doorOverlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.timedoor-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 40px color-mix(in srgb, var(--stone) 55%, transparent));
+}
+
+.timedoor-hud {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 28px 34px;
+  max-width: 640px;
+  width: min(640px, 92vw);
+  background: radial-gradient(ellipse at center, rgba(4, 7, 8, 0.78) 0%, rgba(4, 7, 8, 0.42) 68%, transparent 100%);
+  animation: doorTextZoom 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes doorTextZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.timedoor-loader {
+  margin: 22px auto 0;
+  max-width: 360px;
+}
+.timedoor-loader-track {
+  height: 5px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(244, 205, 113, 0.35);
+  overflow: hidden;
+  border-radius: 999px;
+}
+.timedoor-loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f3cf85, var(--stone));
+  box-shadow: 0 0 14px var(--stone);
+  transition: width 0.08s linear;
+}
+.timedoor-loader-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font: 600 9px/1 'Orbitron', monospace;
+  letter-spacing: 2px;
+  color: #e2dcd0;
+}
+.timedoor-loader-meta strong {
+  color: var(--stone);
+}
+
+.timedoor-kicker {
+  font: 600 9px/1 'Orbitron', monospace;
+  letter-spacing: 3.5px;
+  color: #f3cf85;
+  margin: 0 0 18px;
+  text-shadow: 0 2px 10px #000;
+}
+
+.timedoor-icon-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--stone);
+  background: rgba(6, 10, 9, 0.78);
+  display: grid;
+  place-items: center;
+  color: var(--stone);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--stone) 65%, transparent);
+}
+.timedoor-icon-badge .node-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.timedoor-moving {
+  font: 600 11px/1.4 'Rajdhani', sans-serif;
+  letter-spacing: 5px;
+  color: #e8e0cf;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 12px #000;
+}
+
+.timedoor-target {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(24px, 3.8vw, 44px);
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--stone);
+  margin: 0 0 10px;
+  text-shadow:
+    0 2px 18px #000,
+    0 0 28px color-mix(in srgb, var(--stone) 65%, transparent);
+}
+
+.timedoor-sub {
+  font: 600 10px/1 'Orbitron', monospace;
+  letter-spacing: 3px;
+  color: #d8d2c5;
+  margin: 0;
+  text-shadow: 0 2px 10px #000;
+}
+
+.timedoor-skip {
+  position: fixed;
+  right: 26px;
+  bottom: 24px;
+  z-index: 3;
+  appearance: none;
+  background: rgba(6, 10, 9, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #e2dcd0;
+  padding: 10px 16px;
+  font: 600 9px 'Orbitron', monospace;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.timedoor-skip:hover {
+  border-color: var(--stone);
+  color: var(--stone);
+}
+
+/* ─── Bottom 5-Node Timeline Bar ───────────────────────────────── */
 .timeline-bar-wrap {
   position: relative;
   z-index: 5;
   width: 100%;
   max-width: 1120px;
-  margin: 8px auto 0;
+  margin: 12px auto 0;
   padding-top: 8px;
 }
 .timeline-track-line {
   position: absolute;
-  top: 26px;
+  top: 25px;
   left: 10%;
   right: 10%;
   height: 1px;
@@ -369,11 +444,11 @@
   color: #9da8a4;
   cursor: pointer;
   text-align: center;
-  padding: 2px 6px 10px;
+  padding: 2px 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   transition: color 0.3s ease, transform 0.3s ease;
 }
 .node-icon-wrap {
@@ -383,16 +458,16 @@
   display: grid;
   place-items: center;
   color: color-mix(in srgb, var(--gem) 82%, #ffffff);
-  background: radial-gradient(circle, rgba(10, 18, 16, 0.95) 55%, transparent 100%);
+  background: radial-gradient(circle, rgba(8, 16, 13, 0.95) 55%, transparent 100%);
   transition: transform 0.3s ease, filter 0.3s ease, color 0.3s ease;
 }
 .node-icon {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 .node-name {
   display: block;
-  font: 600 11.5px/1 'Orbitron', 'Rajdhani', sans-serif;
+  font: 600 11px/1 'Orbitron', 'Rajdhani', sans-serif;
   letter-spacing: 3px;
   color: #dedad0;
   transition: color 0.3s ease;
@@ -420,7 +495,7 @@
   color: #c9c3b6;
 }
 
-/* ─── Realm Panel & Event Grid (unchanged clean structure) ─────── */
+/* ─── Realm Panel & Event Grid ─────────────────────────────────── */
 .realm-panel {
   max-width: 1400px;
   margin: 0 auto;
@@ -734,8 +809,9 @@
 }
 
 .timeline-node:focus-visible,
-.timeline-portal:focus-visible,
+.timeline-orb-btn:focus-visible,
 .explore-timelines-btn:focus-visible,
+.timedoor-skip:focus-visible,
 .event-card:focus-visible,
 .modal-close:focus-visible {
   outline: 2px solid var(--gem, var(--stone, #82cca0));
@@ -743,63 +819,48 @@
 }
 
 /* ─── Responsive ───────────────────────────────────────────────── */
-@media (max-width: 1080px) {
-  .tva-banner {
-    display: none;
-  }
-  .portal-frame {
-    width: 152px;
-    height: 90px;
-  }
-  .portal-left-top {
-    left: 2%;
-  }
-  .portal-right-top {
-    right: 2%;
-  }
-  .portal-right-bottom {
-    right: 8%;
-  }
+@media (max-width: 1000px) {
   .event-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+  .orb-left-top { left: 5%; }
+  .orb-left-bottom { left: 7%; }
+  .orb-right-top { right: 5%; }
+  .orb-right-mid { right: 4%; }
+  .orb-right-bottom { right: 8%; }
 }
 
 @media (max-width: 780px) {
   .multiverse-stage {
     min-height: auto;
-    padding: 46px 5vw 24px;
+    padding: 36px 5vw 20px;
   }
-  .multiverse-canvas {
+  .timeline-overlay-stage {
     height: auto;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
+    justify-items: center;
     margin-top: 26px;
   }
-  .nexus-keeper,
-  .multiverse-streams {
+  .timeline-orb-btn {
+    position: static;
+  }
+  .timeline-orb-btn .orb-hint {
     display: none;
   }
-  .timeline-portal {
-    position: static;
-    transform: none !important;
-  }
-  .timeline-portal:last-of-type {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-  .portal-frame {
-    width: 100%;
-    height: 100px;
-  }
-  .timeline-portal:last-of-type .portal-frame {
-    width: min(260px, 75vw);
+  .orb-ring {
+    width: 54px;
+    height: 54px;
   }
   .explore-timelines-btn {
+    position: static;
+    transform: none;
     grid-column: 1 / -1;
-    justify-self: center;
-    margin: 12px 0 6px;
+    margin-top: 8px;
+  }
+  .explore-timelines-btn:hover {
+    transform: translateY(-2px);
   }
   .timeline-track-line {
     display: none;
@@ -846,18 +907,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stream-group.active .stream-filament,
-  .stream-group.active .stream-fork {
-    animation: none;
-  }
-  .stream-filament,
-  .stream-fork,
-  .stream-twig,
-  .timeline-portal,
+  .timeline-orb-btn,
+  .orb-ring,
+  .orb-hint,
   .timeline-node,
   .node-icon-wrap,
   .explore-timelines-btn,
   .event-card {
     transition: none;
+  }
+  .timedoor-transition,
+  .timedoor-hud {
+    animation: none;
   }
 }
