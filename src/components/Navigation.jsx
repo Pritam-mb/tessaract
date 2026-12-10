@@ -1,14 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { useShortlist } from '../useShortlist';
 import { useAuth } from '../context/AuthContext';
+import {
+  getThemeAudioState,
+  subscribeThemeAudio,
+  toggleThemeAudio,
+} from '../lib/themeAudio';
 import AuthModal from './AuthModal';
 
 export default function Navigation({ eventPage, route = 'home' }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [audioState, setAudioState] = useState(() => getThemeAudioState());
   const { saved } = useShortlist();
   const { user, isAdmin } = useAuth();
+
+  useEffect(() => subscribeThemeAudio(setAudioState), []);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 30);
@@ -78,6 +86,23 @@ export default function Navigation({ eventPage, route = 'home' }) {
           ))}
         </nav>
         <div className="nav-actions">
+          <button
+            type="button"
+            className={`nav-audio-btn ${audioState.playing ? 'is-playing' : ''}`}
+            onClick={toggleThemeAudio}
+            aria-pressed={audioState.playing}
+            aria-label={audioState.playing ? 'Pause Loki background theme' : 'Play Loki background theme'}
+            title={audioState.playing ? 'Pause Loki Theme' : 'Play Loki Theme'}
+          >
+            <span className="audio-eq" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="audio-label">
+              {audioState.playing ? 'THEME ON' : 'THEME OFF'}
+            </span>
+          </button>
           {user ? (
             <a className="nav-auth-btn" href="#/account" title={user.email}>
               ACCOUNT

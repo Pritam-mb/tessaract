@@ -831,6 +831,60 @@
   gap: 10px;
   flex-shrink: 0;
 }
+.nav-audio-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 9px monospace;
+  letter-spacing: 1.5px;
+  border: 1px solid rgba(232, 168, 86, 0.42);
+  background: rgba(232, 168, 86, 0.08);
+  color: #f3c17a;
+  padding: 10px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.nav-audio-btn:hover {
+  background: rgba(232, 168, 86, 0.2);
+  border-color: #f3c17a;
+}
+.nav-audio-btn .audio-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.nav-audio-btn .audio-eq i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.nav-audio-btn.is-playing .audio-eq i:nth-child(1) {
+  animation: eqBar 0.75s ease-in-out infinite alternate;
+}
+.nav-audio-btn.is-playing .audio-eq i:nth-child(2) {
+  animation: eqBar 0.55s ease-in-out 0.18s infinite alternate;
+}
+.nav-audio-btn.is-playing .audio-eq i:nth-child(3) {
+  animation: eqBar 0.85s ease-in-out 0.34s infinite alternate;
+}
+@keyframes eqBar {
+  from { height: 3px; }
+  to { height: 11px; }
+}
+@media (max-width: 680px) {
+  .nav-audio-btn {
+    padding: 8px 9px;
+    font-size: 8px;
+  }
+  .nav-audio-btn .audio-label {
+    display: none;
+  }
+}
 .nav-auth-btn {
   font: 9px monospace;
   letter-spacing: 1.5px;

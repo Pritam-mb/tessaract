@@ -1,10 +1,10 @@
 /* ─── Dedicated Division Timeline Page (#/timeline/:id) ────────── */
 .timeline-segment-page {
   position: relative;
-  min-height: 90dvh;
+  min-height: 92dvh;
   background: #050a08;
   color: #f0ece1;
-  padding: 108px clamp(20px, 4.5vw, 64px) 84px;
+  padding: 106px clamp(16px, 4vw, 56px) 84px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -20,8 +20,8 @@
 }
 
 .segment-topbar {
-  max-width: 1360px;
-  margin: 0 auto 28px;
+  max-width: 1320px;
+  margin: 0 auto 24px;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
@@ -69,380 +69,566 @@
 }
 
 .segment-header {
-  max-width: 1360px;
-  margin: 0 auto 30px;
+  max-width: 1320px;
+  margin: 0 auto 26px;
 }
 .segment-header h1 {
   font-family: 'Cinzel', 'Orbitron', serif;
-  font-size: clamp(28px, 3.8vw, 50px);
+  font-size: clamp(28px, 3.6vw, 48px);
   font-weight: 700;
   letter-spacing: 3px;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--stone);
   text-shadow: 0 0 32px color-mix(in srgb, var(--stone) 32%, transparent);
 }
 .segment-quote {
-  font-size: 15px;
+  font-size: 14.5px;
   color: #d6dfd9;
   margin: 0;
   max-width: 720px;
   line-height: 1.55;
 }
 
-/* ─── Two-Column Parallel Workspace: TemPad (Left) + Event Card (Right) ─── */
-.tempad-parallel-grid {
-  max-width: 1360px;
+/* ─── Unified TVA TemPad Hardware Device ───────────────────────── */
+.tempad-device-shell {
+  max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.92fr);
-  gap: clamp(20px, 2.8vw, 40px);
-  align-items: start;
+  grid-template-columns: clamp(90px, 10.5vw, 148px) 1fr;
+  border-radius: 14px;
+  padding: 4px;
+  background: linear-gradient(160deg, #9a8d7a 0%, #5c5346 48%, #3c362e 100%);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.78),
+    0 0 48px rgba(222, 128, 50, 0.12),
+    inset 0 1px 0 rgba(255, 246, 224, 0.45);
 }
 
-/* ─── Left Section: TVA TemPad Hardware + Interactive CRT ─────── */
-.tempad-column {
+/* Left Grip Module with Cyan-Blue Semicircle Rim */
+.tempad-grip-module {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.tempad-console-bar {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 0 4px;
-}
-
-.tempad-console-tag {
-  font: 600 9.5px/1 'Orbitron', monospace;
-  letter-spacing: 2.2px;
-  color: #de8032;
-}
-
-.tempad-console-slot {
-  font: 600 9.5px/1 'Orbitron', monospace;
-  letter-spacing: 2px;
-  color: #cbb894;
-}
-
-.tempad-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  container-type: inline-size;
-  background: #000;
-  border-radius: 12px;
-  border: 1px solid rgba(222, 128, 50, 0.28);
+  padding: 12px 10px;
+  border-radius: 10px 0 0 10px;
+  border-right: 3px solid #231e18;
+  background: linear-gradient(90deg, #8f8473 0%, #6d6354 55%, #847968 100%);
   box-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.72),
-    0 0 44px rgba(222, 128, 50, 0.12);
+    inset 1px 1px 0 rgba(255, 248, 232, 0.36),
+    inset -3px 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.tempad-grip-cap {
+  height: 22%;
+  min-height: 54px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #4b4338, #706658 55%, #3f382f);
+  border: 1px solid rgba(28, 22, 16, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 220, 0.25);
+}
+
+.tempad-grip-well {
+  position: relative;
+  flex: 1;
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   overflow: hidden;
 }
 
-.tempad-hardware-img {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
+.tempad-crescent-ring {
+  width: 155%;
+  aspect-ratio: 1;
+  margin-right: -68%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 50%, #5c5345 0%, #3a342c 72%);
+  border: 8px solid #8ec8e8;
+  box-shadow:
+    0 0 16px rgba(126, 196, 238, 0.5),
+    inset 0 0 14px rgba(0, 0, 0, 0.72),
+    -4px 0 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Main Metallic Screen Chassis */
+.tempad-chassis-body {
+  position: relative;
+  border-radius: 0 10px 10px 0;
+  padding: clamp(16px, 2.3vw, 28px) clamp(16px, 2.5vw, 32px) clamp(24px, 3vw, 34px);
+  background: linear-gradient(145deg, #c6bcb0 0%, #988e80 38%, #776e61 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 250, 240, 0.55),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.48);
+}
+
+.tempad-stamped-tva {
+  position: absolute;
+  right: 16px;
+  bottom: 7px;
+  font: 900 13px/1 'Orbitron', monospace;
+  letter-spacing: 3px;
+  color: rgba(45, 39, 32, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 248, 235, 0.42);
   user-select: none;
   pointer-events: none;
 }
 
-.tempad-crt-scanlines {
+/* Dark Amber Pixel-Grid CRT Screen Inside TemPad */
+.tempad-crt-monitor {
+  position: relative;
+  background-color: #070402;
+  background-image:
+    linear-gradient(rgba(222, 128, 50, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(222, 128, 50, 0.13) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 3px solid #16110b;
+  outline: 2px solid #d97c2f;
+  outline-offset: -7px;
+  padding: clamp(18px, 2.4vw, 28px);
+  color: #eb9344;
+  box-shadow:
+    inset 0 0 42px rgba(0, 0, 0, 0.9),
+    inset 0 0 24px rgba(222, 128, 50, 0.14);
+  overflow: hidden;
+}
+
+.crt-scanline-layer {
   position: absolute;
-  left: 23.1%;
-  top: 18.5%;
-  width: 68.5%;
-  height: 64%;
+  inset: 0;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0) 0px,
-    rgba(0, 0, 0, 0) 2px,
-    rgba(0, 0, 0, 0.18) 3px
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.2) 3px
   );
   pointer-events: none;
-  z-index: 3;
+  z-index: 2;
 }
 
-/* Interactive Menu Box overlaid in clean right region of CRT screen */
-.tempad-menu-box {
-  position: absolute;
-  left: 61.5%;
-  top: 20.6%;
-  width: 28.9%;
-  height: 50.6%;
-  padding: 0.9cqw;
-  background: rgba(7, 4, 2, 0.9);
-  border: 0.24cqw solid #de8032;
-  box-shadow:
-    inset 0 0 1.2cqw rgba(222, 128, 50, 0.18),
-    0.4cqw 0.4cqw 0 rgba(222, 128, 50, 0.38);
+/* ─── CRT Top Bar with Pagination Tabs ─────────────────────────── */
+.crt-top-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px solid rgba(222, 128, 50, 0.48);
+}
+
+.crt-top-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #f09a4a;
+  text-shadow: 0 0 8px rgba(232, 134, 48, 0.4);
+}
+
+.crt-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #f09a4a;
+  box-shadow: 0 0 10px #f09a4a;
+  animation: crtBlink 1.4s steps(2, start) infinite;
+}
+@keyframes crtBlink {
+  50% { opacity: 0.35; }
+}
+
+.crt-pagination-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crt-page-tab {
+  appearance: none;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1.5px solid rgba(222, 128, 50, 0.65);
+  background: rgba(12, 7, 3, 0.9);
+  color: #eb9344;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.crt-page-tab:hover {
+  background: rgba(222, 128, 50, 0.22);
+  color: #ffd099;
+}
+.crt-page-tab.active {
+  background: #de8032;
+  color: #090502;
+  border-color: #f3a661;
+  box-shadow: 0 0 12px rgba(222, 128, 50, 0.55);
+}
+
+.crt-top-counter {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #d98236;
+}
+
+/* ─── Inner CRT Split: Miss Minutes + Event Menu (Left) | Card (Right) ─── */
+.crt-interior-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(18px, 2.6vw, 32px);
+  align-items: stretch;
+}
+
+.crt-left-pane {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.38cqw;
-  z-index: 4;
+  gap: 14px;
 }
 
-.tempad-menu-btn {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: #e98b39;
-  padding: 0 0.75cqw;
+.crt-miss-row {
   display: flex;
   align-items: center;
-  gap: 0.5cqw;
+  gap: 12px;
+  padding: 8px 6px 4px;
+}
+
+.crt-left-glyphs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.crt-left-glyphs span {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #de8032;
+  background: rgba(222, 128, 50, 0.25);
+  box-shadow: inset 2px 2px 0 #de8032;
+}
+
+.crt-miss-minutes-img {
+  width: clamp(145px, 15vw, 200px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(222, 128, 50, 0.38));
+  user-select: none;
+}
+
+/* Boxed * Event List inside CRT */
+.crt-event-menu {
+  background: rgba(7, 4, 2, 0.88);
+  border: 2px solid #de8032;
+  box-shadow: 5px 5px 0 rgba(222, 128, 50, 0.38);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.crt-menu-heading {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(235, 147, 68, 0.75);
+  padding: 2px 8px 6px;
+  border-bottom: 1px dashed rgba(222, 128, 50, 0.35);
+  margin-bottom: 3px;
+}
+
+.crt-menu-item {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #ec9243;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   text-align: left;
   cursor: pointer;
   font-family: 'Share Tech Mono', 'Consolas', 'Courier New', monospace;
-  font-size: 1.38cqw;
+  font-size: 14.5px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.9px;
   text-transform: uppercase;
-  text-shadow: 0 0 0.5cqw rgba(233, 139, 57, 0.45);
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s, color 0.14s;
 }
-
-.tempad-menu-btn:hover {
-  background: rgba(222, 128, 50, 0.22);
-  color: #ffbd78;
+.crt-menu-item:hover {
+  background: rgba(222, 128, 50, 0.2);
+  color: #ffd099;
 }
-
-.tempad-menu-btn:focus-visible {
-  outline: 0.2cqw solid #ffcf96;
-  outline-offset: -0.2cqw;
-}
-
-.tempad-menu-btn.active {
+.crt-menu-item.active {
   background: #de8032;
   color: #090502;
-  text-shadow: none;
-  box-shadow: 0 0 1.1cqw rgba(222, 128, 50, 0.5);
+  box-shadow: 0 0 14px rgba(222, 128, 50, 0.45);
 }
 
-.tempad-menu-star {
+.crt-menu-star {
   flex-shrink: 0;
-  font-size: 1.45cqw;
 }
-
-.tempad-menu-label {
+.crt-menu-name {
+  flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.crt-menu-num {
+  font-size: 12px;
+  opacity: 0.78;
+}
 
-/* Bottom CRT Coordinate & TVA Footer */
-.tempad-crt-footer {
-  position: absolute;
-  left: 24.4%;
-  bottom: 19.3%;
-  width: 47%;
+/* Prev / Next Buttons inside CRT */
+.crt-step-controls {
   display: flex;
   align-items: center;
-  gap: 2.4cqw;
-  font-family: 'Share Tech Mono', 'Consolas', 'Courier New', monospace;
-  font-size: 1.48cqw;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #e68635;
-  text-shadow: 0 0 0.55cqw rgba(230, 134, 53, 0.5);
-  pointer-events: none;
-  z-index: 4;
-}
-
-.tempad-crt-tva {
-  position: absolute;
-  right: 9.7%;
-  bottom: 18.9%;
-  padding: 0.15cqw 0.7cqw;
-  border: 0.2cqw solid rgba(222, 128, 50, 0.8);
-  background: rgba(12, 6, 2, 0.85);
-  font-family: 'Orbitron', monospace;
-  font-size: 1.95cqw;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  line-height: 1.05;
-  color: #de8032;
-  text-shadow: 0 0 0.6cqw rgba(222, 128, 50, 0.45);
-  pointer-events: none;
-  z-index: 4;
-}
-
-.tempad-helper-bar {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
   gap: 8px;
-  padding: 2px 4px;
-  font: 600 9.5px/1.2 'Orbitron', monospace;
-  letter-spacing: 1.8px;
-  color: #8f9e96;
+  margin-top: auto;
 }
 
-.tempad-division-code {
-  color: var(--stone);
+.crt-step-btn {
+  appearance: none;
+  background: rgba(12, 7, 3, 0.92);
+  border: 1.5px solid #de8032;
+  color: #ec9243;
+  padding: 8px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.crt-step-btn:hover {
+  background: #de8032;
+  color: #090502;
 }
 
-/* ─── Right Section: Event Detail Card ─────────────────────────── */
-.event-detail-column {
+.crt-step-hint {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: rgba(235, 147, 68, 0.72);
+}
+
+/* ─── Right Pane Inside TemPad CRT: Event Briefing Card ─────────── */
+.crt-event-window {
+  background: rgba(9, 5, 2, 0.88);
+  border: 2px solid #de8032;
+  box-shadow:
+    inset 0 0 26px rgba(222, 128, 50, 0.1),
+    6px 6px 0 rgba(222, 128, 50, 0.34);
+  padding: clamp(20px, 2.4vw, 30px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
 
-.sequence-card {
-  background: linear-gradient(155deg, rgba(16, 26, 22, 0.94), rgba(8, 13, 11, 0.97));
-  border: 1px solid color-mix(in srgb, var(--stone) 30%, rgba(255, 255, 255, 0.14));
-  padding: 28px 30px;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.25s;
-}
-.sequence-card:hover {
-  border-color: var(--stone);
-}
-
-.sequence-card-head {
+.crt-event-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 12px;
-}
-.sequence-category {
-  display: block;
-  font: 600 9.5px/1 'Orbitron', monospace;
-  letter-spacing: 2.5px;
-  color: var(--stone);
-  margin-bottom: 8px;
-}
-.sequence-card h2 {
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(24px, 2.3vw, 34px);
-  font-weight: 700;
-  margin: 0;
-  color: #f6f2e8;
-}
-.sequence-step-tag {
-  font: 9px monospace;
-  letter-spacing: 2px;
-  color: #cbb894;
-  border: 1px solid rgba(203, 184, 148, 0.28);
-  padding: 6px 10px;
-  white-space: nowrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(222, 128, 50, 0.38);
 }
 
-.sequence-lead {
-  font-size: 15px;
-  color: #e4ded0;
-  line-height: 1.55;
-  margin: 0 0 10px;
-  font-weight: 500;
+.crt-event-category {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #d98236;
+  margin-bottom: 6px;
 }
-.sequence-full-desc {
-  font-size: 13.5px;
-  color: #9baaa2;
+
+.crt-event-window h2 {
+  font-family: 'Rajdhani', 'Orbitron', sans-serif;
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin: 0;
+  color: #ffcf96;
+  text-shadow: 0 0 16px rgba(222, 128, 50, 0.38);
+}
+
+.crt-event-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  color: #090502;
+  background: #de8032;
+  padding: 5px 10px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.crt-event-lead {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ffe0b8;
+  margin: 0 0 12px;
+}
+
+.crt-event-desc {
+  font-size: 14px;
   line-height: 1.72;
+  color: #d9b898;
   margin: 0 0 22px;
 }
 
-.sequence-meta-strip {
+.crt-meta-box {
   display: grid;
-  grid-template-columns: 1fr 1.45fr;
+  grid-template-columns: 1fr 1.55fr;
   gap: 14px;
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border-left: 2px solid var(--stone);
+  padding: 13px 15px;
+  border: 1px dashed rgba(222, 128, 50, 0.45);
+  background: rgba(222, 128, 50, 0.06);
   margin-bottom: 22px;
 }
-.sequence-meta-strip span {
+.crt-meta-box span {
   display: block;
-  font: 8px monospace;
-  letter-spacing: 2px;
-  color: #7c8c84;
-  margin-bottom: 5px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  color: #d98236;
+  margin-bottom: 4px;
 }
-.sequence-meta-strip strong {
-  font-size: 12.5px;
-  color: #dde5e0;
+.crt-meta-box strong {
+  font-size: 13px;
+  color: #f9dfc2;
   font-weight: 500;
 }
 
-.sequence-actions {
+.crt-event-actions {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-/* ─── Prev / Next Footer Controls ──────────────────────────────── */
-.pager-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.pager-nav-btn {
+.crt-register-btn {
   appearance: none;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 14px 16px;
-  color: #f0ece1;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
-  text-align: left;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
-}
-.pager-nav-btn.next {
-  align-items: flex-end;
-  text-align: right;
-}
-.pager-nav-btn span {
-  font: 600 9px/1 'Orbitron', monospace;
+  border: 2px solid #f2a25a;
+  background: #de8032;
+  color: #090502;
+  padding: 13px 22px;
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 800;
   letter-spacing: 2px;
-  color: var(--stone);
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(222, 128, 50, 0.35);
+  transition: transform 0.16s, background-color 0.16s, box-shadow 0.16s;
 }
-.pager-nav-btn strong {
-  font: 600 15px/1.2 'Rajdhani', sans-serif;
-  color: #f6f2e8;
-}
-.pager-nav-btn:hover {
-  border-color: var(--stone);
-  background: color-mix(in srgb, var(--stone) 10%, transparent);
-  transform: translateY(-2px);
+.crt-register-btn:hover {
+  background: #f59c4d;
+  transform: translateY(-1px);
+  box-shadow: 0 0 26px rgba(245, 156, 77, 0.55);
 }
 
-@media (max-width: 1020px) {
-  .tempad-parallel-grid {
+.crt-save-btn {
+  appearance: none;
+  border: 1.5px solid rgba(222, 128, 50, 0.72);
+  background: transparent;
+  color: #f09a4a;
+  padding: 13px 18px;
+  font-family: 'Orbitron', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+.crt-save-btn:hover,
+.crt-save-btn.saved {
+  background: rgba(222, 128, 50, 0.22);
+  color: #ffd6a6;
+}
+
+/* ─── Bottom CRT Coordinate & TVA Strip ────────────────────────── */
+.crt-bottom-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1.5px solid rgba(222, 128, 50, 0.45);
+}
+
+.crt-coords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #e68635;
+}
+
+.crt-tva-emblem {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #090502;
+  background: #de8032;
+  padding: 3px 12px;
+  box-shadow: 0 0 12px rgba(222, 128, 50, 0.4);
+}
+
+@media (max-width: 980px) {
+  .tempad-device-shell {
     grid-template-columns: 1fr;
-    gap: 24px;
+  }
+  .tempad-grip-module {
+    display: none;
+  }
+  .tempad-chassis-body {
+    border-radius: 10px;
+  }
+  .crt-interior-grid {
+    grid-template-columns: 1fr;
+  }
+  .crt-miss-row {
+    justify-content: center;
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .timeline-segment-page {
-    padding: 92px 4.5vw 64px;
+    padding: 90px 3.5vw 60px;
   }
-  .sequence-card {
-    padding: 22px 18px;
-  }
-  .sequence-card-head {
+  .crt-event-head {
     flex-direction: column;
   }
-  .sequence-meta-strip,
-  .pager-nav {
+  .crt-meta-box {
     grid-template-columns: 1fr;
   }
-  .pager-nav-btn.next {
-    align-items: flex-start;
-    text-align: left;
+  .crt-event-actions button {
+    width: 100%;
+    text-align: center;
   }
 }

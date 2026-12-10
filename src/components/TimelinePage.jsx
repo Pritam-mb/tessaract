@@ -58,8 +58,8 @@ export default function TimelinePage({ divisionId }) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         cardRef.current,
-        { autoAlpha: 0, x: 18 },
-        { autoAlpha: 1, x: 0, duration: 0.34, ease: 'power2.out', clearProps: 'all' }
+        { autoAlpha: 0, y: 10 },
+        { autoAlpha: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'all' }
       );
     });
     return () => ctx.revert();
@@ -102,143 +102,188 @@ export default function TimelinePage({ divisionId }) {
         <p className="segment-quote">{realm.quote}</p>
       </header>
 
-      {/* Two-Section Parallel View: TemPad Navigator (Left) + Event Card (Right) */}
-      <div className="tempad-parallel-grid">
-        {/* LEFT SECTION: TVA TemPad with Miss Minutes + Interactive CRT Event Menu */}
-        <div className="tempad-column">
-          <div className="tempad-console-bar">
-            <span className="tempad-console-tag">TVA TEMPAD // MISS MINUTES OS</span>
-            <span className="tempad-console-slot">
-              NODE {stepNo} OF {totalNo}
-            </span>
+      {/* Unified TVA TemPad Console: Miss Minutes + All Events + Pagination + Event Card all inside ONE screen */}
+      <div className="tempad-device-shell" role="region" aria-label="TVA TemPad Event Console">
+        {/* Left Metallic Grip Module matching reference TemPad */}
+        <div className="tempad-grip-module" aria-hidden="true">
+          <div className="tempad-grip-cap top" />
+          <div className="tempad-grip-well">
+            <div className="tempad-crescent-ring" />
           </div>
-
-          <div className="tempad-stage">
-            <img
-              src="/assets/tva-tempad-shell.jpg"
-              alt="TVA TemPad with Miss Minutes pointing to timeline events"
-              className="tempad-hardware-img"
-              draggable="false"
-            />
-
-            {/* Subtle CRT scanline sheen over screen window */}
-            <div className="tempad-crt-scanlines" aria-hidden="true" />
-
-            {/* Interactive Menu Box inside CRT screen right of Miss Minutes */}
-            <div
-              className="tempad-menu-box"
-              role="tablist"
-              aria-label={`${realm.name} events on TemPad`}
-            >
-              {realm.events.map((ev, idx) => {
-                const active = idx === pageIndex;
-                return (
-                  <button
-                    key={ev[0]}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    className={`tempad-menu-btn ${active ? 'active' : ''}`}
-                    onClick={() => setPageIndex(idx)}
-                    title={ev[0]}
-                  >
-                    <span className="tempad-menu-star" aria-hidden="true">
-                      *
-                    </span>
-                    <span className="tempad-menu-label">{ev[0]}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Bottom CRT Coordinate & Date Telemetry */}
-            <div className="tempad-crt-footer" aria-hidden="true">
-              <span>04.12.2026</span>
-              <span>22.69°N\88.37°E</span>
-            </div>
-
-            {/* Bottom-right Classic TVA CRT Emblem */}
-            <div className="tempad-crt-tva" aria-hidden="true">
-              <span>TVA</span>
-            </div>
-          </div>
-
-          <div className="tempad-helper-bar">
-            <span>SELECT ANY * EVENT ON THE TEMPAD OR PRESS ↑ / ↓</span>
-            <span className="tempad-division-code">{realm.name.toUpperCase()} SECTOR</span>
-          </div>
+          <div className="tempad-grip-cap bottom" />
         </div>
 
-        {/* RIGHT SECTION: Active Event Card */}
-        <div className="event-detail-column">
-          <article
-            ref={cardRef}
-            key={`${realm.id}-${item[0]}`}
-            className="sequence-card tempad-event-card"
-          >
-            <div className="sequence-card-head">
-              <div>
-                <span className="sequence-category">
-                  {realm.name.toUpperCase()} // {item[2].toUpperCase()}
-                </span>
-                <h2>{item[0]}</h2>
+        {/* Main Brushed-Metal CRT Body */}
+        <div className="tempad-chassis-body">
+          <div className="tempad-crt-monitor">
+            <div className="crt-scanline-layer" aria-hidden="true" />
+
+            {/* Top CRT Status & Pagination Tabs Bar inside TemPad */}
+            <div className="crt-top-bar">
+              <div className="crt-top-status">
+                <span className="crt-pulse-dot" aria-hidden="true" />
+                <span>MISS MINUTES OS // {realm.name.toUpperCase()}</span>
               </div>
-              <span className="sequence-step-tag">
-                EVENT {stepNo} / {totalNo}
+
+              <div className="crt-pagination-tabs" role="tablist" aria-label="Event page numbers">
+                {realm.events.map((ev, idx) => {
+                  const active = idx === pageIndex;
+                  return (
+                    <button
+                      key={`tab-${ev[0]}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={`crt-page-tab ${active ? 'active' : ''}`}
+                      onClick={() => setPageIndex(idx)}
+                      title={ev[0]}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="crt-top-counter">
+                FILE {stepNo}/{totalNo}
               </span>
             </div>
 
-            <p className="sequence-lead">{item[1]}</p>
-            <p className="sequence-full-desc">{item[3] || item[1]}</p>
+            {/* Inner CRT Split: Miss Minutes + Event List (Left) | Event Details Card (Right) */}
+            <div className="crt-interior-grid">
+              {/* Left Pane inside TemPad CRT: Miss Minutes + * Event Selector + Prev/Next */}
+              <div className="crt-left-pane">
+                <div className="crt-miss-row">
+                  <div className="crt-left-glyphs" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <img
+                    src="/assets/miss-minutes-crt.png"
+                    alt="Miss Minutes pointing toward the timeline events"
+                    className="crt-miss-minutes-img"
+                    draggable="false"
+                  />
+                </div>
 
-            <div className="sequence-meta-strip">
-              <div>
-                <span>PARTICIPATION OPTIONS</span>
-                <strong>{tierSummary}</strong>
+                <div
+                  className="crt-event-menu"
+                  role="tablist"
+                  aria-label={`${realm.name} events inside TemPad`}
+                >
+                  <div className="crt-menu-heading">BRANCH EVENTS ({totalNo})</div>
+                  {realm.events.map((ev, idx) => {
+                    const active = idx === pageIndex;
+                    return (
+                      <button
+                        key={ev[0]}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        className={`crt-menu-item ${active ? 'active' : ''}`}
+                        onClick={() => setPageIndex(idx)}
+                      >
+                        <span className="crt-menu-star" aria-hidden="true">
+                          *
+                        </span>
+                        <span className="crt-menu-name">{ev[0]}</span>
+                        <span className="crt-menu-num">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Prev / Next Quick Stepper inside TemPad CRT */}
+                <div className="crt-step-controls">
+                  <button
+                    type="button"
+                    className="crt-step-btn"
+                    onClick={() => setPageIndex(prevIdx)}
+                  >
+                    ← PREV
+                  </button>
+                  <span className="crt-step-hint">↑ / ↓ SWITCH</span>
+                  <button
+                    type="button"
+                    className="crt-step-btn"
+                    onClick={() => setPageIndex(nextIdx)}
+                  >
+                    NEXT →
+                  </button>
+                </div>
               </div>
-              <div>
-                <span>REGISTRATION FLOW</span>
-                <strong>Select Tier → Scan UPI QR → Upload Proof → Ticket by Email</strong>
-              </div>
+
+              {/* Right Pane inside TemPad CRT: Full Active Event Briefing */}
+              <article
+                ref={cardRef}
+                key={`${realm.id}-${item[0]}`}
+                className="crt-event-window"
+              >
+                <div className="crt-event-head">
+                  <div>
+                    <span className="crt-event-category">
+                      {realm.name.toUpperCase()} // {item[2].toUpperCase()}
+                    </span>
+                    <h2>{item[0]}</h2>
+                  </div>
+                  <span className="crt-event-badge">
+                    NODE {stepNo} / {totalNo}
+                  </span>
+                </div>
+
+                <p className="crt-event-lead">{item[1]}</p>
+                <p className="crt-event-desc">{item[3] || item[1]}</p>
+
+                <div className="crt-meta-box">
+                  <div>
+                    <span>PARTICIPATION OPTIONS</span>
+                    <strong>{tierSummary}</strong>
+                  </div>
+                  <div>
+                    <span>REGISTRATION FLOW</span>
+                    <strong>Select Tier → Scan UPI QR → Upload Proof → Email Ticket</strong>
+                  </div>
+                </div>
+
+                <div className="crt-event-actions">
+                  <button
+                    type="button"
+                    className="crt-register-btn"
+                    onClick={() => setRegisterEvent(item)}
+                  >
+                    REGISTER IN THIS EVENT →
+                  </button>
+                  <button
+                    type="button"
+                    className={`crt-save-btn ${isSaved ? 'saved' : ''}`}
+                    aria-pressed={isSaved}
+                    onClick={() => toggle(item[0])}
+                  >
+                    {isSaved ? '◆ SAVED TO MISSION' : '+ SAVE TO MY MISSION'}
+                  </button>
+                </div>
+              </article>
             </div>
 
-            <div className="sequence-actions">
-              <button
-                type="button"
-                className="portal-primary-btn"
-                onClick={() => setRegisterEvent(item)}
-              >
-                REGISTER IN THIS EVENT →
-              </button>
-              <button
-                type="button"
-                className="portal-secondary-btn"
-                aria-pressed={isSaved}
-                onClick={() => toggle(item[0])}
-              >
-                {isSaved ? '◆ SAVED TO MY MISSION' : '+ SAVE TO MY MISSION'}
-              </button>
+            {/* Bottom Telemetry Bar inside TemPad CRT */}
+            <div className="crt-bottom-footer" aria-hidden="true">
+              <div className="crt-coords">
+                <span>04.12.2026</span>
+                <span>22.69°N \ 88.37°E</span>
+                <span>GNIT · KOLKATA</span>
+              </div>
+              <div className="crt-tva-emblem">TVA</div>
             </div>
-          </article>
-
-          <div className="pager-nav tempad-pager-nav">
-            <button
-              type="button"
-              className="pager-nav-btn"
-              onClick={() => setPageIndex(prevIdx)}
-            >
-              <span>← PREVIOUS EVENT</span>
-              <strong>{realm.events[prevIdx][0]}</strong>
-            </button>
-            <button
-              type="button"
-              className="pager-nav-btn next"
-              onClick={() => setPageIndex(nextIdx)}
-            >
-              <span>NEXT EVENT →</span>
-              <strong>{realm.events[nextIdx][0]}</strong>
-            </button>
           </div>
+
+          <span className="tempad-stamped-tva" aria-hidden="true">
+            TVA
+          </span>
         </div>
       </div>
 

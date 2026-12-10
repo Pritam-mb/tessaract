@@ -9,6 +9,7 @@ import AccountPortal from './components/AccountPortal';
 import AdminDashboard from './components/AdminDashboard';
 import TimelinePage from './components/TimelinePage';
 import { AuthProvider } from './context/AuthContext';
+import { initThemeAudio } from './lib/themeAudio';
 import { useMotion } from './useMotion';
 import './index.css';
 import './festival.css';
@@ -31,6 +32,10 @@ export default function App() {
   const [{ route, divisionId }, setNavState] = useState(() => parseRoute(location.hash));
   const root = useRef(null);
   const isSubPage = route !== 'home';
+
+  useEffect(() => {
+    initThemeAudio();
+  }, []);
 
   useEffect(() => {
     const navigate = () => {
