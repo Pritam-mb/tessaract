@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { realms } from './eventData';
 import { useShortlist } from '../useShortlist';
+import RegistrationModal from './RegistrationModal';
 import './Events.css';
 
 const SUBTITLES = {
@@ -257,6 +258,7 @@ export default function Events({ standalone = false }) {
   const [active, setActive] = useState(standalone ? -1 : 0);
   const [hovered, setHovered] = useState(null);
   const [event, setEvent] = useState(null);
+  const [registerTarget, setRegisterTarget] = useState(null);
   const [query, setQuery] = useState('');
   const [savedOnly, setSavedOnly] = useState(location.hash.includes('?saved'));
   const { saved, toggle } = useShortlist();
@@ -815,33 +817,52 @@ export default function Events({ standalone = false }) {
               </div>
               <div>
                 <span>ACCESS</span>
-                <strong>Registration coming soon</strong>
+                <strong>UPI QR Registration Open</strong>
               </div>
             </div>
-            <div className="modal-status">MISSION BRIEF PENDING</div>
+            <div className="modal-status">REGISTRATION OPEN</div>
             <p className="modal-note">
-              This is a proposed event. Official rules, eligibility, team sizes, dates and
-              registration will be announced by the Tesseract team.
+              Click below to view the entry fee &amp; UPI QR code, upload your payment proof screenshot, and receive your ticket in your account &amp; email after verification.
             </p>
-            <button
-              className="shortlist-button"
-              aria-pressed={saved.includes(event.item[0])}
-              onClick={() => toggle(event.item[0])}
-            >
-              {saved.includes(event.item[0])
-                ? 'SAVED TO MY MISSION - REMOVE'
-                : '+ ADD TO MY MISSION'}
-            </button>
+            <div className="modal-action-row">
+              <button
+                className="portal-primary-btn"
+                onClick={() => {
+                  const chosen = event;
+                  setEvent(null);
+                  setRegisterTarget(chosen);
+                }}
+              >
+                REGISTER IN THIS EVENT →
+              </button>
+              <button
+                className="shortlist-button"
+                aria-pressed={saved.includes(event.item[0])}
+                onClick={() => toggle(event.item[0])}
+              >
+                {saved.includes(event.item[0])
+                  ? 'SAVED TO MY MISSION - REMOVE'
+                  : '+ ADD TO MY MISSION'}
+              </button>
+            </div>
             <p className="shortlist-explainer" role="status">
               {saved.includes(event.item[0])
-                ? 'Saved on this device. This does not register you.'
-                : 'Plan your festival. Save this event to your device.'}
+                ? 'Saved on this device. Register above to submit payment proof.'
+                : 'Or bookmark this event to your shortlist.'}
             </p>
             <span className="modal-footer">
               COMPETE. MASTER YOUR TIMELINE. RESTORE THE TESSERACT.
             </span>
           </div>
         </div>
+      )}
+
+      {registerTarget && (
+        <RegistrationModal
+          event={registerTarget.item}
+          realm={registerTarget.realm}
+          onClose={() => setRegisterTarget(null)}
+        />
       )}
     </section>
   );

@@ -1,4 +1,5 @@
-// Official Tesseract 2.0 event lineup grouped by Event Division (prizes & fees omitted for now).
+// Official Tesseract 2.0 event lineup grouped by Event Division.
+// Note: Browse cards omit entry fees; fees are loaded inside the Registration modal.
 export const realms = [
  {
   id: 'tech',
@@ -76,3 +77,43 @@ export const realms = [
   ]
  }
 ];
+
+// Entry fee tiers shown inside the "Register in this event" flow
+export const EVENT_PRICING = {
+  'Model Display': { tiers: [{ label: 'Standard Entry', fee: 150 }], needsTeam: true },
+  'Navin Vidyarthi': { tiers: [{ label: 'Standard Entry', fee: 0 }], needsTeam: false },
+  'Super Coder': { tiers: [{ label: 'Solo', fee: 100 }, { label: 'Team', fee: 150 }], needsTeam: true },
+  'UI/UX Design': { tiers: [{ label: 'Standard Entry', fee: 100 }], needsTeam: false },
+  'Robo War (8Kg / 15Kg)': {
+    tiers: [
+      { label: '8Kg Category', fee: 800 },
+      { label: '15Kg Category', fee: 1000 },
+      { label: 'Combo (8Kg + 15Kg)', fee: 1500 },
+    ],
+    needsTeam: true,
+  },
+  'Terranova': { tiers: [{ label: 'Team Entry', fee: 300 }], needsTeam: true },
+  'Line Follower': { tiers: [{ label: 'Team Entry', fee: 200 }], needsTeam: true },
+  'Robo Soccer': { tiers: [{ label: 'Team Entry', fee: 300 }], needsTeam: true },
+  'Lap Race': { tiers: [{ label: 'Team Entry', fee: 300 }], needsTeam: true },
+  'BGMI': { tiers: [{ label: 'Squad Entry', fee: 300 }], needsTeam: true },
+  'E-Football': { tiers: [{ label: 'Solo Entry', fee: 300 }], needsTeam: false },
+  'Free Fire': { tiers: [{ label: 'Squad Entry', fee: 300 }], needsTeam: true },
+  'Valorant': { tiers: [{ label: '5v5 Team Entry', fee: 400 }], needsTeam: true },
+  'Chess': { tiers: [{ label: 'Solo Entry', fee: 100 }], needsTeam: false },
+  'Photography': { tiers: [{ label: 'Solo Entry', fee: 100 }], needsTeam: false },
+  'Table Tennis': { tiers: [{ label: 'Solo Entry', fee: 100 }], needsTeam: false },
+  'Carrom': { tiers: [{ label: 'Standard Entry', fee: 100 }], needsTeam: false },
+  'Tech Quiz': { tiers: [{ label: 'Solo', fee: 100 }, { label: 'Team', fee: 150 }], needsTeam: true },
+  'CTF': { tiers: [{ label: 'Team Entry', fee: 200 }], needsTeam: true },
+  'Treasure Hunt': { tiers: [{ label: 'Team Entry', fee: 200 }], needsTeam: true },
+  'Drawing': { tiers: [{ label: 'Solo Entry', fee: 100 }], needsTeam: false },
+  'OnSpot Reel': { tiers: [{ label: 'Standard Entry', fee: 100 }], needsTeam: false },
+  'Debate': { tiers: [{ label: 'Solo Entry', fee: 100 }], needsTeam: false },
+  'Memocodic': { tiers: [{ label: 'Standard Entry', fee: 100 }], needsTeam: false },
+  'Promptwar': { tiers: [{ label: 'Solo Entry', fee: 100 }], needsTeam: false },
+};
+
+export function getEventPricing(eventName) {
+  return EVENT_PRICING[eventName] || { tiers: [{ label: 'Standard Entry', fee: 100 }], needsTeam: false };
+}
