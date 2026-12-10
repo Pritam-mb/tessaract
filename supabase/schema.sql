@@ -103,5 +103,16 @@ create policy "Users and organizers view payment screenshots"
     )
   );
 
+-- 4. Email OTP table (only accessed via Edge Function service role)
+create table if not exists public.email_otps (
+  email text primary key,
+  otp_hash text not null,
+  expires_at timestamptz not null,
+  attempts integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+alter table public.email_otps enable row level security;
+
 -- EXAMPLE: After running this script, add your organizer email(s):
--- insert into public.admin_emails (email) values ('your-email@gmail.com');
+-- insert into public.admin_emails (email) values ('tesseract.2k26@gmail.com');

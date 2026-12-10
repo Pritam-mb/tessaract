@@ -56,21 +56,48 @@ export default function AdminDashboard() {
     setBusyId(reg.id);
     setFeedback({ type: '', text: '' });
     try {
-      const { data, error } = await supabase.functions.invoke('send-registration-email', {
-        body: { type: 'ticket', registrationId: reg.id },
-      });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      let updatedReg = null;
+      let mailSent = false;
+
+      try {
+        const { data, error } = await supabase.functions.invoke('send-registration-email', {
+          body: { type: 'ticket', registrationId: reg.id },
+        });
+        if (!error && !data?.error && data?.registration) {
+          updatedReg = data.registration;
+          mailSent = Boolean(data?.mail?.sent);
+        }
+      } catch {
+        // Fallback to direct RLS update when Edge Function is not deployed yet
+      }
+
+      if (!updatedReg) {
+        const ticketCode = reg.ticket_code || `TSR-26-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+        const { data: fallback, error: updErr } = await supabase
+          .from('registrations')
+          .update({
+            status: 'confirmed',
+            ticket_code: ticketCode,
+            admin_note: null,
+            reviewed_by: (user?.email || '').toLowerCase(),
+            reviewed_at: new Date().toISOString(),
+          })
+          .eq('id', reg.id)
+          .select('*')
+          .single();
+        if (updErr) throw updErr;
+        updatedReg = fallback;
+      }
 
       setRows((prev) =>
-        prev.map((item) => (item.id === reg.id ? data.registration : item))
+        prev.map((item) => (item.id === reg.id ? updatedReg : item))
       );
-      const mailNote = data?.mail?.sent
+      const mailNote = mailSent
         ? 'Ticket email sent & added to participant account.'
-        : 'Ticket unlocked in participant account (configure RESEND_API_KEY for email delivery).';
+        : 'Ticket unlocked in participant account (deploy Edge Function + Resend key to also send email).';
       setFeedback({
         type: 'success',
-        text: `Ticket ${data.registration.ticket_code} issued for ${reg.participant_name}. ${mailNote}`,
+        text: `Ticket ${updatedReg.ticket_code} issued for ${reg.participant_name}. ${mailNote}`,
       });
     } catch (err) {
       setFeedback({ type: 'error', text: err?.message || 'Failed to issue ticket.' });
@@ -83,19 +110,44 @@ export default function AdminDashboard() {
     if (!supabase) return;
     setBusyId(reg.id);
     setFeedback({ type: '', text: '' });
+    const cleanReason =
+      rejectReason.trim() || 'Payment proof could not be verified against bank history.';
     try {
-      const { data, error } = await supabase.functions.invoke('send-registration-email', {
-        body: {
-          type: 'rejected',
-          registrationId: reg.id,
-          reason: rejectReason.trim() || 'Payment proof could not be verified against bank history.',
-        },
-      });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      let updatedReg = null;
+
+      try {
+        const { data, error } = await supabase.functions.invoke('send-registration-email', {
+          body: {
+            type: 'rejected',
+            registrationId: reg.id,
+            reason: cleanReason,
+          },
+        });
+        if (!error && !data?.error && data?.registration) {
+          updatedReg = data.registration;
+        }
+      } catch {
+        // Fallback to direct RLS update when Edge Function is not deployed yet
+      }
+
+      if (!updatedReg) {
+        const { data: fallback, error: updErr } = await supabase
+          .from('registrations')
+          .update({
+            status: 'rejected',
+            admin_note: cleanReason,
+            reviewed_by: (user?.email || '').toLowerCase(),
+            reviewed_at: new Date().toISOString(),
+          })
+          .eq('id', reg.id)
+          .select('*')
+          .single();
+        if (updErr) throw updErr;
+        updatedReg = fallback;
+      }
 
       setRows((prev) =>
-        prev.map((item) => (item.id === reg.id ? data.registration : item))
+        prev.map((item) => (item.id === reg.id ? updatedReg : item))
       );
       setRejectTarget(null);
       setRejectReason('');

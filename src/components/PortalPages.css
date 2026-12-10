@@ -163,6 +163,13 @@
 .portal-form input:focus {
   border-color: var(--stone, #82cca0);
 }
+.portal-form input:-webkit-autofill,
+.portal-form input:-webkit-autofill:hover,
+.portal-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f3efe4;
+  -webkit-box-shadow: 0 0 0 1000px #060d0b inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
 
 .portal-primary-btn,
 .portal-secondary-btn,
@@ -783,6 +790,17 @@
 .portal-muted {
   font-size: 12px;
   color: #84938b;
+}
+
+.otp-input {
+  text-align: center;
+  font: 700 26px/1.2 'Orbitron', monospace !important;
+  letter-spacing: 14px;
+}
+.otp-helper-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 @media (max-width: 820px) {
