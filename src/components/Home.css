@@ -314,6 +314,94 @@
   line-height: 1;
 }
 
+/* Dashboard Live Countdown Timer */
+.fest-timer {
+  margin-top: 18px;
+  padding: 10px 18px 12px;
+  background: rgba(6, 10, 12, 0.72);
+  border: 1px solid rgba(229, 138, 43, 0.35);
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.timer-label {
+  font: 600 9px/1 'Orbitron', monospace;
+  letter-spacing: 3px;
+  color: #e58a2b;
+}
+.timer-grid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timer-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+.timer-unit strong {
+  font: 700 22px/1 'Orbitron', monospace;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(229, 138, 43, 0.35);
+}
+.timer-unit small {
+  font: 600 8px/1 'Rajdhani', monospace;
+  letter-spacing: 2px;
+  color: #a99e8d;
+  margin-top: 4px;
+}
+.timer-sep {
+  font: 700 18px/1 'Orbitron', monospace;
+  color: #e58a2b;
+  padding-bottom: 10px;
+}
+
+/* Marquee Ticker Strip */
+.home-marquee {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(229, 138, 43, 0.28);
+  border-bottom: 1px solid rgba(229, 138, 43, 0.18);
+  background: linear-gradient(90deg, rgba(8, 12, 14, 0.96), rgba(18, 14, 10, 0.94), rgba(8, 12, 14, 0.96));
+  padding: 11px 0;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeTicker 28s linear infinite;
+}
+.home-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  white-space: nowrap;
+  font: 700 12px/1 'Orbitron', sans-serif;
+  letter-spacing: 3.5px;
+  color: #f0e6d2;
+}
+.marquee-dot {
+  color: #e58a2b;
+  font-size: 10px;
+}
+@keyframes marqueeTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
 /* Steps / Process Section */
 .steps-container {
   position: relative;

@@ -1,0 +1,659 @@
+/* ─── FestivalSections Redesign (TVA / Multiverse Cohesive Theme) ─ */
+.festival-section {
+  position: relative;
+  padding: 96px 6vw 104px;
+  background: #050a08;
+  color: #f0ece1;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.festival-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 10%, transparent 80%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.section-kicker,
+.section-intro,
+.chapter-list,
+.partner-grid,
+.crew-grid,
+.faq-layout {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(214, 183, 123, 0.24);
+  font: 600 9.5px/1 'Orbitron', monospace;
+  letter-spacing: 3px;
+  color: #d6b77b;
+  gap: 20px;
+}
+.section-kicker > span {
+  color: #7c8d86;
+}
+
+.section-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 48px;
+  margin-bottom: 54px;
+}
+.section-intro h2,
+.faq-layout h2 {
+  font-family: 'Cinzel', 'Rajdhani', serif;
+  font-weight: 600;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.08;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #f4efe4;
+}
+.section-intro em,
+.faq-layout em {
+  font-style: normal;
+  color: #82cca0;
+  text-shadow: 0 0 26px rgba(130, 204, 160, 0.25);
+}
+.section-intro > p {
+  max-width: 390px;
+  font: 400 13.5px/1.8 'Space Grotesk', sans-serif;
+  color: #9baaa2;
+  border-left: 2px solid rgba(214, 183, 123, 0.55);
+  padding-left: 16px;
+  margin: 0;
+}
+
+/* ─── 03 / The Multiverse Chronicles (Glowing Branch Spine) ─────── */
+.chronicles {
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 40%, rgba(28, 86, 58, 0.2), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 75%, rgba(214, 172, 86, 0.08), transparent 70%),
+    #050a08;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chapter-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 34px;
+}
+.chapter-list::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: linear-gradient(180deg, #52bdff, #ff6b78, #65db9e, #f4cd71);
+  opacity: 0.45;
+  box-shadow: 0 0 14px rgba(130, 204, 160, 0.35);
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px 1fr 120px;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 30px;
+  background: linear-gradient(155deg, rgba(14, 24, 20, 0.88), rgba(7, 11, 10, 0.94));
+  border: 1px solid color-mix(in srgb, var(--chapter) 26%, rgba(255, 255, 255, 0.1));
+  border-radius: 6px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.chapter:hover {
+  transform: translateX(6px);
+  border-color: var(--chapter);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.65),
+    0 0 28px color-mix(in srgb, var(--chapter) 18%, transparent);
+}
+
+.chapter-marker {
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--chapter);
+  box-shadow: 0 0 18px var(--chapter);
+  margin: 0;
+}
+.chapter-marker::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--chapter);
+  opacity: 0.45;
+}
+.chapter-marker::after {
+  display: none;
+}
+
+.chapter-no {
+  font: 700 28px/1 'Orbitron', monospace;
+  color: color-mix(in srgb, var(--chapter) 85%, #ffffff);
+  opacity: 0.85;
+  padding: 0;
+}
+
+.chapter .micro-label {
+  font: 600 9px/1 'Orbitron', monospace;
+  letter-spacing: 2.5px;
+  color: var(--chapter);
+  margin: 0 0 10px;
+}
+.chapter h3 {
+  font-family: 'Cinzel', 'Rajdhani', serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 0 0 6px;
+  color: #f6f2e8;
+}
+.chapter h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e0dad0;
+  margin: 0 0 8px;
+}
+.chapter p:not(.micro-label) {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #93a39b;
+  max-width: 600px;
+  margin: 0;
+}
+
+.chapter-symbol {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  margin-left: auto;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--chapter) 45%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--chapter) 12%, transparent), transparent 72%);
+  color: var(--chapter);
+  opacity: 0.85;
+}
+.chapter-symbol svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* ─── Variant Callout Banner ───────────────────────────────────── */
+.festival-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 6vw;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(130, 204, 160, 0.14), rgba(214, 176, 98, 0.08) 45%, transparent 75%),
+    #07100c;
+  border-top: 1px solid rgba(214, 183, 123, 0.28);
+  border-bottom: 1px solid rgba(214, 183, 123, 0.28);
+  isolation: isolate;
+}
+.festival-banner > p {
+  font: 600 10px/1 'Orbitron', monospace;
+  letter-spacing: 4px;
+  color: #d6b77b;
+  margin: 0 0 18px;
+}
+.festival-banner h2 {
+  font-family: 'Cinzel', 'Rajdhani', serif;
+  font-size: clamp(34px, 5.2vw, 72px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 2px;
+  margin: 0 0 32px;
+  color: #f6f2e8;
+}
+.festival-banner em {
+  font-style: normal;
+  color: #82cca0;
+  text-shadow: 0 0 32px rgba(130, 204, 160, 0.35);
+}
+.banner-cta-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.banner-orbit {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(214, 183, 123, 0.16);
+  box-shadow: 0 0 0 65px rgba(130, 204, 160, 0.03);
+  z-index: -1;
+  pointer-events: none;
+}
+.banner-orbit::before,
+.banner-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 70px;
+  border: 1px solid rgba(130, 204, 160, 0.12);
+  transform: rotate(45deg);
+}
+.banner-orbit::after {
+  inset: 140px;
+  transform: rotate(15deg);
+}
+
+/* ─── 04 / Allies Across Realities (Partners) ──────────────────── */
+.partners {
+  background:
+    radial-gradient(ellipse 55% 50% at 85% 30%, rgba(82, 189, 255, 0.08), transparent 70%),
+    #050a08;
+}
+.partner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 22px;
+}
+.host-partner {
+  padding: 42px 34px;
+  background: linear-gradient(155deg, rgba(14, 24, 22, 0.92), rgba(7, 11, 10, 0.96));
+  border: 1px solid rgba(214, 183, 123, 0.28);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+.host-partner > span {
+  font: 600 9px/1 'Orbitron', monospace;
+  letter-spacing: 2.5px;
+  color: #d6b77b;
+}
+.host-partner > strong {
+  display: block;
+  font-family: 'Cinzel', 'Orbitron', serif;
+  font-size: clamp(54px, 5vw, 76px);
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #f6f2e8;
+  margin: 22px 0 12px;
+  text-shadow: 0 0 28px rgba(214, 183, 123, 0.22);
+}
+.host-partner p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #9baaa2;
+  margin: 0 0 22px;
+}
+.host-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.host-badges span {
+  font: 600 8.5px/1 'Orbitron', monospace;
+  letter-spacing: 1.5px;
+  padding: 7px 10px;
+  border: 1px solid rgba(130, 204, 160, 0.35);
+  color: #82cca0;
+  background: rgba(130, 204, 160, 0.08);
+}
+
+.partner-announcement {
+  padding: 42px 36px;
+  background: linear-gradient(155deg, rgba(12, 22, 26, 0.9), rgba(7, 11, 10, 0.95));
+  border: 1px solid rgba(82, 189, 255, 0.25);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.partner-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.partner-status-row .signal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52bdff;
+  box-shadow: 0 0 12px #52bdff;
+  display: inline-block;
+}
+.partner-status-row p {
+  margin: 0;
+  font: 600 9.5px/1 'Orbitron', monospace;
+  letter-spacing: 2.5px;
+  color: #52bdff;
+}
+.partner-announcement h3 {
+  font-family: 'Cinzel', 'Rajdhani', serif;
+  font-size: 30px;
+  margin: 0 0 12px;
+  color: #f6f2e8;
+}
+.partner-announcement > div > p {
+  font-size: 13.5px;
+  color: #9baaa2;
+  line-height: 1.75;
+  margin: 0 0 22px;
+}
+.partner-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.partner-tier-slot {
+  padding: 14px 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  text-align: center;
+}
+.partner-tier-slot span {
+  display: block;
+  font: 600 8px/1 'Orbitron', monospace;
+  letter-spacing: 1.5px;
+  color: #d6b77b;
+  margin-bottom: 6px;
+}
+.partner-tier-slot strong {
+  font: 500 11.5px 'Space Grotesk', sans-serif;
+  color: #8f9e96;
+}
+.partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ─── 05 / Team Behind the Portal ──────────────────────────────── */
+.team-section {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 60%, rgba(188, 138, 255, 0.09), transparent 70%),
+    #060b09;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.crew-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.crew-card {
+  position: relative;
+  padding: 32px 26px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, rgba(16, 26, 24, 0.9), rgba(7, 11, 10, 0.96));
+  border: 1px solid color-mix(in srgb, var(--crew-accent, #52bdff) 25%, rgba(255, 255, 255, 0.1));
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.crew-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: var(--crew-accent, #52bdff);
+  opacity: 0.7;
+  box-shadow: 0 0 12px var(--crew-accent, #52bdff);
+}
+.crew-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--crew-accent, #52bdff);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+.crew-card .micro-label {
+  font: 600 9px/1 'Orbitron', monospace;
+  letter-spacing: 2.5px;
+  color: var(--crew-accent, #52bdff);
+  margin: 0;
+}
+.crew-sigil {
+  height: 112px;
+  display: grid;
+  place-items: center;
+  color: var(--crew-accent, #52bdff);
+}
+.crew-sigil svg {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--crew-accent, #52bdff) 45%, transparent));
+}
+.crew-card h3 {
+  font-family: 'Cinzel', 'Rajdhani', serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 8px 0 8px;
+  color: #f6f2e8;
+}
+.crew-card .crew-role {
+  font: 600 9.5px/1 'Orbitron', monospace;
+  letter-spacing: 1.5px;
+  color: #d6b77b;
+  margin: 0 0 14px;
+}
+.crew-card > p:not(.micro-label):not(.crew-role) {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #9baaa2;
+  min-height: 46px;
+  margin: 0;
+}
+.crew-card > small {
+  display: block;
+  font: 9px monospace;
+  letter-spacing: 1.5px;
+  color: #74857d;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 16px;
+  margin-top: 22px;
+}
+
+/* ─── 06 / Variant Field Guide (FAQ) ────────────────────────────── */
+.faq-section {
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 50%, rgba(130, 204, 160, 0.08), transparent 70%),
+    #050a08;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.35fr;
+  gap: 5vw;
+  margin-top: 48px;
+  align-items: start;
+}
+.faq-sticky-head {
+  position: sticky;
+  top: 120px;
+}
+.faq-sticky-note {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #8f9e96;
+  margin: 18px 0 0;
+  max-width: 340px;
+}
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-list details {
+  background: rgba(12, 20, 17, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.faq-list details[open] {
+  border-color: #82cca0;
+  background: rgba(14, 27, 22, 0.95);
+}
+.faq-list summary {
+  cursor: pointer;
+  padding: 20px 24px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #f0ece1;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary span {
+  font: 400 22px monospace;
+  color: #d6b77b;
+  transition: transform 0.25s ease;
+}
+.faq-list details[open] summary span {
+  transform: rotate(45deg);
+  color: #82cca0;
+}
+.faq-list details[open] summary {
+  color: #82cca0;
+}
+.faq-list details > p {
+  color: #a1b0a8;
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 0 24px 22px;
+  margin: 0;
+}
+
+/* ─── Final CTA / Portal Join Section ──────────────────────────── */
+.join-section {
+  position: relative;
+  padding: 108px 6vw;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 55%, rgba(82, 189, 255, 0.14), rgba(130, 204, 160, 0.08) 45%, transparent 75%),
+    #060d0b;
+  border-top: 1px solid rgba(130, 204, 160, 0.25);
+  overflow: hidden;
+}
+.join-section .micro-label {
+  font: 600 10px/1 'Orbitron', monospace;
+  letter-spacing: 4px;
+  color: #82cca0;
+  margin: 0;
+}
+.join-section h2 {
+  font-family: 'Cinzel', 'Rajdhani', serif;
+  font-size: clamp(46px, 8vw, 112px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 2px;
+  margin: 22px 0;
+  color: #f6f2e8;
+}
+.join-section em {
+  font-style: normal;
+  color: #82cca0;
+  text-shadow: 0 0 36px rgba(130, 204, 160, 0.35);
+}
+.join-section > p:not(.micro-label) {
+  font-size: 14.5px;
+  color: #9baaa2;
+  margin: 0 auto 30px;
+  max-width: 480px;
+}
+.join-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.join-section small {
+  display: block;
+  font: 9.5px monospace;
+  letter-spacing: 1.5px;
+  color: #748880;
+  margin-top: 24px;
+}
+
+@media (max-width: 960px) {
+  .section-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .chapter {
+    grid-template-columns: 52px 1fr;
+    gap: 14px;
+    padding: 22px;
+  }
+  .chapter-symbol {
+    display: none;
+  }
+  .partner-grid,
+  .crew-grid,
+  .faq-layout {
+    grid-template-columns: 1fr;
+  }
+  .faq-sticky-head {
+    position: static;
+  }
+  .partner-tiers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .festival-section {
+    padding: 64px 5vw 72px;
+  }
+  .chapter-list {
+    padding-left: 24px;
+  }
+  .chapter-list::before {
+    left: 7px;
+  }
+  .chapter-marker {
+    left: -24px;
+    width: 12px;
+    height: 12px;
+  }
+  .chapter {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+  }
+  .chapter-no {
+    font-size: 22px;
+  }
+}

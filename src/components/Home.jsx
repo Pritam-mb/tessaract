@@ -1,12 +1,35 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { HyperText } from "./HyperText";
 import "./Home.css";
 
 const bgVideo = "/assets/dashboard.mp4";
 const bgPoster = "/assets/dashboard-poster.png";
+const FEST_TARGET_MS = new Date(
+  import.meta.env.VITE_FEST_DATE || "2027-02-20T09:00:00+05:30"
+).getTime();
+
+function getTimeRemaining() {
+  const diff = Math.max(0, FEST_TARGET_MS - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return {
+    days: String(days).padStart(2, "0"),
+    hours: String(hours).padStart(2, "0"),
+    minutes: String(minutes).padStart(2, "0"),
+    seconds: String(seconds).padStart(2, "0"),
+  };
+}
 
 const Home = ({ ready = true }) => {
   const videoRef = useRef(null);
+  const [countdown, setCountdown] = useState(getTimeRemaining);
+
+  useEffect(() => {
+    const id = setInterval(() => setCountdown(getTimeRemaining()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -44,13 +67,6 @@ const Home = ({ ready = true }) => {
     };
   }, []);
 
-  const handleWatchTrailer = () => {
-    if (!videoRef.current) return;
-    videoRef.current.currentTime = 0;
-    videoRef.current.muted = false;
-    videoRef.current.play();
-  };
-
   return (
     <div className="home" id="home">
       {/* Background Video */}
@@ -85,12 +101,18 @@ const Home = ({ ready = true }) => {
           <p>and restore the Tesseract.</p>
         </div>
 
-        <div className="cta">
-          <button className="primary-btn" onClick={() => document.getElementById("events")?.scrollIntoView({behavior: "smooth"})}>Explore Events →</button>
-          <button className="secondary-btn" onClick={handleWatchTrailer}>
-            <span className="play-circle">▷</span>
-            <span>Watch Trailer</span>
-          </button>
+        {/* Live Temporal Countdown Timer */}
+        <div className="fest-timer" aria-label="Countdown to Tesseract 2.0">
+          <span className="timer-label">T-MINUS // TIMELINE CONVERGENCE</span>
+          <div className="timer-grid">
+            <div className="timer-unit"><strong>{countdown.days}</strong><small>DAYS</small></div>
+            <span className="timer-sep" aria-hidden="true">:</span>
+            <div className="timer-unit"><strong>{countdown.hours}</strong><small>HRS</small></div>
+            <span className="timer-sep" aria-hidden="true">:</span>
+            <div className="timer-unit"><strong>{countdown.minutes}</strong><small>MIN</small></div>
+            <span className="timer-sep" aria-hidden="true">:</span>
+            <div className="timer-unit"><strong>{countdown.seconds}</strong><small>SEC</small></div>
+          </div>
         </div>
       </section>
 
@@ -156,64 +178,27 @@ const Home = ({ ready = true }) => {
         </div>
       </section>
 
-      {/* Footer Info Bar */}
-      <footer className="info-bar">
-        <div className="info-item">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#e58a2b"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          <span>Coming Soon</span>
+      {/* Continuous Marquee Strip */}
+      <div className="home-marquee" aria-label="GNIT Tesseract 2.0 ticker">
+        <div className="marquee-track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="marquee-group" aria-hidden={dup === 1 || undefined}>
+              <span>GNIT TESSERACT 2.0</span>
+              <span className="marquee-dot">◆</span>
+              <span>25 EVENTS · 5 TIMELINES</span>
+              <span className="marquee-dot">◆</span>
+              <span>GNIT TESSERACT 2.0</span>
+              <span className="marquee-dot">◆</span>
+              <span>GURU NANAK INSTITUTE OF TECHNOLOGY · KOLKATA</span>
+              <span className="marquee-dot">◆</span>
+              <span>GNIT TESSERACT 2.0</span>
+              <span className="marquee-dot">◆</span>
+              <span>INTO THE MULTIVERSE</span>
+              <span className="marquee-dot">◆</span>
+            </div>
+          ))}
         </div>
-
-        <div className="info-divider" />
-
-        <div className="info-item">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#e58a2b"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <span>GNIT, Kolkata</span>
-        </div>
-
-        <div className="info-divider" />
-
-        <div className="info-item">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#e58a2b"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M18.178 8c5.096 0 5.096 8 0 8-2.678 0-4.526-2.883-6.178-5.333C10.352 8.217 8.504 5.333 5.822 5.333c-5.096 0-5.096 8 0 8 2.678 0 4.526-2.883 6.178-5.333C13.648 10.45 15.5 13.333 18.178 13.333z" />
-          </svg>
-          <span>Multiple Timelines <span className="dot">•</span> One Tech Fest</span>
-        </div>
-      </footer>
+      </div>
     </div>
   );
 };
