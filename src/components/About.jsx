@@ -1,15 +1,38 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import './About.css';
 
+const TEMPAD_VIDEO = '/assets/tempad-loki-branch-alert.mp4';
+const TEMPAD_POSTER = '/assets/tempad-redline-pov.jpg';
+
 export default function About() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.play().catch(() => {});
+    }
+  }, []);
+
   return (
     <section id="about" className="about-section">
-      <img
+      <video
+        ref={videoRef}
         className="origin-background"
-        src="/assets/tempad-redline-pov.jpg"
-        alt="First-person POV holding a TVA TemPad showing 1.87 Units approaching Redline Imminent"
-        decoding="async"
-      />
+        src={TEMPAD_VIDEO}
+        poster={TEMPAD_POSTER}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source src={TEMPAD_VIDEO} type="video/mp4" />
+      </video>
       <div className="origin-shade" aria-hidden="true" />
 
       <div className="archive-top">
