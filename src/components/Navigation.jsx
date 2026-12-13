@@ -40,12 +40,11 @@ export default function Navigation({ eventPage, route = 'home' }) {
 
   const links = [
     ['#home', 'Home', route === 'home'],
-    ['#about', 'The mission', false],
+    ['#about', 'What is Tesseract', false],
+    ['#events', 'Timelines', false],
     ['#/events', 'Events', route === 'events'],
+    ['#faq', 'FAQ', false],
     ['#/account', 'My Tickets', route === 'account'],
-    ['#chronicles', 'Timeline', false],
-    ['#sponsors', 'Partners', false],
-    ['#team', 'Team', false],
   ];
   if (isAdmin) {
     links.push(['#/admin', 'Admin Queue', route === 'admin']);

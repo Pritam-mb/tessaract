@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">
+  <g transform="rotate(-10 32 32)">
+    <!-- Illuminated emerald-gold active pointer glow ring -->
+    <g stroke="#7ef5b4" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.65">
+      <path d="M21 38 C16 28 13 16 15 8 C17 2.5 23 3 25.5 9 C22 7.5 19.5 10.5 20.5 18 C21.5 25 23.5 31 26.5 36 Z" fill="none"/>
+      <path d="M43 38 C48 28 51 16 49 8 C47 2.5 41 3 38.5 9 C42 7.5 44.5 10.5 43.5 18 C42.5 25 40.5 31 37.5 36 Z" fill="none"/>
+      <path d="M19 46 L21 34 L32 28 L43 34 L45 46 L39 45 L35 61 L33.5 49 L36.5 43.5 L27.5 43.5 L30.5 49 L29 61 L25 45 Z" fill="none"/>
+    </g>
+    <g stroke="#08110c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M21 38 C16 28 13 16 15 8 C17 2.5 23 3 25.5 9 C22 7.5 19.5 10.5 20.5 18 C21.5 25 23.5 31 26.5 36 Z" fill="#f7b739"/>
+      <path d="M43 38 C48 28 51 16 49 8 C47 2.5 41 3 38.5 9 C42 7.5 44.5 10.5 43.5 18 C42.5 25 40.5 31 37.5 36 Z" fill="#e59e1c"/>
+      <path d="M19 46 L16 54 L27 62 L25 46 Z" fill="#2c4421"/>
+      <path d="M45 46 L48 54 L37 62 L39 46 Z" fill="#223618"/>
+      <path d="M19 46 L21 34 L32 28 L43 34 L45 46 L39 45 L35 61 L33.5 49 L36.5 43.5 L27.5 43.5 L30.5 49 L29 61 L25 45 Z" fill="#f7da92"/>
+    </g>
+    <path d="M21 38 C16 28 13 16 15 8 C17 2.5 23 3 25.5 9 C22 7.5 19.5 10.5 20.5 18 C21.5 25 23.5 31 26.5 36 Z" fill="#f7b739"/>
+    <path d="M16.5 5.5 C19.5 2.5 23.5 3.5 25.5 9 C23 6.8 20.5 7 18.8 8.8 Z" fill="#5b3b09"/>
+    <path d="M43 38 C48 28 51 16 49 8 C47 2.5 41 3 38.5 9 C42 7.5 44.5 10.5 43.5 18 C42.5 25 40.5 31 37.5 36 Z" fill="#e59e1c"/>
+    <path d="M47.5 5.5 C44.5 2.5 40.5 3.5 38.5 9 C41 6.8 43.5 7 45.2 8.8 Z" fill="#523408"/>
+    <path d="M19 46 L16 54 L27 62 L25 46 Z" fill="#2c4421"/>
+    <path d="M45 46 L48 54 L37 62 L39 46 Z" fill="#223618"/>
+    <path d="M19 46 L21 34 L32 28 L43 34 L45 46 L39 45 L35 61 L33.5 49 L36.5 43.5 L27.5 43.5 L30.5 49 L29 61 L25 45 Z" fill="#f7da92"/>
+    <path d="M32 28 L43 34 L45 46 L39 45 L35 61 L33.5 49 L36.5 43.5 L32 43.5 Z" fill="#dfc06f"/>
+    <path d="M23 34 L27.2 31.8 L29.6 42.5 L26.5 42.5 Z" fill="#65a838"/>
+    <path d="M41 34 L36.8 31.8 L34.4 42.5 L37.5 42.5 Z" fill="#528d2c"/>
+    <path d="M32 28.5 L35.2 34 L32 40.5 L28.8 34 Z" fill="#cc8828"/>
+  </g>
+</svg>

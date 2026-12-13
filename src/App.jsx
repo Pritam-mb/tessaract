@@ -14,6 +14,7 @@ import { useMotion } from './useMotion';
 import './index.css';
 import './festival.css';
 import './components/FestivalSections.css';
+import './cursor.css';
 
 function parseRoute(hash) {
   if (hash.startsWith('#/events')) return { route: 'events', divisionId: null };

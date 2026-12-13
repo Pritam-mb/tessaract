@@ -26,6 +26,39 @@ const TIMELINE_TITLES = {
   arena: 'ARENA TIMELINE',
 };
 
+const LOKI_VARIANTS = {
+  tech: {
+    name: 'Loki',
+    tag: 'L-1130 // TVA AGENT',
+    image: '/assets/variant-tech-loki.jpg',
+    preview: 'Super Coder · CTF · Promptwar · Tech Quiz · Memocodic',
+  },
+  art: {
+    name: 'Sylvie',
+    tag: 'S-404 // ENCHANTRESS',
+    image: '/assets/variant-art-sylvie.jpg',
+    preview: 'UI/UX Design · Model Display · Drawing · Photography · Navin Vidyarthi',
+  },
+  robotics: {
+    name: 'Boastful Loki',
+    tag: 'B-808 // FORGEMASTER',
+    image: '/assets/variant-robotics-boastful.jpg',
+    preview: 'Robo War · Terranova · Line Follower · Robo Soccer · Lap Race',
+  },
+  gaming: {
+    name: 'Kid Loki',
+    tag: 'K-902 // TRICKSTER',
+    image: '/assets/variant-gaming-kid.jpg',
+    preview: 'Valorant · BGMI · E-Football · Free Fire · Chess',
+  },
+  arena: {
+    name: 'Alligator Loki',
+    tag: 'A-007 // SWAMP KING',
+    image: '/assets/variant-arena-alligator.jpg',
+    preview: 'Treasure Hunt · Table Tennis · Carrom · OnSpot Reel · Debate',
+  },
+};
+
 function TimelineIcon({ id }) {
   switch (id) {
     case 'tech':
@@ -79,8 +112,16 @@ function TimelineIcon({ id }) {
   }
 }
 
+function getDivisionIndexFromHash() {
+  const queryPart = location.hash.split('?')[1] || '';
+  const params = new URLSearchParams(queryPart);
+  const divId = params.get('division')?.toLowerCase();
+  if (!divId) return -1;
+  return realms.findIndex((r) => r.id === divId);
+}
+
 export default function Events({ standalone = false }) {
-  const [active, setActive] = useState(standalone ? -1 : 0);
+  const [active, setActive] = useState(() => (standalone ? getDivisionIndexFromHash() : 0));
   const [hovered, setHovered] = useState(null);
   const [orbitPaused, setOrbitPaused] = useState(false);
   const [stageUnlocked, setStageUnlocked] = useState(standalone);
@@ -219,11 +260,15 @@ export default function Events({ standalone = false }) {
     const sync = () => {
       const only = location.hash.includes('?saved');
       setSavedOnly(only);
-      if (only) setActive(-1);
+      if (only) {
+        setActive(-1);
+      } else if (standalone) {
+        setActive(getDivisionIndexFromHash());
+      }
     };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
-  }, []);
+  }, [standalone]);
 
   useEffect(() => {
     return () => {
@@ -262,7 +307,7 @@ export default function Events({ standalone = false }) {
   }, [portalJump]);
 
   useLayoutEffect(() => {
-    if (showTrail || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!standalone || showTrail || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.event-card',
@@ -344,16 +389,21 @@ export default function Events({ standalone = false }) {
     setActive(targetIdx);
     setPortalJump(null);
     if (target) {
-      location.hash = `#/timeline/${target.id}`;
+      location.hash = `#/events?division=${target.id}`;
     }
   }
 
   function enterTimelineWithPortal(idx) {
     const target = realms[idx];
     if (!target) return;
+    if (standalone) {
+      setSavedOnly(false);
+      setActive(idx);
+      return;
+    }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setActive(idx);
-      location.hash = `#/timeline/${target.id}`;
+      location.hash = `#/events?division=${target.id}`;
       return;
     }
     if (jumpTimerRef.current) clearTimeout(jumpTimerRef.current);
@@ -429,13 +479,15 @@ export default function Events({ standalone = false }) {
               THE MULTIVERSE OF <em>EVENTS</em>
             </h2>
             <p className="multiverse-meta">
-              {stageUnlocked
+              {standalone
                 ? 'CHOOSE A ROTATING PORTAL TO ENTER ITS TIMELINE'
+                : stageUnlocked
+                ? 'CHOOSE YOUR VARIANT TO ENTER ITS EVENTS'
                 : 'SCROLL TO AWAKEN THE TIMELINES'}
             </p>
           </header>
 
-          {/* Scrub Progress Prompt (visible while scrolling before icons unlock) */}
+          {/* Scrub Progress Prompt (visible while scrolling before Variant circles unlock) */}
           {!stageUnlocked && (
             <div className="scrub-prompt" aria-hidden="true">
               <span>SCROLL TO PLAY TIMELINE · {Math.round(scrollRatio * 100)}%</span>
@@ -455,242 +507,280 @@ export default function Events({ standalone = false }) {
                   }
                 }}
               >
-                JUMP TO PORTALS ↓
+                {standalone ? 'JUMP TO PORTALS ↓' : 'SKIP TO VARIANTS ↓'}
               </button>
             </div>
           )}
 
-          {/* Rotating Circular Timeline Icon Ring (appears when scroll finishes; pauses on hover) */}
-          <div className={`timeline-overlay-stage ${stageUnlocked ? 'revealed' : ''}`}>
-            <div className={`orbit-wheel ${orbitPaused ? 'paused' : ''}`}>
-              {realms.map((r, idx) => {
-                const angle = idx * 72 - 90;
-                const isActive = idx === focusIndex;
-                return (
-                  <div
-                    key={r.id}
-                    className="orbit-spoke"
-                    style={{ '--spoke-angle': `${angle}deg` }}
-                  >
-                    <div className="orbit-slot">
-                      <button
-                        type="button"
-                        className={`timeline-orb-btn ${isActive ? 'active' : ''}`}
-                        style={{ '--gem': r.color }}
-                        onMouseEnter={() => {
-                          setHovered(idx);
-                          setOrbitPaused(true);
-                        }}
-                        onMouseLeave={() => {
-                          setHovered(null);
-                          setOrbitPaused(false);
-                        }}
-                        onFocus={() => setOrbitPaused(true)}
-                        onBlur={() => setOrbitPaused(false)}
-                        onClick={() => enterTimelineWithPortal(idx)}
-                        aria-label={`Enter ${TIMELINE_TITLES[r.id]} (${SUBTITLES[r.id]})`}
-                      >
-                        <div className="orb-upright">
-                          <span className="orb-ring" aria-hidden="true">
-                            <span className="orb-core">
-                              <TimelineIcon id={r.id} />
+          {/* Compact Circular Loki Variant Dock along the bottom (Home Page, appears ONLY after full scroll) */}
+          {!standalone && (
+            <div className={`variant-dock-wrap ${stageUnlocked ? 'revealed' : ''}`}>
+              <p className="variant-dock-kicker">CHOOSE YOUR VARIANT</p>
+              <div className="variant-dock-rail" aria-hidden="true" />
+              <div className="variant-dock" role="list" aria-label="Choose a Loki variant domain">
+                {realms.map((r, idx) => {
+                  const v = LOKI_VARIANTS[r.id];
+                  const isFocused = idx === focusIndex;
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      role="listitem"
+                      className={`variant-orb-item ${isFocused ? 'active' : ''}`}
+                      style={{ '--gem': r.color }}
+                      onMouseEnter={() => setHovered(idx)}
+                      onMouseLeave={() => setHovered(null)}
+                      onClick={() => enterTimelineWithPortal(idx)}
+                      aria-label={`Choose ${v.name} — ${r.name} events`}
+                    >
+                      <span className="variant-orb-avatar">
+                        <img src={v.image} alt={v.name} loading="lazy" />
+                      </span>
+                      <strong className="variant-orb-domain">{r.name.toUpperCase()}</strong>
+                      <span className="variant-orb-char">{v.name.toUpperCase()}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Rotating Circular Timeline Icon Ring (Standalone Explorer only) */}
+          {standalone && (
+            <div className={`timeline-overlay-stage ${stageUnlocked ? 'revealed' : ''}`}>
+              <div className={`orbit-wheel ${orbitPaused ? 'paused' : ''}`}>
+                {realms.map((r, idx) => {
+                  const angle = idx * 72 - 90;
+                  const isActive = idx === focusIndex;
+                  return (
+                    <div
+                      key={r.id}
+                      className="orbit-spoke"
+                      style={{ '--spoke-angle': `${angle}deg` }}
+                    >
+                      <div className="orbit-slot">
+                        <button
+                          type="button"
+                          className={`timeline-orb-btn ${isActive ? 'active' : ''}`}
+                          style={{ '--gem': r.color }}
+                          onMouseEnter={() => {
+                            setHovered(idx);
+                            setOrbitPaused(true);
+                          }}
+                          onMouseLeave={() => {
+                            setHovered(null);
+                            setOrbitPaused(false);
+                          }}
+                          onFocus={() => setOrbitPaused(true)}
+                          onBlur={() => setOrbitPaused(false)}
+                          onClick={() => enterTimelineWithPortal(idx)}
+                          aria-label={`Enter ${TIMELINE_TITLES[r.id]} (${SUBTITLES[r.id]})`}
+                        >
+                          <div className="orb-upright">
+                            <span className="orb-ring" aria-hidden="true">
+                              <span className="orb-core">
+                                <TimelineIcon id={r.id} />
+                              </span>
                             </span>
-                          </span>
-                          <span className="orb-label">{r.name.toUpperCase()}</span>
-                          <span className="orb-hint">{SUBTITLES[r.id]}</span>
-                        </div>
-                      </button>
+                            <span className="orb-label">{r.name.toUpperCase()}</span>
+                            <span className="orb-hint">{SUBTITLES[r.id]}</span>
+                          </div>
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
 
-            <button
-              type="button"
-              className="explore-timelines-btn"
-              onClick={() => enterTimelineWithPortal(active === -1 ? 0 : active)}
-            >
-              <span>ENTER PORTAL</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          {/* Bottom 5-Node Timeline Selector Bar */}
-          <div className={`timeline-bar-wrap ${stageUnlocked ? 'revealed' : ''}`}>
-            <div className="timeline-track-line" aria-hidden="true">
-              <span className="track-diamond" />
-              <span className="track-diamond" />
-              <span className="track-diamond" />
-              <span className="track-diamond" />
-            </div>
-            <div className="timeline-bar" role="tablist" aria-label="Choose a timeline">
-              {realms.map((r, i) => {
-                const isSelected = i === active;
-                return (
-                  <button
-                    ref={(el) => (buttons.current[i] = el)}
-                    key={r.id}
-                    role="tab"
-                    id={`stone-${r.id}`}
-                    aria-selected={isSelected}
-                    aria-controls="realm-events"
-                    tabIndex={isSelected || (active === -1 && i === 0) ? 0 : -1}
-                    onKeyDown={(e) => switchTimeline(e, i)}
-                    onMouseEnter={() => setHovered(i)}
-                    onMouseLeave={() => setHovered(null)}
-                    onClick={() => enterTimelineWithPortal(i)}
-                    className={`timeline-node ${isSelected ? 'selected' : ''}`}
-                    style={{ '--gem': r.color }}
-                  >
-                    <span className="node-icon-wrap" aria-hidden="true">
-                      <TimelineIcon id={r.id} />
-                    </span>
-                    <strong className="node-name">{r.name.toUpperCase()}</strong>
-                    <span className="node-sub">{SUBTITLES[r.id]}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Standalone Search & Filter Toolbar */}
-      {standalone && (
-        <div className="event-toolbar">
-          <label className="event-search">
-            <span aria-hidden="true">&#9906;</span>
-            <input
-              aria-label="Search events"
-              placeholder="Search your next challenge..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            {query && (
-              <button onClick={() => setQuery('')} aria-label="Clear search">
-                &#215;
-              </button>
-            )}
-          </label>
-          <button
-            className={active === -1 ? 'filter-button on' : 'filter-button'}
-            aria-pressed={active === -1}
-            onClick={() => setActive(-1)}
-          >
-            ALL DIVISIONS
-          </button>
-          <button
-            className={savedOnly ? 'filter-button on' : 'filter-button'}
-            aria-pressed={savedOnly}
-            onClick={() => setSavedOnly(!savedOnly)}
-          >
-            MY MISSION <span>{saved.length}</span>
-          </button>
-        </div>
-      )}
-
-      {/* Quick Division Grid Below */}
-      <div
-        ref={panel}
-        id="realm-events"
-        role={active === -1 ? 'region' : 'tabpanel'}
-        aria-labelledby={active === -1 ? 'all-realms-title' : `stone-${realm.id}`}
-        tabIndex={0}
-        className={showTrail ? 'realm-panel trail-panel' : 'realm-panel'}
-      >
-        <div className="realm-heading">
-          <div>
-            <p className="archive-eyebrow">
-              {realm?.domain || 'EVERY DIVISION. EVERY CHALLENGE.'}
-            </p>
-            <h3 id="all-realms-title">
-              {savedOnly
-                ? 'Your mission shortlist'
-                : realm
-                ? `${realm.name} Division`
-                : 'All divisions'}
-              <span> / {String(results.length).padStart(2, '0')}</span>
-            </h3>
-            <p className="realm-quote">
-              {savedOnly
-                ? 'Saved on this device. Official registration opens soon.'
-                : realm?.quote || 'Find the event that brings out your extraordinary.'}
-            </p>
-          </div>
-          <p className="programme-note">
-            ONLINE QR REGISTRATION
-            <br />
-            <span>Select any event to register &amp; upload proof</span>
-          </p>
-        </div>
-        <p className="sr-only" role="status">
-          {results.length} events found
-        </p>
-
-        {showTrail ? (
-          <EventTrail
-            results={results}
-            saved={saved}
-            onOpen={openEvent}
-            filtered={Boolean(query.trim()) || active !== -1}
-          />
-        ) : (
-          <div className="event-grid">
-            {results.map(({ item, realm: r, number }) => (
               <button
-                className="event-card"
-                key={item[0]}
-                style={{ '--stone': r.color }}
-                onClick={(e) => openEvent(e, item, r)}
+                type="button"
+                className="explore-timelines-btn"
+                onClick={() => enterTimelineWithPortal(active === -1 ? 0 : active)}
               >
-                <div className="event-card-top">
-                  <span>
-                    {r.id.slice(0, 3).toUpperCase()} / 0{number}
-                  </span>
-                  <span>{saved.includes(item[0]) ? '◆' : '↗'}</span>
-                </div>
-                <span className="event-category">{item[2]}</span>
-                <h4>{item[0]}</h4>
-                <p>{item[1]}</p>
-                <span className="event-open">
-                  {saved.includes(item[0]) ? 'IN YOUR MISSION' : 'VIEW & REGISTER'} <span>&#8599;</span>
-                </span>
+                <span>ENTER PORTAL</span>
+                <span aria-hidden="true">→</span>
               </button>
-            ))}
-          </div>
-        )}
+            </div>
+          )}
 
-        {!results.length && (
-          <div className="event-empty">
-            <span>&#8769;</span>
-            <h3>{savedOnly ? 'No saved events in this division.' : 'No signal found.'}</h3>
-            <p>
-              {savedOnly
-                ? 'Open an event brief and add it to your mission.'
-                : 'Try another search or explore a different division.'}
-            </p>
+          {/* Bottom 5-Node Timeline Selector Bar (Standalone Explorer only) */}
+          {standalone && (
+            <div className={`timeline-bar-wrap ${stageUnlocked ? 'revealed' : ''}`}>
+              <div className="timeline-track-line" aria-hidden="true">
+                <span className="track-diamond" />
+                <span className="track-diamond" />
+                <span className="track-diamond" />
+                <span className="track-diamond" />
+              </div>
+              <div className="timeline-bar" role="tablist" aria-label="Choose a timeline">
+                {realms.map((r, i) => {
+                  const isSelected = i === active;
+                  return (
+                    <button
+                      ref={(el) => (buttons.current[i] = el)}
+                      key={r.id}
+                      role="tab"
+                      id={`stone-${r.id}`}
+                      aria-selected={isSelected}
+                      aria-controls="realm-events"
+                      tabIndex={isSelected || (active === -1 && i === 0) ? 0 : -1}
+                      onKeyDown={(e) => switchTimeline(e, i)}
+                      onMouseEnter={() => setHovered(i)}
+                      onMouseLeave={() => setHovered(null)}
+                      onClick={() => enterTimelineWithPortal(i)}
+                      className={`timeline-node ${isSelected ? 'selected' : ''}`}
+                      style={{ '--gem': r.color }}
+                    >
+                      <span className="node-icon-wrap" aria-hidden="true">
+                        <TimelineIcon id={r.id} />
+                      </span>
+                      <strong className="node-name">{r.name.toUpperCase()}</strong>
+                      <span className="node-sub">{SUBTITLES[r.id]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Standalone Event Explorer Content (kept out of Home page) */}
+      {standalone && (
+        <>
+          <div className="event-toolbar">
+            <label className="event-search">
+              <span aria-hidden="true">&#9906;</span>
+              <input
+                aria-label="Search events"
+                placeholder="Search your next challenge..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              {query && (
+                <button onClick={() => setQuery('')} aria-label="Clear search">
+                  &#215;
+                </button>
+              )}
+            </label>
             <button
-              className="filter-button"
-              onClick={() => {
-                setQuery('');
-                setSavedOnly(false);
-                setActive(-1);
-              }}
+              className={active === -1 ? 'filter-button on' : 'filter-button'}
+              aria-pressed={active === -1}
+              onClick={() => setActive(-1)}
             >
-              EXPLORE ALL EVENTS &#8599;
+              ALL DIVISIONS
+            </button>
+            <button
+              className={savedOnly ? 'filter-button on' : 'filter-button'}
+              aria-pressed={savedOnly}
+              onClick={() => setSavedOnly(!savedOnly)}
+            >
+              MY MISSION <span>{saved.length}</span>
             </button>
           </div>
-        )}
-      </div>
 
-      <div className="events-end">
-        <span>THE TVA IS WATCHING.</span>
-        <p>Give them something to remember.</p>
-        <a className="solid-cta" href={standalone ? '#register' : '#/events'}>
-          {standalone ? 'REGISTRATION UPDATES' : 'OPEN THE EVENT EXPLORER'} &#8599;
-        </a>
-      </div>
+          <div
+            ref={panel}
+            id="realm-events"
+            role={active === -1 ? 'region' : 'tabpanel'}
+            aria-labelledby={active === -1 ? 'all-realms-title' : `stone-${realm.id}`}
+            tabIndex={0}
+            className={showTrail ? 'realm-panel trail-panel' : 'realm-panel'}
+          >
+            <div className="realm-heading">
+              <div>
+                <p className="archive-eyebrow">
+                  {realm?.domain || 'EVERY DIVISION. EVERY CHALLENGE.'}
+                </p>
+                <h3 id="all-realms-title">
+                  {savedOnly
+                    ? 'Your mission shortlist'
+                    : realm
+                    ? `${realm.name} Division`
+                    : 'All divisions'}
+                  <span> / {String(results.length).padStart(2, '0')}</span>
+                </h3>
+                <p className="realm-quote">
+                  {savedOnly
+                    ? 'Saved on this device. Official registration opens soon.'
+                    : realm?.quote || 'Find the event that brings out your extraordinary.'}
+                </p>
+              </div>
+              <p className="programme-note">
+                ONLINE QR REGISTRATION
+                <br />
+                <span>Select any event to register &amp; upload proof</span>
+              </p>
+            </div>
+            <p className="sr-only" role="status">
+              {results.length} events found
+            </p>
+
+            {showTrail ? (
+              <EventTrail
+                results={results}
+                saved={saved}
+                onOpen={openEvent}
+                filtered={Boolean(query.trim()) || active !== -1}
+              />
+            ) : (
+              <div className="event-grid">
+                {results.map(({ item, realm: r, number }) => (
+                  <button
+                    className="event-card"
+                    key={item[0]}
+                    style={{ '--stone': r.color }}
+                    onClick={(e) => openEvent(e, item, r)}
+                  >
+                    <div className="event-card-top">
+                      <span>
+                        {r.id.slice(0, 3).toUpperCase()} / 0{number}
+                      </span>
+                      <span>{saved.includes(item[0]) ? '◆' : '↗'}</span>
+                    </div>
+                    <span className="event-category">{item[2]}</span>
+                    <h4>{item[0]}</h4>
+                    <p>{item[1]}</p>
+                    <span className="event-open">
+                      {saved.includes(item[0]) ? 'IN YOUR MISSION' : 'VIEW & REGISTER'} <span>&#8599;</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {!results.length && (
+              <div className="event-empty">
+                <span>&#8769;</span>
+                <h3>{savedOnly ? 'No saved events in this division.' : 'No signal found.'}</h3>
+                <p>
+                  {savedOnly
+                    ? 'Open an event brief and add it to your mission.'
+                    : 'Try another search or explore a different division.'}
+                </p>
+                <button
+                  className="filter-button"
+                  onClick={() => {
+                    setQuery('');
+                    setSavedOnly(false);
+                    setActive(-1);
+                  }}
+                >
+                  EXPLORE ALL EVENTS &#8599;
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="events-end">
+            <span>THE TVA IS WATCHING.</span>
+            <p>Give them something to remember.</p>
+            <a className="solid-cta" href="#faq">
+              FESTIVAL GUIDE &#8599;
+            </a>
+          </div>
+        </>
+      )}
 
       {/* Zero-Lag TVA Time Door Portal Transition Overlay */}
       {portalJump && (

@@ -657,3 +657,52 @@
     font-size: 22px;
   }
 }
+
+/* ─── Persistent Footer & Dev Team Bar (All Routes) ───────────── */
+.site-footer {
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+}
+
+.footer-dev-team {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.dev-team-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dev-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid rgba(130, 204, 160, 0.36);
+  background: rgba(130, 204, 160, 0.06);
+  text-decoration: none;
+  color: #edf5ef;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.dev-chip:hover {
+  border-color: #82cca0;
+  background: rgba(130, 204, 160, 0.14);
+  transform: translateY(-2px);
+}
+
+.dev-chip strong {
+  font: 700 10.5px/1 'Orbitron', monospace;
+  letter-spacing: 1.5px;
+  color: #8ce0ae;
+}
+
+.dev-chip small {
+  font: 500 11.5px/1 'Space Grotesk', sans-serif;
+  color: #b7c9bf;
+}

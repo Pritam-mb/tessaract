@@ -1,114 +1,6 @@
 import React from 'react';
 import './FestivalSections.css';
 
-const chapters = [
-  [
-    '01',
-    'THE FRACTURE',
-    'LOKI / SACRED TIMELINE',
-    'The Tesseract splits the timeline into five distinct branches.',
-    'One stolen artifact shattered the TVA archive into parallel frequencies. Every branch now guards its own proving ground of code, art, machines, esports, and live stage.',
-    '#52bdff',
-    (
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <polygon points="18,4 30,11 30,25 18,32 6,25 6,11" />
-        <polyline points="6,11 18,18 30,11" />
-        <line x1="18" y1="18" x2="18" y2="32" />
-      </svg>
-    ),
-  ],
-  [
-    '02',
-    'THE FIVE DIVISIONS',
-    'TECH · ART · ROBOTICS · GAMING · ARENA',
-    'Twenty-five competitions await across the multiverse.',
-    'Step through any Time Door into Super Coder, CTF, Robo War, Valorant, UI/UX Design, or twenty other battles crafted for builders, thinkers, and competitors.',
-    '#ff6b78',
-    (
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="18" cy="18" r="12" strokeDasharray="4 3" />
-        <circle cx="18" cy="18" r="6" />
-        <line x1="18" y1="2" x2="18" y2="9" />
-        <line x1="18" y1="27" x2="18" y2="34" />
-        <line x1="2" y1="18" x2="9" y2="18" />
-        <line x1="27" y1="18" x2="34" y2="18" />
-      </svg>
-    ),
-  ],
-  [
-    '03',
-    'THE TRIALS',
-    'VERIFY · COMPETE · CONQUER',
-    'Claim your entry pass and step into the arena.',
-    'Verify your variant account via 3-digit email OTP, lock in your event tier via UPI QR, and unlock your verified digital pass inside My Tickets.',
-    '#65db9e',
-    (
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <polygon points="18,4 32,18 18,32 4,18" />
-        <polyline points="12,18 16,22 25,13" />
-      </svg>
-    ),
-  ],
-  [
-    '04',
-    'THE CONVERGENCE',
-    'GNIT KOLKATA // FINALE',
-    'All branches meet on one campus.',
-    'Coders, artists, robot builders, and squad leaders converge at Guru Nanak Institute of Technology to claim glory across Tesseract 2.0.',
-    '#f4cd71',
-    (
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="18" cy="18" r="13" />
-        <polygon points="18,8 21,15 28,18 21,21 18,28 15,21 8,18 15,15" />
-      </svg>
-    ),
-  ],
-];
-
-const crewTeams = [
-  {
-    no: '01',
-    title: 'THE ARCHITECTS',
-    role: 'ORGANISATION & OPERATIONS',
-    body: 'Coordinating timelines, schedules, venues, and hospitality so every division runs like clockwork.',
-    accent: '#52bdff',
-    sigil: (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" />
-        <polygon points="24,12 35,18 35,30 24,36 13,30 13,18" />
-      </svg>
-    ),
-  },
-  {
-    no: '02',
-    title: 'THE BUILDERS',
-    role: 'TECHNOLOGY & ARENA ENGINEERING',
-    body: 'Powering the digital portal, bots arenas, esports servers, and technical challenge tracks.',
-    accent: '#65db9e',
-    sigil: (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="24" cy="24" r="17" strokeDasharray="5 4" />
-        <polyline points="17,19 12,24 17,29" />
-        <polyline points="31,19 36,24 31,29" />
-        <line x1="26" y1="16" x2="22" y2="32" />
-      </svg>
-    ),
-  },
-  {
-    no: '03',
-    title: 'THE STORYTELLERS',
-    role: 'DESIGN, MEDIA & COMMUNITY',
-    body: 'Crafting the multiverse visual identity, photography, reels, and campus energy.',
-    accent: '#bc8aff',
-    sigil: (
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="24" cy="24" r="7" />
-        <path d="M24 5v8M24 35v8M5 24h8M35 24h8M10.5 10.5l5.5 5.5M32 32l5.5 5.5M37.5 10.5L32 16M16 32l-5.5 5.5" />
-      </svg>
-    ),
-  },
-];
-
 const faqs = [
   [
     'What is Tesseract 2.0?',
@@ -116,7 +8,7 @@ const faqs = [
   ],
   [
     'How do the five divisions work?',
-    'Each division opens a Time Door into five specialized competitions. Pick any division on the Events timeline to inspect its events one by one with full rules context and register directly.',
+    'Each division opens into five specialized competitions inside the Events tab. Pick any domain on the Loki timeline wheel to jump straight to its events and register directly.',
   ],
   [
     'How do I register and receive my ticket?',
@@ -138,225 +30,39 @@ const faqs = [
 
 export default function FestivalSections() {
   return (
-    <>
-      {/* 03 / Chronicles */}
-      <section id="chronicles" className="festival-section chronicles">
-        <div className="section-kicker reveal">
-          03 / THE SACRED CHRONICLES <span>FOLLOW THE BRANCH</span>
-        </div>
-        <div className="section-intro reveal">
+    <section id="faq" className="festival-section faq-section">
+      <div className="section-kicker reveal">
+        03 / VARIANT FIELD GUIDE <span>QUESTIONS, ANSWERED</span>
+      </div>
+      <div className="faq-layout">
+        <div className="faq-sticky-head reveal">
           <h2>
-            EVERY BRANCH.
-            <br />A NEW <em>DESTINY.</em>
+            BEFORE YOU
+            <br />
+            <em>CROSS OVER.</em>
           </h2>
-          <p>
-            From the TVA throne room to five live proving grounds, one artifact connects every challenge. This season, you step inside the multiverse.
+          <p className="faq-sticky-note">
+            Everything you need to know about entering the 5 divisions, UPI QR registration, payment verification, and your digital pass.
           </p>
         </div>
-        <div className="chapter-list">
-          {chapters.map(([no, title, era, lead, body, color, icon]) => (
-            <article
-              key={no}
-              className="chapter reveal"
-              style={{ '--chapter': color }}
-            >
-              <div className="chapter-marker" aria-hidden="true" />
-              <span className="chapter-no">{no}</span>
-              <div>
-                <p className="micro-label">{era}</p>
-                <h3>{title}</h3>
-                <h4>{lead}</h4>
-                <p>{body}</p>
-              </div>
-              <span className="chapter-symbol" aria-hidden="true">
-                {icon}
-              </span>
-            </article>
+
+        <div className="faq-list">
+          {faqs.map(([q, a]) => (
+            <details className="reveal" key={q}>
+              <summary>
+                {q}
+                <span>+</span>
+              </summary>
+              <p>{a}</p>
+            </details>
           ))}
         </div>
-      </section>
-
-      {/* Variant Callout Banner */}
-      <section className="festival-banner reveal">
-        <p>TVA TEMPORAL DISRUPTION // VARIANT DETECTED</p>
-        <h2>
-          THAT’S WHAT MAKES
-          <br />
-          YOU A <em>VARIANT.</em>
-        </h2>
-        <div className="banner-cta-row">
-          <a className="portal-primary-btn" href="#/events">
-            EXPLORE ALL 25 EVENTS →
-          </a>
-          <a className="portal-secondary-btn" href="#/account">
-            OPEN MY TICKETS
-          </a>
-        </div>
-        <span className="banner-orbit" aria-hidden="true" />
-      </section>
-
-      {/* 04 / Allies & Host */}
-      <section id="sponsors" className="festival-section partners">
-        <div className="section-kicker reveal">
-          04 / ALLIES ACROSS REALITIES <span>PARTNERSHIPS</span>
-        </div>
-        <div className="section-intro reveal">
-          <h2>
-            GREAT IDEAS NEED
-            <br />
-            <em>POWERFUL ALLIES.</em>
-          </h2>
-          <p>
-            Partner with GNIT’s flagship student tech fest and connect directly with developers, builders, and innovators across campuses.
-          </p>
-        </div>
-
-        <div className="partner-grid reveal">
-          <div className="host-partner">
-            <div>
-              <span>HOST INSTITUTION</span>
-              <strong>GNIT</strong>
-              <p>
-                Guru Nanak Institute of Technology
-                <br />
-                157/F Nilgunj Road, Panihati, Kolkata – 700114
-              </p>
-            </div>
-            <div className="host-badges">
-              <span>25 EVENTS</span>
-              <span>5 DIVISIONS</span>
-              <span>ONE CAMPUS</span>
-            </div>
-          </div>
-
-          <div className="partner-announcement">
-            <div>
-              <div className="partner-status-row">
-                <span className="signal-dot" />
-                <p>PARTNER TRANSMISSION OPEN</p>
-              </div>
-              <h3>Join the Tesseract 2.0 Alliance.</h3>
-              <p>
-                Official sponsor and community collaborator slots are open. Reach out to co-brand stages, arenas, esports brackets, or developer tracks.
-              </p>
-              <div className="partner-tiers">
-                <div className="partner-tier-slot">
-                  <span>TIER 01</span>
-                  <strong>Title Partner</strong>
-                </div>
-                <div className="partner-tier-slot">
-                  <span>TIER 02</span>
-                  <strong>Division Sponsor</strong>
-                </div>
-                <div className="partner-tier-slot">
-                  <span>TIER 03</span>
-                  <strong>Community Ally</strong>
-                </div>
-              </div>
-            </div>
-            <div className="partner-actions">
-              <a className="portal-primary-btn" href="mailto:tesseract.2k26@gmail.com?subject=Tesseract%202.0%20Sponsorship%20Inquiry">
-                BECOME A PARTNER →
-              </a>
-              <a className="portal-secondary-btn" href="#faq">
-                FESTIVAL GUIDE
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 05 / Crew */}
-      <section id="team" className="festival-section team-section">
-        <div className="section-kicker reveal">
-          05 / THE PEOPLE BEHIND THE PORTAL <span>THE COLLECTIVE</span>
-        </div>
-        <div className="section-intro reveal">
-          <h2>
-            BUILT BY STUDENTS.
-            <br />
-            <em>FOR THE EXTRAORDINARY.</em>
-          </h2>
-          <p>
-            Every timeline, arena, and portal runs on student passion, engineering grit, and creative obsession across GNIT.
-          </p>
-        </div>
-
-        <div className="crew-grid">
-          {crewTeams.map((crew) => (
-            <article
-              className="crew-card reveal"
-              key={crew.no}
-              style={{ '--crew-accent': crew.accent }}
-            >
-              <span className="micro-label">CREW // {crew.no}</span>
-              <div className="crew-sigil" aria-hidden="true">
-                {crew.sigil}
-              </div>
-              <h3>{crew.title}</h3>
-              <p className="crew-role">{crew.role}</p>
-              <p>{crew.body}</p>
-              <small>Core team roster updating soon</small>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 06 / Variant Field Guide (FAQ) */}
-      <section id="faq" className="festival-section faq-section">
-        <div className="section-kicker reveal">
-          06 / VARIANT FIELD GUIDE <span>QUESTIONS, ANSWERED</span>
-        </div>
-        <div className="faq-layout">
-          <div className="faq-sticky-head reveal">
-            <h2>
-              BEFORE YOU
-              <br />
-              <em>CROSS OVER.</em>
-            </h2>
-            <p className="faq-sticky-note">
-              Everything you need to know about entering the 5 divisions, UPI QR registration, payment verification, and your digital pass.
-            </p>
-          </div>
-
-          <div className="faq-list">
-            {faqs.map(([q, a]) => (
-              <details className="reveal" key={q}>
-                <summary>
-                  {q}
-                  <span>+</span>
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Final Portal Callout */}
-      <section id="register" className="join-section reveal">
-        <p className="micro-label">YOUR TIMELINE STARTS HERE</p>
-        <h2>
-          DARE TO
-          <br />
-          <em>DISRUPT.</em>
-        </h2>
-        <p>The Time Doors are open. Pick your division, submit your proof, and claim your pass.</p>
-        <div className="join-actions">
-          <a className="portal-primary-btn" href="#/events">
-            EXPLORE EVENTS &amp; REGISTER →
-          </a>
-          <a className="portal-secondary-btn" href="#/account">
-            VIEW MY TICKETS
-          </a>
-        </div>
-        <small>Verified via Email OTP · Instant Organizer Queue · Digital QR Pass</small>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 
-export function FestivalFooter(){
+export function FestivalFooter() {
   const socials = [
     {
       name: 'Instagram',
@@ -421,10 +127,13 @@ export function FestivalFooter(){
     <footer className="site-footer">
       <div className="footer-main-grid">
         <div className="footer-col-brand">
-          <a className="footer-brand" href="#home">TESSERACT <span>2.0</span></a>
+          <a className="footer-brand" href="#home">
+            TESSERACT <span>2.0</span>
+          </a>
           <p className="footer-tagline">Multiple timelines. One tech fest.</p>
           <p className="footer-address">
-            Guru Nanak Institute of Technology (GNIT)<br />
+            Guru Nanak Institute of Technology (GNIT)
+            <br />
             157/F Nilgunj Road, Panihati, Kolkata – 700114
           </p>
 
@@ -432,10 +141,34 @@ export function FestivalFooter(){
             <a href="#/events">Events ↗</a>
             <a href="#/account">My Tickets</a>
             <a href="#/admin">Admin Queue</a>
-            <a href="#faq">Field guide</a>
-            <a href="#team">Our team</a>
+            <a href="#about">What is Tesseract</a>
+            <a href="#faq">FAQ</a>
             <a href="#home">Origin ↑</a>
           </nav>
+
+          <div className="footer-dev-team" aria-label="Development team">
+            <span className="footer-sublabel">DEV TEAM // BUILT BY</span>
+            <div className="dev-team-links">
+              <a
+                href="https://pritam21.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dev-chip"
+              >
+                <strong>PRITAM</strong>
+                <small>pritam21.vercel.app ↗</small>
+              </a>
+              <a
+                href="https://subarnamaity.xyz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dev-chip"
+              >
+                <strong>SUBARNA</strong>
+                <small>subarnamaity.xyz ↗</small>
+              </a>
+            </div>
+          </div>
 
           <div className="footer-socials" aria-label="Social media handles">
             <span className="footer-sublabel">CONNECT ACROSS TIMELINES</span>
@@ -448,7 +181,9 @@ export function FestivalFooter(){
                   rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="social-chip"
                 >
-                  <span className="social-icon" aria-hidden="true">{s.icon}</span>
+                  <span className="social-icon" aria-hidden="true">
+                    {s.icon}
+                  </span>
                   <span>
                     <strong>{s.name}</strong>
                     <small>{s.handle}</small>

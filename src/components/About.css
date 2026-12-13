@@ -1,10 +1,14 @@
 .about-section {
   position: relative;
   isolation: isolate;
-  background: #070806;
+  min-height: 92dvh;
+  background: #060705;
   color: #ece7dc;
-  padding: 36px 6vw 0;
+  padding: 32px 6vw 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   scroll-margin-top: 30px;
 }
 
@@ -14,12 +18,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 38%;
+  object-position: 64% center;
   z-index: -3;
   pointer-events: none;
 }
 
-/* Keep left corridor dark for crisp text while leaving O.B. & his glowing workbench completely bright */
+/* Smooth edge vignettes keeping left copy legible and POV TemPad completely sharp */
 .origin-shade {
   position: absolute;
   inset: 0;
@@ -28,61 +32,72 @@
   background:
     linear-gradient(
       95deg,
-      rgba(6, 7, 6, 0.88) 0%,
-      rgba(7, 8, 7, 0.62) 34%,
-      rgba(7, 8, 7, 0.06) 54%,
-      rgba(6, 7, 6, 0.24) 100%
+      rgba(5, 6, 5, 0.88) 0%,
+      rgba(6, 7, 5, 0.56) 34%,
+      rgba(6, 7, 5, 0.03) 54%,
+      rgba(5, 6, 5, 0.12) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(5, 6, 6, 0.9) 0%,
+      rgba(4, 5, 4, 0.86) 0%,
       transparent 16%,
-      transparent 78%,
-      rgba(5, 6, 6, 0.96) 100%
+      transparent 80%,
+      rgba(4, 5, 4, 0.95) 100%
     );
 }
 
 .archive-top {
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  border-bottom: 1px solid rgba(255, 226, 178, 0.22);
-  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 210, 160, 0.18);
+  padding-bottom: 14px;
   font: 600 10px/1.4 'Orbitron', monospace;
   letter-spacing: 2.2px;
   color: #cbb894;
 }
 
+.archive-alert {
+  color: #ff6b59;
+  text-shadow: 0 0 12px rgba(255, 91, 73, 0.45);
+}
+
 .about-content {
+  width: 100%;
   max-width: 1400px;
-  margin: 0 auto;
+  margin: auto;
   display: grid;
-  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-  gap: clamp(28px, 5vw, 84px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 60px);
   align-items: center;
-  padding: clamp(52px, 6.5vw, 88px) 0 clamp(44px, 5.5vw, 72px);
+  padding: clamp(36px, 5vw, 68px) 0 clamp(28px, 4vw, 52px);
+}
+
+.about-text-column {
+  max-width: 450px;
 }
 
 .archive-eyebrow {
-  font: 600 11px/1.2 'Orbitron', monospace;
-  color: #f0a756;
+  font: 600 10.5px/1.2 'Orbitron', monospace;
+  color: #f38849;
   letter-spacing: 3px;
-  margin: 0 0 20px;
-  text-shadow: 0 0 18px rgba(240, 167, 86, 0.45);
+  margin: 0 0 16px;
+  text-shadow: 0 0 16px rgba(243, 136, 73, 0.45);
 }
 
 .about-title {
   font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
-  font-size: clamp(42px, 4.9vw, 76px);
-  line-height: 0.98;
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 0.96;
   letter-spacing: -1px;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   font-weight: 700;
   color: #f6f1e6;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.78);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
 }
 
 .origin-title-line {
@@ -91,221 +106,96 @@
 
 .about-title em {
   font-style: normal;
-  background: linear-gradient(90deg, #ffbe6b 0%, #8de4a6 100%);
+  background: linear-gradient(90deg, #ff644f 0%, #ffbf6b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .about-lead {
-  font-size: clamp(17.5px, 1.5vw, 20px);
-  line-height: 1.52;
+  font-size: clamp(16.5px, 1.45vw, 19px);
+  line-height: 1.5;
   color: #f3ede0;
-  margin: 0 0 16px;
-  max-width: 500px;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+  margin: 0 0 14px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
+}
+
+.about-lead strong {
+  color: #ff9c63;
 }
 
 .about-description {
-  max-width: 495px;
   font-size: 14.5px;
-  line-height: 1.82;
-  color: #d2d7d3;
-  margin: 0 0 14px;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.92);
+  line-height: 1.75;
+  color: #cfd5d1;
+  margin: 0 0 13px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.94);
 }
 
 .about-description strong {
-  color: #f7c783;
+  color: #ffc37a;
   font-weight: 600;
 }
 
 .about-primary-btn {
   display: inline-flex;
-  gap: 28px;
+  gap: 24px;
   align-items: center;
-  margin-top: 14px;
-  color: #f3bc78;
-  font: 700 11.5px/1 'Orbitron', monospace;
+  margin-top: 8px;
+  color: #ff9c63;
+  font: 700 11px/1 'Orbitron', monospace;
   letter-spacing: 2.2px;
   text-decoration: none;
-  border-bottom: 1.5px solid #d59449;
-  padding: 14px 4px;
+  border-bottom: 1.5px solid #d9693b;
+  padding: 13px 2px;
   transition: color 0.2s, border-color 0.2s, gap 0.2s;
 }
 
 .about-primary-btn:hover {
-  color: #ffe3b8;
-  border-color: #ffe3b8;
-  gap: 36px;
+  color: #ffe0ba;
+  border-color: #ffe0ba;
+  gap: 32px;
 }
 
 .about-primary-btn span {
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1;
 }
 
-/* Far-right holographic Miss Minutes widget so center O.B. stays completely clear */
 .artifact-display {
   min-width: 0;
-  width: min(295px, 100%);
-  justify-self: end;
-  align-self: end;
-  position: relative;
-  text-align: center;
-  padding: 16px 14px 14px;
-  border: 1px solid rgba(240, 167, 86, 0.28);
-  border-radius: 10px;
-  background: rgba(8, 9, 8, 0.72);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
-}
-
-.miss-holo-stage {
-  position: relative;
-  isolation: isolate;
   width: 100%;
-  height: 196px;
-  display: grid;
-  place-items: center;
+  height: 100%;
 }
 
-.miss-holo-glow {
-  position: absolute;
-  width: 168px;
-  height: 168px;
-  border-radius: 50%;
-  z-index: 0;
+.pov-spacer {
+  min-height: 360px;
+  width: 100%;
   pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(240, 146, 54, 0.34) 0%,
-    rgba(222, 128, 50, 0.14) 48%,
-    transparent 74%
-  );
-  filter: blur(14px);
-  animation: tesseract-bloom 4.8s ease-in-out infinite;
 }
 
-.miss-holo-ring {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.miss-holo-ring.outer {
-  width: 184px;
-  height: 184px;
-  border: 1.5px dashed rgba(240, 167, 86, 0.42);
-  animation: missSpin 28s linear infinite;
-}
-
-.miss-holo-ring.inner {
-  width: 150px;
-  height: 150px;
-  border: 1px solid rgba(141, 228, 166, 0.28);
-  box-shadow: inset 0 0 18px rgba(240, 146, 54, 0.14);
-  animation: missSpin 20s linear infinite reverse;
-}
-
-@keyframes missSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.miss-holo-mascot {
-  position: relative;
-  z-index: 1;
-  width: 146px;
-  height: auto;
-  display: block;
-  user-select: none;
-  filter:
-    drop-shadow(0 0 14px rgba(240, 146, 54, 0.58))
-    drop-shadow(0 0 28px rgba(222, 128, 50, 0.28));
-  animation: missFloat 4s ease-in-out infinite;
-}
-
-@keyframes missFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-@keyframes tesseract-bloom {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 0.98;
-    transform: scale(1.05);
-  }
-}
-
-.miss-holo-quote {
-  margin: 4px auto 10px;
-  padding: 9px 11px;
-  border: 1.5px solid rgba(232, 138, 54, 0.55);
-  background: rgba(12, 8, 4, 0.88);
-  box-shadow: 3px 3px 0 rgba(222, 128, 50, 0.32);
-  font-family: 'Share Tech Mono', 'Consolas', monospace;
-  font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1.42;
-  letter-spacing: 0.6px;
-  color: #ffc582;
-}
-
-.artifact-caption {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin: 0;
-  padding: 5px 10px;
-  border: 1px solid rgba(240, 167, 86, 0.3);
-  background: rgba(6, 8, 8, 0.72);
-  font: 600 8.5px/1 'Orbitron', monospace;
-  letter-spacing: 1.8px;
-  color: #f3c894;
-}
-
-.signal-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #f09a4a;
-  box-shadow: 0 0 12px #f09a4a;
-}
-
-/* Bottom Storyline Bridge Strip into #events */
+/* Minimal 1-line Bottom Telemetry Strip */
 .mission-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 24px 20px 30px;
-  border-top: 1px solid rgba(255, 220, 168, 0.2);
-  background: linear-gradient(180deg, rgba(8, 9, 8, 0.78), rgba(5, 6, 6, 0.96));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 18px 16px 22px;
+  border-top: 1px solid rgba(255, 188, 128, 0.18);
+  background: linear-gradient(180deg, rgba(8, 8, 6, 0.72), rgba(5, 6, 5, 0.95));
 }
 
 .mission-strip > div {
   display: flex;
-  gap: 16px;
-  align-items: flex-start;
+  gap: 14px;
+  align-items: baseline;
 }
 
 .mission-strip > div > span {
-  font: 700 12px/1 'Orbitron', monospace;
-  color: #f0a756;
-  padding-top: 2px;
+  font: 700 11px/1 'Orbitron', monospace;
+  color: #f38849;
 }
 
 .mission-strip p {
@@ -317,49 +207,48 @@
 
 .mission-strip small {
   display: block;
-  margin-top: 8px;
-  color: #b4beba;
-  font: 400 13px/1.55 'Space Grotesk', sans-serif;
+  margin-top: 5px;
+  color: #aab4b0;
+  font: 400 12.5px/1.4 'Space Grotesk', sans-serif;
   letter-spacing: 0;
 }
 
 @media (max-width: 960px) {
+  .about-section {
+    min-height: auto;
+  }
   .origin-background {
-    object-position: 64% 30%;
-  }
-  .about-content {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 46px 0 38px;
-  }
-  .artifact-display {
-    justify-self: center;
-    align-self: auto;
+    object-position: 70% 62%;
   }
   .origin-shade {
     background:
-      linear-gradient(180deg, rgba(6, 7, 6, 0.82) 0%, rgba(6, 7, 6, 0.45) 48%, rgba(6, 7, 6, 0.94) 100%);
+      linear-gradient(
+        180deg,
+        rgba(5, 6, 5, 0.9) 0%,
+        rgba(5, 6, 5, 0.74) 44%,
+        rgba(5, 6, 5, 0.18) 76%,
+        rgba(5, 6, 5, 0.9) 100%
+      );
+  }
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 34px 0 22px;
+  }
+  .pov-spacer {
+    min-height: 240px;
   }
   .mission-strip {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 20px 14px 26px;
+    gap: 12px;
+    padding: 16px 12px 20px;
   }
   .mission-strip > div {
-    padding-bottom: 14px;
+    padding-bottom: 10px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   .mission-strip > div:last-child {
     border-bottom: none;
     padding-bottom: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .miss-holo-glow,
-  .miss-holo-ring.outer,
-  .miss-holo-ring.inner,
-  .miss-holo-mascot {
-    animation: none;
   }
 }

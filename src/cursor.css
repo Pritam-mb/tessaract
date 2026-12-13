@@ -1,0 +1,52 @@
+/* ─── Global Loki Horned Crown Mouse Cursor (Desktop Fine Pointer) ─ */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  .App,
+  section,
+  div,
+  header,
+  footer,
+  article,
+  nav,
+  canvas {
+    cursor: url('/assets/loki-cursor.svg') 6 4, auto;
+  }
+
+  a,
+  a *,
+  button,
+  button *,
+  summary,
+  summary *,
+  select,
+  label,
+  [role='button'],
+  [role='button'] *,
+  [role='tab'],
+  [role='tab'] *,
+  input[type='submit'],
+  input[type='button'],
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='file'],
+  .variant-orb-item,
+  .event-card,
+  .crt-menu-item,
+  .crt-page-tab,
+  .crt-register-btn,
+  .crt-save-btn,
+  .crt-step-btn,
+  .portal-primary-btn,
+  .portal-secondary-btn,
+  .nav-audio-btn,
+  .nav-auth-btn {
+    cursor: url('/assets/loki-cursor-pointer.svg') 6 4, pointer !important;
+  }
+
+  input:not([type='button']):not([type='submit']):not([type='checkbox']):not([type='radio']):not([type='file']),
+  textarea,
+  [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
