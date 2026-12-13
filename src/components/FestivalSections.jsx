@@ -66,8 +66,8 @@ export function FestivalFooter() {
   const socials = [
     {
       name: 'Instagram',
-      handle: '@tesseract.gnit',
-      href: 'https://instagram.com',
+      handle: '@tesseract_gnit',
+      href: 'https://www.instagram.com/tesseract_gnit?igsh=MWt0dDAzM243YTU5dQ%3D%3D',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" />
@@ -77,36 +77,15 @@ export function FestivalFooter() {
       ),
     },
     {
-      name: 'YouTube',
-      handle: 'GNIT Tesseract',
-      href: 'https://youtube.com',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="5" width="20" height="14" rx="4" />
-          <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" />
-        </svg>
-      ),
-    },
-    {
       name: 'LinkedIn',
-      handle: 'Tesseract GNIT',
-      href: 'https://linkedin.com',
+      handle: 'GNIT Kolkata',
+      href: 'https://www.linkedin.com/school/guru-nanak-institute-of-technology-kolkata/posts/',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="3" />
           <line x1="8" y1="11" x2="8" y2="17" />
           <circle cx="8" cy="7.5" r="0.8" fill="currentColor" />
           <path d="M12 17v-6m0 2a3 3 0 0 1 6 0v4" />
-        </svg>
-      ),
-    },
-    {
-      name: 'X',
-      handle: '@tesseract_gnit',
-      href: 'https://x.com',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 4l16 16M20 4L4 20" />
         </svg>
       ),
     },
