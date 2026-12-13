@@ -250,6 +250,7 @@ export default function EventTrail({ results, saved, onOpen, filtered, selectedC
             <article
               className="trail-stop"
               key={item[0]}
+              data-event-category={realm.id}
               data-category-emphasis={selectedCategory ? (selectedCategory === realm.id ? 'highlighted' : 'dimmed') : undefined}
               style={{ '--category-color': realm.color }}
             >

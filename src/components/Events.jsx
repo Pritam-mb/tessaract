@@ -373,6 +373,25 @@ export default function Events({ standalone = false }) {
     setEvent({ item, realm: division });
   }
 
+  function selectCategory(id, fromKeyboard) {
+    setSelectedCategory(id);
+    const firstEvent = panel.current?.querySelector(`[data-event-category="${id}"]`);
+    if (!firstEvent) return;
+
+    if (fromKeyboard) {
+      const button = firstEvent.matches('button') ? firstEvent : firstEvent.querySelector('button');
+      button?.focus({ preventScroll: true });
+    }
+    const zoomControls = panel.current.querySelector('.trail-zoom');
+    const topInset = zoomControls
+      ? parseFloat(getComputedStyle(zoomControls).top) + zoomControls.offsetHeight
+      : document.querySelector('.site-nav')?.getBoundingClientRect().bottom ?? 0;
+    window.scrollTo({
+      top: window.scrollY + firstEvent.getBoundingClientRect().top - topInset - 12,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
+
   function switchTimeline(e, index) {
     let next;
     if (e.key === 'ArrowRight') next = (index + 1) % 5;
@@ -640,7 +659,7 @@ export default function Events({ standalone = false }) {
                   className="event-category-button"
                   style={{ '--category-color': color }}
                   aria-pressed={selectedCategory === id}
-                  onClick={() => setSelectedCategory(id)}
+                  onClick={(e) => selectCategory(id, e.detail === 0)}
                 >
                   {name}
                 </button>
@@ -668,6 +687,7 @@ export default function Events({ standalone = false }) {
               <button
                 className="event-card"
                 key={item[0]}
+                data-event-category={r.id}
                 data-category-emphasis={selectedCategory ? (selectedCategory === r.id ? 'highlighted' : 'dimmed') : undefined}
                 style={{ '--stone': r.color }}
                 onClick={(e) => openEvent(e, item, r)}
