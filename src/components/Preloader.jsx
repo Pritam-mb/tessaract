@@ -61,6 +61,7 @@ export default function Preloader({ onComplete }) {
     <div className="preloader-top" aria-hidden="true"><span>TVA / TEMPORAL ACCESS DIVISION</span><span>VARIANT FILE 002</span></div>
     <div className="preloader-orbit" aria-hidden="true" />
     <div className="preloader-center">
+      <img src="/assets/tesseract-logo.png" alt="" className="preloader-logo" width="60" height="60" aria-hidden="true" draggable="false" />
       <p className="preloader-classification" aria-hidden="true">A BRANCH HAS BEEN DETECTED</p>
       <div className="loki-wordmark" aria-hidden="true">{'TESSERACT'.split('').map((letter,i) => <span className="loki-letter" key={i} style={{fontFamily:faces[i%faces.length]}}>{letter}</span>)}</div>
       <div className="preloader-edition" aria-hidden="true"><span/> MULTIVERSE EDITION / 2.0 <span/></div>

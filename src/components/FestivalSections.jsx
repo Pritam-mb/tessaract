@@ -128,6 +128,15 @@ export function FestivalFooter() {
       <div className="footer-main-grid">
         <div className="footer-col-brand">
           <a className="footer-brand" href="#home">
+            <img
+              src="/assets/tesseract-logo.png"
+              alt=""
+              className="footer-brand-logo"
+              width="34"
+              height="34"
+              aria-hidden="true"
+              draggable="false"
+            />
             TESSERACT <span>2.0</span>
           </a>
           <p className="footer-tagline">Multiple timelines. One tech fest.</p>

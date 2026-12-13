@@ -55,7 +55,14 @@ export default function Navigation({ eventPage, route = 'home' }) {
     <>
       <header className={`site-nav ${scrolled || eventPage ? 'nav-solid' : ''}`}>
         <a className="brand" href="#home" aria-label="Tesseract home">
-          <span className="brand-cube">◇</span>
+          <img
+            src="/assets/tesseract-logo.png"
+            alt="Tesseract 2.0 Logo"
+            className="brand-logo-img"
+            width="40"
+            height="40"
+            draggable="false"
+          />
           <span>
             TESSERACT <b>2.0</b>
             <small>GNIT · INTO THE MULTIVERSE</small>
