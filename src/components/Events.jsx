@@ -29,35 +29,31 @@ const TIMELINE_TITLES = {
 const LOKI_VARIANTS = {
   tech: {
     name: 'Loki',
-    tag: 'L-1130 // TVA AGENT',
     image: '/assets/variant-tech-loki.jpg',
-    preview: 'Super Coder · CTF · Promptwar · Tech Quiz · Memocodic',
   },
   art: {
     name: 'Sylvie',
-    tag: 'S-404 // ENCHANTRESS',
     image: '/assets/variant-art-sylvie.jpg',
-    preview: 'UI/UX Design · Model Display · Drawing · Photography · Navin Vidyarthi',
   },
   robotics: {
     name: 'Boastful Loki',
-    tag: 'B-808 // FORGEMASTER',
     image: '/assets/variant-robotics-boastful.jpg',
-    preview: 'Robo War · Terranova · Line Follower · Robo Soccer · Lap Race',
   },
   gaming: {
     name: 'Kid Loki',
-    tag: 'K-902 // TRICKSTER',
     image: '/assets/variant-gaming-kid.jpg',
-    preview: 'Valorant · BGMI · E-Football · Free Fire · Chess',
   },
   arena: {
     name: 'Alligator Loki',
-    tag: 'A-007 // SWAMP KING',
     image: '/assets/variant-arena-alligator.jpg',
-    preview: 'Treasure Hunt · Table Tennis · Carrom · OnSpot Reel · Debate',
   },
 };
+
+function getCategoryFromHash() {
+  const queryPart = location.hash.split('?')[1] || '';
+  const divId = new URLSearchParams(queryPart).get('division')?.toLowerCase();
+  return realms.some((r) => r.id === divId) ? divId : '';
+}
 
 function TimelineIcon({ id }) {
   switch (id) {
@@ -112,30 +108,23 @@ function TimelineIcon({ id }) {
   }
 }
 
-function getDivisionIndexFromHash() {
-  const queryPart = location.hash.split('?')[1] || '';
-  const params = new URLSearchParams(queryPart);
-  const divId = params.get('division')?.toLowerCase();
-  if (!divId) return -1;
-  return realms.findIndex((r) => r.id === divId);
-}
-
 export default function Events({ standalone = false }) {
-  const [active, setActive] = useState(() => (standalone ? getDivisionIndexFromHash() : 0));
+  const [active, setActive] = useState(standalone ? -1 : 0);
   const [hovered, setHovered] = useState(null);
-  const [orbitPaused, setOrbitPaused] = useState(false);
-  const [stageUnlocked, setStageUnlocked] = useState(standalone);
-  const [scrollRatio, setScrollRatio] = useState(standalone ? 1 : 0);
+  const [stageUnlocked, setStageUnlocked] = useState(false);
+  const [scrollRatio, setScrollRatio] = useState(0);
 
   const [portalJump, setPortalJump] = useState(null);
   const [portalStage, setPortalStage] = useState(0);
   const [event, setEvent] = useState(null);
   const [registerTarget, setRegisterTarget] = useState(null);
   const [query, setQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(() =>
+    standalone ? getCategoryFromHash() : ''
+  );
   const [savedOnly, setSavedOnly] = useState(location.hash.includes('?saved'));
   const { saved, toggle } = useShortlist();
 
-  const buttons = useRef([]);
   const modal = useRef(null);
   const modalMotion = useRef(null);
   const trigger = useRef(null);
@@ -146,6 +135,7 @@ export default function Events({ standalone = false }) {
   const jumpTimerRef = useRef(null);
 
   const showTrail = standalone && !savedOnly;
+  const category = realms.find((realm) => realm.id === selectedCategory);
   const realm = realms[active];
   const focusIndex = hovered !== null ? hovered : active;
   const all = realms.flatMap((r, index) =>
@@ -157,18 +147,21 @@ export default function Events({ standalone = false }) {
       (!savedOnly || saved.includes(item[0])) &&
       item.join(' ').toLowerCase().includes(query.trim().toLowerCase())
   );
+  const highlightedCount = category
+    ? results.filter(({ realm: r }) => r.id === category.id).length
+    : 0;
 
-  // Scroll-scrub Loki throne video -> play continuously & reveal orbiting icons at scroll end
+  // Scroll-scrub Loki throne video -> play continuously & reveal Variant dock at scroll end (Home page)
   useEffect(() => {
     const video = videoRef.current;
     const track = scrollTrackRef.current;
-    if (!video) return;
+    if (standalone || !video) return;
 
     video.defaultMuted = true;
     video.muted = true;
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (standalone || reduced || !track) {
+    if (reduced || !track) {
       setStageUnlocked(true);
       setScrollRatio(1);
       video.play().catch(() => {});
@@ -224,7 +217,6 @@ export default function Events({ standalone = false }) {
         }
         if (video.readyState >= 1 && video.duration) {
           if (!video.paused) video.pause();
-          // Scrub entire 8s Loki video gradually across the long 500vh scroll track
           const targetTime = clamped * (video.duration * 0.92);
           if (Math.abs(video.currentTime - targetTime) > 0.03) {
             if (!seekBusy) {
@@ -262,12 +254,26 @@ export default function Events({ standalone = false }) {
       setSavedOnly(only);
       if (only) {
         setActive(-1);
+        setSelectedCategory('');
       } else if (standalone) {
-        setActive(getDivisionIndexFromHash());
+        setActive(-1);
+        const cat = getCategoryFromHash();
+        setSelectedCategory(cat);
       }
     };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
+  }, [standalone]);
+
+  // If navigated directly to #/events?division=<id> from a Variant card, scroll to first event
+  useEffect(() => {
+    if (!standalone) return;
+    const cat = getCategoryFromHash();
+    if (!cat) return;
+    const raf = requestAnimationFrame(() => {
+      selectCategory(cat, false);
+    });
+    return () => cancelAnimationFrame(raf);
   }, [standalone]);
 
   useEffect(() => {
@@ -276,7 +282,7 @@ export default function Events({ standalone = false }) {
     };
   }, []);
 
-  // Zero-lag TVA Time Door playback (no 60fps React re-render loop)
+  // Zero-lag TVA Time Door playback
   useEffect(() => {
     if (!portalJump) return;
     const previousOverflow = document.body.style.overflow;
@@ -316,7 +322,7 @@ export default function Events({ standalone = false }) {
       );
     }, panel);
     return () => ctx.revert();
-  }, [active, query, savedOnly, saved.length, showTrail]);
+  }, [standalone, active, query, savedOnly, saved.length, showTrail]);
 
   function closeEvent() {
     const motion = modalMotion.current;
@@ -398,7 +404,7 @@ export default function Events({ standalone = false }) {
     if (!target) return;
     if (standalone) {
       setSavedOnly(false);
-      setActive(idx);
+      selectCategory(target.id, false);
       return;
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -418,17 +424,23 @@ export default function Events({ standalone = false }) {
     setEvent({ item, realm: division });
   }
 
-  function switchTimeline(e, index) {
-    let next;
-    if (e.key === 'ArrowRight') next = (index + 1) % 5;
-    if (e.key === 'ArrowLeft') next = (index + 4) % 5;
-    if (e.key === 'Home') next = 0;
-    if (e.key === 'End') next = 4;
-    if (next !== undefined) {
-      e.preventDefault();
-      setActive(next);
-      buttons.current[next]?.focus();
+  function selectCategory(id, fromKeyboard) {
+    setSelectedCategory(id);
+    const firstEvent = panel.current?.querySelector(`[data-event-category="${id}"]`);
+    if (!firstEvent) return;
+
+    if (fromKeyboard) {
+      const button = firstEvent.matches('button') ? firstEvent : firstEvent.querySelector('button');
+      button?.focus({ preventScroll: true });
     }
+    const zoomControls = panel.current.querySelector('.trail-zoom');
+    const topInset = zoomControls
+      ? parseFloat(getComputedStyle(zoomControls).top) + zoomControls.offsetHeight
+      : document.querySelector('.site-nav')?.getBoundingClientRect().bottom ?? 0;
+    window.scrollTo({
+      top: window.scrollY + firstEvent.getBoundingClientRect().top - topInset - 12,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
   }
 
   return (
@@ -437,248 +449,112 @@ export default function Events({ standalone = false }) {
       className={`events-section ${standalone ? 'event-page' : ''}`}
       style={{ '--stone': realm?.color || '#82cca0' }}
     >
-      {/* Hidden preloader so Time Door transition video plays with zero lag */}
-      <video
-        src={TRANSITION_VIDEO}
-        preload="auto"
-        muted
-        playsInline
-        aria-hidden="true"
-        style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
-      />
-
-      {/* Scroll-Scrubbed Sticky Video Stage */}
-      <div
-        ref={scrollTrackRef}
-        className={`events-scroll-track ${standalone ? 'standalone-track' : ''}`}
-      >
-        <div className={`multiverse-stage ${stageUnlocked ? 'stage-unlocked' : 'stage-scrubbing'}`}>
+      {/* Home Page: Loki Scroll Stage + Post-Scroll Circular Variant Dock */}
+      {!standalone && (
+        <>
           <video
-            ref={videoRef}
-            className="events-bg-video"
-            src={EVENTS_VIDEO}
-            poster={EVENTS_POSTER}
-            loop
+            src={TRANSITION_VIDEO}
+            preload="auto"
             muted
             playsInline
-            preload="auto"
             aria-hidden="true"
-          >
-            <source src={EVENTS_VIDEO} type="video/mp4" />
-          </video>
-          <div className="events-video-scrim" aria-hidden="true" />
+            style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+          />
 
-          {/* Top Header */}
-          <header className="multiverse-header">
-            <div className="events-kicker">
-              <span aria-hidden="true" />
-              <span>{standalone ? 'EVENT EXPLORER' : 'EVENTS'}</span>
-              <span aria-hidden="true" />
-            </div>
-            <h2 className="multiverse-title">
-              THE MULTIVERSE OF <em>EVENTS</em>
-            </h2>
-            <p className="multiverse-meta">
-              {standalone
-                ? 'CHOOSE A ROTATING PORTAL TO ENTER ITS TIMELINE'
-                : stageUnlocked
-                ? 'CHOOSE YOUR VARIANT TO ENTER ITS EVENTS'
-                : 'SCROLL TO AWAKEN THE TIMELINES'}
-            </p>
-          </header>
-
-          {/* Scrub Progress Prompt (visible while scrolling before Variant circles unlock) */}
-          {!stageUnlocked && (
-            <div className="scrub-prompt" aria-hidden="true">
-              <span>SCROLL TO PLAY TIMELINE · {Math.round(scrollRatio * 100)}%</span>
-              <div className="scrub-bar">
-                <div className="scrub-bar-fill" style={{ transform: `scaleX(${scrollRatio})` }} />
-              </div>
-              <button
-                type="button"
-                className="scrub-jump-btn"
-                onClick={() => {
-                  const track = scrollTrackRef.current;
-                  if (track) {
-                    window.scrollTo({
-                      top: track.offsetTop + track.offsetHeight - window.innerHeight,
-                      behavior: 'smooth',
-                    });
-                  }
-                }}
+          <div ref={scrollTrackRef} className="events-scroll-track">
+            <div className={`multiverse-stage ${stageUnlocked ? 'stage-unlocked' : 'stage-scrubbing'}`}>
+              <video
+                ref={videoRef}
+                className="events-bg-video"
+                src={EVENTS_VIDEO}
+                poster={EVENTS_POSTER}
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-hidden="true"
               >
-                {standalone ? 'JUMP TO PORTALS ↓' : 'SKIP TO VARIANTS ↓'}
-              </button>
-            </div>
-          )}
+                <source src={EVENTS_VIDEO} type="video/mp4" />
+              </video>
+              <div className="events-video-scrim" aria-hidden="true" />
 
-          {/* Compact Circular Loki Variant Dock along the bottom (Home Page, appears ONLY after full scroll) */}
-          {!standalone && (
-            <div className={`variant-dock-wrap ${stageUnlocked ? 'revealed' : ''}`}>
-              <p className="variant-dock-kicker">CHOOSE YOUR VARIANT</p>
-              <div className="variant-dock-rail" aria-hidden="true" />
-              <div className="variant-dock" role="list" aria-label="Choose a Loki variant domain">
-                {realms.map((r, idx) => {
-                  const v = LOKI_VARIANTS[r.id];
-                  const isFocused = idx === focusIndex;
-                  return (
-                    <button
-                      key={r.id}
-                      type="button"
-                      role="listitem"
-                      className={`variant-orb-item ${isFocused ? 'active' : ''}`}
-                      style={{ '--gem': r.color }}
-                      onMouseEnter={() => setHovered(idx)}
-                      onMouseLeave={() => setHovered(null)}
-                      onClick={() => enterTimelineWithPortal(idx)}
-                      aria-label={`Choose ${v.name} — ${r.name} events`}
-                    >
-                      <span className="variant-orb-avatar">
-                        <img src={v.image} alt={v.name} loading="lazy" />
-                      </span>
-                      <strong className="variant-orb-domain">{r.name.toUpperCase()}</strong>
-                      <span className="variant-orb-char">{v.name.toUpperCase()}</span>
-                    </button>
-                  );
-                })}
+              <header className="multiverse-header">
+                <div className="events-kicker">
+                  <span aria-hidden="true" />
+                  <span>EVENTS</span>
+                  <span aria-hidden="true" />
+                </div>
+                <h2 className="multiverse-title">
+                  THE MULTIVERSE OF <em>EVENTS</em>
+                </h2>
+                <p className="multiverse-meta">
+                  {stageUnlocked
+                    ? 'CHOOSE YOUR VARIANT TO ENTER ITS EVENTS'
+                    : 'SCROLL TO AWAKEN THE TIMELINES'}
+                </p>
+              </header>
+
+              {!stageUnlocked && (
+                <div className="scrub-prompt" aria-hidden="true">
+                  <span>SCROLL TO PLAY TIMELINE · {Math.round(scrollRatio * 100)}%</span>
+                  <div className="scrub-bar">
+                    <div className="scrub-bar-fill" style={{ transform: `scaleX(${scrollRatio})` }} />
+                  </div>
+                  <button
+                    type="button"
+                    className="scrub-jump-btn"
+                    onClick={() => {
+                      const track = scrollTrackRef.current;
+                      if (track) {
+                        window.scrollTo({
+                          top: track.offsetTop + track.offsetHeight - window.innerHeight,
+                          behavior: 'smooth',
+                        });
+                      }
+                    }}
+                  >
+                    SKIP TO VARIANTS ↓
+                  </button>
+                </div>
+              )}
+
+              <div className={`variant-dock-wrap ${stageUnlocked ? 'revealed' : ''}`}>
+                <p className="variant-dock-kicker">CHOOSE YOUR VARIANT</p>
+                <div className="variant-dock-rail" aria-hidden="true" />
+                <div className="variant-dock" role="list" aria-label="Choose a Loki variant domain">
+                  {realms.map((r, idx) => {
+                    const v = LOKI_VARIANTS[r.id];
+                    const isFocused = idx === focusIndex;
+                    return (
+                      <button
+                        key={r.id}
+                        type="button"
+                        role="listitem"
+                        className={`variant-orb-item ${isFocused ? 'active' : ''}`}
+                        style={{ '--gem': r.color }}
+                        onMouseEnter={() => setHovered(idx)}
+                        onMouseLeave={() => setHovered(null)}
+                        onClick={() => enterTimelineWithPortal(idx)}
+                        aria-label={`Choose ${v.name} — ${r.name} events`}
+                      >
+                        <span className="variant-orb-avatar">
+                          <img src={v.image} alt={v.name} loading="lazy" />
+                        </span>
+                        <strong className="variant-orb-domain">{r.name.toUpperCase()}</strong>
+                        <span className="variant-orb-char">{v.name.toUpperCase()}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          )}
+          </div>
+        </>
+      )}
 
-          {/* Rotating Circular Timeline Icon Ring (Standalone Explorer only) */}
-          {standalone && (
-            <div className={`timeline-overlay-stage ${stageUnlocked ? 'revealed' : ''}`}>
-              <div className={`orbit-wheel ${orbitPaused ? 'paused' : ''}`}>
-                {realms.map((r, idx) => {
-                  const angle = idx * 72 - 90;
-                  const isActive = idx === focusIndex;
-                  return (
-                    <div
-                      key={r.id}
-                      className="orbit-spoke"
-                      style={{ '--spoke-angle': `${angle}deg` }}
-                    >
-                      <div className="orbit-slot">
-                        <button
-                          type="button"
-                          className={`timeline-orb-btn ${isActive ? 'active' : ''}`}
-                          style={{ '--gem': r.color }}
-                          onMouseEnter={() => {
-                            setHovered(idx);
-                            setOrbitPaused(true);
-                          }}
-                          onMouseLeave={() => {
-                            setHovered(null);
-                            setOrbitPaused(false);
-                          }}
-                          onFocus={() => setOrbitPaused(true)}
-                          onBlur={() => setOrbitPaused(false)}
-                          onClick={() => enterTimelineWithPortal(idx)}
-                          aria-label={`Enter ${TIMELINE_TITLES[r.id]} (${SUBTITLES[r.id]})`}
-                        >
-                          <div className="orb-upright">
-                            <span className="orb-ring" aria-hidden="true">
-                              <span className="orb-core">
-                                <TimelineIcon id={r.id} />
-                              </span>
-                            </span>
-                            <span className="orb-label">{r.name.toUpperCase()}</span>
-                            <span className="orb-hint">{SUBTITLES[r.id]}</span>
-                          </div>
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                className="explore-timelines-btn"
-                onClick={() => enterTimelineWithPortal(active === -1 ? 0 : active)}
-              >
-                <span>ENTER PORTAL</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          )}
-
-          {/* Bottom 5-Node Timeline Selector Bar (Standalone Explorer only) */}
-          {standalone && (
-            <div className={`timeline-bar-wrap ${stageUnlocked ? 'revealed' : ''}`}>
-              <div className="timeline-track-line" aria-hidden="true">
-                <span className="track-diamond" />
-                <span className="track-diamond" />
-                <span className="track-diamond" />
-                <span className="track-diamond" />
-              </div>
-              <div className="timeline-bar" role="tablist" aria-label="Choose a timeline">
-                {realms.map((r, i) => {
-                  const isSelected = i === active;
-                  return (
-                    <button
-                      ref={(el) => (buttons.current[i] = el)}
-                      key={r.id}
-                      role="tab"
-                      id={`stone-${r.id}`}
-                      aria-selected={isSelected}
-                      aria-controls="realm-events"
-                      tabIndex={isSelected || (active === -1 && i === 0) ? 0 : -1}
-                      onKeyDown={(e) => switchTimeline(e, i)}
-                      onMouseEnter={() => setHovered(i)}
-                      onMouseLeave={() => setHovered(null)}
-                      onClick={() => enterTimelineWithPortal(i)}
-                      className={`timeline-node ${isSelected ? 'selected' : ''}`}
-                      style={{ '--gem': r.color }}
-                    >
-                      <span className="node-icon-wrap" aria-hidden="true">
-                        <TimelineIcon id={r.id} />
-                      </span>
-                      <strong className="node-name">{r.name.toUpperCase()}</strong>
-                      <span className="node-sub">{SUBTITLES[r.id]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Standalone Event Explorer Content (kept out of Home page) */}
+      {/* Standalone Events Page (#/events): Subarna's Event Explorer & EventTrail */}
       {standalone && (
         <>
-          <div className="event-toolbar">
-            <label className="event-search">
-              <span aria-hidden="true">&#9906;</span>
-              <input
-                aria-label="Search events"
-                placeholder="Search your next challenge..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              {query && (
-                <button onClick={() => setQuery('')} aria-label="Clear search">
-                  &#215;
-                </button>
-              )}
-            </label>
-            <button
-              className={active === -1 ? 'filter-button on' : 'filter-button'}
-              aria-pressed={active === -1}
-              onClick={() => setActive(-1)}
-            >
-              ALL DIVISIONS
-            </button>
-            <button
-              className={savedOnly ? 'filter-button on' : 'filter-button'}
-              aria-pressed={savedOnly}
-              onClick={() => setSavedOnly(!savedOnly)}
-            >
-              MY MISSION <span>{saved.length}</span>
-            </button>
-          </div>
-
           <div
             ref={panel}
             id="realm-events"
@@ -712,8 +588,57 @@ export default function Events({ standalone = false }) {
                 <span>Select any event to register &amp; upload proof</span>
               </p>
             </div>
+
+            <div className="event-toolbar">
+              <label className="event-search">
+                <span aria-hidden="true">&#9906;</span>
+                <input
+                  aria-label="Search events"
+                  placeholder="Search your next challenge..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {query && (
+                  <button onClick={() => setQuery('')} aria-label="Clear search">
+                    &#215;
+                  </button>
+                )}
+              </label>
+              <button
+                className={savedOnly ? 'filter-button on' : 'filter-button'}
+                aria-pressed={savedOnly}
+                onClick={() => setSavedOnly(!savedOnly)}
+              >
+                MY MISSION <span>{saved.length}</span>
+              </button>
+              <div className="event-categories" role="group" aria-label="Event categories">
+                <span className="event-categories-label" aria-hidden="true">Categories</span>
+                <button
+                  type="button"
+                  className="event-category-button"
+                  aria-pressed={!selectedCategory}
+                  onClick={() => setSelectedCategory('')}
+                >
+                  All categories
+                </button>
+                {realms.map(({ id, name, color }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className="event-category-button"
+                    style={{ '--category-color': color }}
+                    aria-pressed={selectedCategory === id}
+                    onClick={(e) => selectCategory(id, e.detail === 0)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <p className="sr-only" role="status">
-              {results.length} events found
+              {category && `${highlightedCount} ${category.name} events highlighted. `}
+              {results.length} events shown
             </p>
 
             {showTrail ? (
@@ -722,6 +647,7 @@ export default function Events({ standalone = false }) {
                 saved={saved}
                 onOpen={openEvent}
                 filtered={Boolean(query.trim()) || active !== -1}
+                selectedCategory={selectedCategory}
               />
             ) : (
               <div className="event-grid">
@@ -729,6 +655,14 @@ export default function Events({ standalone = false }) {
                   <button
                     className="event-card"
                     key={item[0]}
+                    data-event-category={r.id}
+                    data-category-emphasis={
+                      selectedCategory
+                        ? selectedCategory === r.id
+                          ? 'highlighted'
+                          : 'dimmed'
+                        : undefined
+                    }
                     style={{ '--stone': r.color }}
                     onClick={(e) => openEvent(e, item, r)}
                   >
@@ -764,6 +698,7 @@ export default function Events({ standalone = false }) {
                     setQuery('');
                     setSavedOnly(false);
                     setActive(-1);
+                    setSelectedCategory('');
                   }}
                 >
                   EXPLORE ALL EVENTS &#8599;

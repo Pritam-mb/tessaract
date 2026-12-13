@@ -13,10 +13,6 @@
   height: 500vh;
   background: #040907;
 }
-.events-scroll-track.standalone-track {
-  height: auto;
-}
-
 /* ─── Full-Bleed Sticky Loki Throne Video Stage ────────────────── */
 .multiverse-stage {
   position: sticky;
@@ -32,12 +28,6 @@
   overflow: hidden;
   isolation: isolate;
 }
-.standalone-track .multiverse-stage {
-  position: relative;
-  height: auto;
-  min-height: 760px;
-}
-
 .events-bg-video {
   position: absolute;
   inset: 0;
@@ -601,6 +591,10 @@
   padding: 50px 6vw 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
+.event-page .realm-panel {
+  padding-top: 24px;
+  border-top: 0;
+}
 .realm-heading {
   display: flex;
   justify-content: space-between;
@@ -651,7 +645,7 @@
   padding: 20px 17px;
   color: #e0e5e7;
   cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform 0.2s, border-color 0.2s, filter 0.25s;
   display: flex;
   flex-direction: column;
   min-height: 245px;
@@ -831,14 +825,52 @@
   letter-spacing: 1px;
 }
 
-.event-toolbar {
-  max-width: 1400px;
-  margin: 30px auto 0;
-  padding: 0 6vw;
+.realm-panel .event-toolbar {
+  margin: 20px auto 0;
   display: flex;
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
+}
+.event-categories {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.event-categories-label {
+  margin-right: 4px;
+  color: #b3c9bd;
+  font-size: 13px;
+}
+.event-category-button {
+  --category-color: #a8e4ac;
+  min-height: 42px;
+  padding: 7px 13px;
+  border: 1px solid #ffffff29;
+  border-radius: 6px;
+  background: #0d1914;
+  color: #cae0d4;
+  cursor: pointer;
+  font-size: 13px;
+}
+.event-category-button:hover {
+  border-color: var(--category-color);
+}
+.event-category-button[aria-pressed='true'] {
+  background: var(--category-color);
+  border-color: var(--category-color);
+  color: #091611;
+}
+.event-category-button:focus-visible {
+  outline-offset: 2px;
+}
+.event-card[data-category-emphasis='highlighted'] {
+  border-color: var(--stone);
+}
+.event-card[data-category-emphasis='dimmed']:not(:is(:hover, :focus-visible)) {
+  filter: blur(2px) saturate(.35) brightness(.83);
 }
 .event-search {
   display: flex;

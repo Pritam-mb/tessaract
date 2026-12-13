@@ -190,7 +190,7 @@ function TrailZoom({ children }) {
   );
 }
 
-export default function EventTrail({ results, saved, onOpen, filtered }) {
+export default function EventTrail({ results, saved, onOpen, filtered, selectedCategory }) {
   const id = useId();
   const worlds = useRef(null);
   const resultNames = results.map(({ item }) => item[0]).join('|');
@@ -247,7 +247,13 @@ export default function EventTrail({ results, saved, onOpen, filtered }) {
         {results.map(({ item, realm, index, number }) => {
           const scene = (index * 5 + number - 1) % 6;
           return (
-            <article className="trail-stop" key={item[0]}>
+            <article
+              className="trail-stop"
+              key={item[0]}
+              data-event-category={realm.id}
+              data-category-emphasis={selectedCategory ? (selectedCategory === realm.id ? 'highlighted' : 'dimmed') : undefined}
+              style={{ '--category-color': realm.color }}
+            >
               <svg className="trail-vines" viewBox="0 0 1200 310" preserveAspectRatio="none" aria-hidden="true">
                 <use href={`#${id}-branches`} className="trail-glow" />
                 <use href={`#${id}-branches`} />
