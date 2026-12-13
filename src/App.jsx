@@ -8,6 +8,7 @@ import FestivalSections, { FestivalFooter } from './components/FestivalSections'
 import AccountPortal from './components/AccountPortal';
 import AdminDashboard from './components/AdminDashboard';
 import TimelinePage from './components/TimelinePage';
+import RegistrationPage from './components/RegistrationModal';
 import { AuthProvider } from './context/AuthContext';
 import { initThemeAudio } from './lib/themeAudio';
 import { useMotion } from './useMotion';
@@ -18,6 +19,7 @@ import './cursor.css';
 
 function parseRoute(hash) {
   if (hash.startsWith('#/events')) return { route: 'events', divisionId: null };
+  if (hash.startsWith('#/register')) return { route: 'register', divisionId: hash };
   if (hash.startsWith('#/timeline/')) {
     const divisionId = hash.slice('#/timeline/'.length).split('?')[0].toLowerCase();
     return { route: 'timeline', divisionId };
@@ -43,6 +45,7 @@ export default function App() {
       const next = parseRoute(location.hash);
       setNavState(next);
       if (next.route === 'events') document.title = 'Event Explorer | Tesseract 2.0';
+      else if (next.route === 'register') document.title = 'Event Registration | Tesseract 2.0';
       else if (next.route === 'account') document.title = 'My Tickets & Account | Tesseract 2.0';
       else if (next.route === 'admin') document.title = 'Organizer Verification Queue | Tesseract 2.0';
       else if (next.route !== 'timeline') document.title = 'Tesseract 2.0 | Into the Multiverse';
@@ -85,6 +88,8 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           {route === 'events' ? (
             <Events key="explorer" standalone />
+          ) : route === 'register' ? (
+            <RegistrationPage hash={divisionId} />
           ) : route === 'timeline' ? (
             <TimelinePage key={divisionId} divisionId={divisionId} />
           ) : route === 'account' ? (

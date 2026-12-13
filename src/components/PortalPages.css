@@ -911,3 +911,479 @@
   }
 }
 
+/* ─── Full-Screen Miss Minutes TemPad Registration Tab (#/register) ─── */
+.tempad-register-page {
+  width: 100%;
+  min-height: calc(100dvh - 80px);
+  padding: 106px clamp(12px, 2.2vw, 34px) 34px;
+  background:
+    radial-gradient(ellipse 65% 42% at 50% 8%, color-mix(in srgb, var(--stone) 14%, transparent), transparent 72%),
+    #050907;
+  display: flex;
+  flex-direction: column;
+}
+
+.tempad-reg-shell {
+  width: 100%;
+  max-width: 1580px;
+  margin: 0 auto;
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(82px, 8.5vw, 126px) 1fr;
+  border-radius: 14px;
+  padding: 4px;
+  background: linear-gradient(160deg, #9a8d7a 0%, #5c5346 48%, #3c362e 100%);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.85),
+    0 0 48px rgba(222, 128, 50, 0.14),
+    inset 0 1px 0 rgba(255, 246, 224, 0.45);
+}
+
+.tempad-reg-grip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 8px;
+  border-radius: 10px 0 0 10px;
+  border-right: 3px solid #231e18;
+  background: linear-gradient(90deg, #8f8473 0%, #6d6354 55%, #847968 100%);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 248, 232, 0.36),
+    inset -3px 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.tempad-reg-cap {
+  height: 18%;
+  min-height: 46px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #4b4338, #706658 55%, #3f382f);
+  border: 1px solid rgba(28, 22, 16, 0.7);
+}
+
+.tempad-reg-well {
+  position: relative;
+  flex: 1;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.tempad-reg-crescent {
+  width: 155%;
+  aspect-ratio: 1;
+  margin-right: -68%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 50%, #5c5345 0%, #3a342c 72%);
+  border: 7px solid #8ec8e8;
+  box-shadow:
+    0 0 16px rgba(126, 196, 238, 0.5),
+    inset 0 0 14px rgba(0, 0, 0, 0.72),
+    -4px 0 10px rgba(0, 0, 0, 0.55);
+}
+
+.tempad-reg-chassis {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 10px 10px 0;
+  padding: clamp(14px, 1.8vw, 24px) clamp(14px, 2vw, 28px) clamp(20px, 2.4vw, 28px);
+  background: linear-gradient(145deg, #c6bcb0 0%, #988e80 38%, #776e61 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 250, 240, 0.55),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.48);
+}
+
+.tempad-reg-stamp {
+  position: absolute;
+  right: 16px;
+  bottom: 6px;
+  font: 900 12px/1 'Orbitron', monospace;
+  letter-spacing: 3px;
+  color: rgba(45, 39, 32, 0.55);
+  text-shadow: 0 1px 0 rgba(255, 248, 235, 0.42);
+  pointer-events: none;
+}
+
+.tempad-reg-crt {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #070402;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.18) 3px
+    ),
+    linear-gradient(rgba(222, 128, 50, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(222, 128, 50, 0.12) 1px, transparent 1px);
+  background-size: 100% 3px, 22px 22px, 22px 22px;
+  border: 3px solid #16110b;
+  outline: 2px solid #d97c2f;
+  outline-offset: -6px;
+  padding: clamp(16px, 2vw, 26px);
+  color: #eb9344;
+  box-shadow:
+    inset 0 0 36px rgba(0, 0, 0, 0.9),
+    inset 0 0 22px rgba(222, 128, 50, 0.14);
+}
+
+.crt-reg-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px solid rgba(222, 128, 50, 0.45);
+}
+
+.crt-reg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #f3a154;
+}
+
+.crt-reg-dot {
+  width: 8px;
+  height: 8px;
+  background: #f09a4a;
+  box-shadow: 0 0 10px #f09a4a;
+}
+
+.crt-reg-top-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.crt-reg-file {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #d98236;
+}
+
+.crt-reg-close {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border: 1.5px solid #de8032;
+  background: rgba(14, 8, 3, 0.92);
+  color: #ffbd78;
+  padding: 7px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.crt-reg-close:hover {
+  background: #de8032;
+  color: #090502;
+}
+
+.crt-reg-layout {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(235px, 21vw, 290px) minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: start;
+}
+
+.crt-reg-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.crt-reg-miss-stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+}
+
+.crt-reg-glyphs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.crt-reg-glyphs span {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #de8032;
+  background: rgba(222, 128, 50, 0.25);
+  box-shadow: inset 2px 2px 0 #de8032;
+}
+
+.crt-reg-miss-img {
+  width: 175px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(222, 128, 50, 0.35));
+}
+
+.crt-reg-speech {
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(9, 5, 2, 0.92);
+  border: 1.5px solid #de8032;
+  box-shadow: 4px 4px 0 rgba(222, 128, 50, 0.34);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #ffc889;
+}
+
+.crt-reg-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 11px;
+  background: rgba(9, 5, 2, 0.9);
+  border: 1.5px solid rgba(222, 128, 50, 0.55);
+}
+.crt-reg-switcher label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.crt-reg-switcher label span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #d98236;
+}
+.crt-reg-switcher select {
+  width: 100%;
+  padding: 7px 9px;
+  background: #0d0703;
+  border: 1px solid rgba(222, 128, 50, 0.6);
+  color: #ffcf96;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+.crt-reg-switcher select:focus {
+  border-color: #ffba70;
+}
+
+.crt-reg-event-box {
+  padding: 10px 12px;
+  border: 1px dashed rgba(222, 128, 50, 0.45);
+  background: rgba(222, 128, 50, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.crt-reg-event-box > span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: #d98236;
+}
+.crt-reg-event-box > strong {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  color: #ffe2bb;
+}
+.crt-reg-fee-row {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(222, 128, 50, 0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+}
+.crt-reg-fee-row b {
+  font-family: 'Orbitron', monospace;
+  font-size: 15px;
+  color: #ffb85c;
+}
+
+.crt-reg-main {
+  background: rgba(9, 5, 2, 0.9);
+  border: 2px solid #de8032;
+  box-shadow: 5px 5px 0 rgba(222, 128, 50, 0.32);
+  padding: clamp(18px, 2.2vw, 28px);
+}
+
+.crt-reg-eyebrow {
+  margin: 0 0 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #d98236;
+}
+
+.crt-reg-title {
+  font-family: 'Rajdhani', 'Orbitron', sans-serif;
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 700;
+  color: #ffdaaa;
+  margin: 0 0 8px;
+}
+
+.crt-reg-desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #d8b594;
+  max-width: 780px;
+}
+
+/* Harmonize nested form/auth/payment UI inside the amber TemPad CRT */
+.tempad-reg-crt .portal-form label span,
+.tempad-reg-crt .reg-label {
+  font-family: 'Share Tech Mono', monospace;
+  color: #e5964a;
+}
+
+.tempad-reg-crt .portal-form input {
+  background: rgba(14, 8, 3, 0.92);
+  border: 1px solid rgba(222, 128, 50, 0.45);
+  color: #ffe7c7;
+}
+.tempad-reg-crt .portal-form input:focus {
+  border-color: #ffba70;
+}
+
+.tempad-reg-crt .tier-pill {
+  background: rgba(12, 7, 3, 0.9);
+  border: 1.5px solid rgba(222, 128, 50, 0.5);
+  color: #f3c48e;
+}
+.tempad-reg-crt .tier-pill strong {
+  color: #ffcf8f;
+}
+.tempad-reg-crt .tier-pill.selected {
+  background: #de8032;
+  border-color: #ffba70;
+  color: #090502;
+}
+.tempad-reg-crt .tier-pill.selected strong {
+  color: #090502;
+}
+
+.tempad-reg-crt .payment-amount-banner {
+  background: rgba(222, 128, 50, 0.1);
+  border-color: rgba(222, 128, 50, 0.65);
+}
+.tempad-reg-crt .payment-amount-banner span {
+  font-family: 'Share Tech Mono', monospace;
+  color: #e5964a;
+}
+.tempad-reg-crt .payment-amount-banner strong {
+  color: #ffcf8f;
+}
+
+.tempad-reg-crt .qr-box,
+.tempad-reg-crt .upload-dropzone,
+.tempad-reg-crt .reg-summary-box {
+  background: rgba(12, 7, 3, 0.88);
+  border-color: rgba(222, 128, 50, 0.48);
+}
+
+.tempad-reg-crt .auth-card.embedded {
+  background: rgba(12, 7, 3, 0.88);
+  border-color: rgba(222, 128, 50, 0.5);
+  padding: 20px;
+}
+
+.crt-submit-btn {
+  background: #de8032;
+  border: 2px solid #f2a25a;
+  color: #090502;
+  font-weight: 800;
+}
+.crt-submit-btn:hover:not(:disabled) {
+  background: #f59c4d;
+}
+
+.crt-reg-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px solid rgba(222, 128, 50, 0.45);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  color: #e68635;
+}
+.crt-reg-footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.crt-reg-tva-badge {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: #090502;
+  background: #de8032;
+  padding: 2px 10px;
+}
+
+@media (max-width: 920px) {
+  .tempad-reg-shell {
+    grid-template-columns: 1fr;
+  }
+  .tempad-reg-grip {
+    display: none;
+  }
+  .tempad-reg-chassis {
+    border-radius: 10px;
+  }
+  .crt-reg-layout {
+    grid-template-columns: 1fr;
+  }
+  .crt-reg-miss-stage {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .tempad-reg-crt {
+    padding: 12px;
+  }
+  .crt-reg-miss-img {
+    width: 135px;
+  }
+  .reg-summary-box {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { realms } from './eventData';
 import { useShortlist } from '../useShortlist';
-import RegistrationModal from './RegistrationModal';
 import './Events.css';
 import EventTrail from './EventTrail';
 
@@ -117,7 +116,6 @@ export default function Events({ standalone = false }) {
   const [portalJump, setPortalJump] = useState(null);
   const [portalStage, setPortalStage] = useState(0);
   const [event, setEvent] = useState(null);
-  const [registerTarget, setRegisterTarget] = useState(null);
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(() =>
     standalone ? getCategoryFromHash() : ''
@@ -818,7 +816,7 @@ export default function Events({ standalone = false }) {
                 onClick={() => {
                   const chosen = event;
                   setEvent(null);
-                  setRegisterTarget(chosen);
+                  location.hash = `#/register?division=${chosen.realm.id}&event=${encodeURIComponent(chosen.item[0])}`;
                 }}
               >
                 REGISTER IN THIS EVENT →
@@ -843,14 +841,6 @@ export default function Events({ standalone = false }) {
             </span>
           </div>
         </div>
-      )}
-
-      {registerTarget && (
-        <RegistrationModal
-          event={registerTarget.item}
-          realm={registerTarget.realm}
-          onClose={() => setRegisterTarget(null)}
-        />
       )}
     </section>
   );

@@ -2,7 +2,6 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { realms, getEventPricing } from './eventData';
 import { useShortlist } from '../useShortlist';
-import RegistrationModal from './RegistrationModal';
 import './TimelinePage.css';
 
 const TIMELINE_TITLES = {
@@ -21,7 +20,6 @@ export default function TimelinePage({ divisionId }) {
   const realm = realms[activeIndex] || realms[0];
   const [pageIndex, setPageIndex] = useState(0);
   const { saved, toggle } = useShortlist();
-  const [registerEvent, setRegisterEvent] = useState(null);
   const cardRef = useRef(null);
 
   const total = realm.events.length;
@@ -39,7 +37,6 @@ export default function TimelinePage({ divisionId }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (registerEvent) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         if (e.key === 'ArrowDown') e.preventDefault();
         setPageIndex((p) => (p + 1) % total);
@@ -51,7 +48,7 @@ export default function TimelinePage({ divisionId }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [total, registerEvent]);
+  }, [total]);
 
   useLayoutEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -254,7 +251,9 @@ export default function TimelinePage({ divisionId }) {
                   <button
                     type="button"
                     className="crt-register-btn"
-                    onClick={() => setRegisterEvent(item)}
+                    onClick={() => {
+                      location.hash = `#/register?division=${realm.id}&event=${encodeURIComponent(item[0])}`;
+                    }}
                   >
                     REGISTER IN THIS EVENT →
                   </button>
@@ -286,14 +285,6 @@ export default function TimelinePage({ divisionId }) {
           </span>
         </div>
       </div>
-
-      {registerEvent && (
-        <RegistrationModal
-          event={registerEvent}
-          realm={realm}
-          onClose={() => setRegisterEvent(null)}
-        />
-      )}
     </section>
   );
 }

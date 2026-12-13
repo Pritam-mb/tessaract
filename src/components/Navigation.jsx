@@ -43,6 +43,7 @@ export default function Navigation({ eventPage, route = 'home' }) {
     ['#about', 'What is Tesseract', false],
     ['#events', 'Timelines', false],
     ['#/events', 'Events', route === 'events'],
+    ['#/register', 'Register', route === 'register'],
     ['#faq', 'FAQ', false],
     ['#/account', 'My Tickets', route === 'account'],
   ];
