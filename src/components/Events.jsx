@@ -4,6 +4,7 @@ import { realms } from './eventData';
 import { useShortlist } from '../useShortlist';
 import RegistrationModal from './RegistrationModal';
 import './Events.css';
+import EventTrail from './EventTrail';
 
 const EVENTS_VIDEO = '/assets/tesseract_throne_wheel_timelines_HQ_v3.mp4';
 const EVENTS_POSTER = '/assets/events-throne-poster.png';
@@ -95,6 +96,7 @@ export default function Events({ standalone = false }) {
 
   const buttons = useRef([]);
   const modal = useRef(null);
+  const modalMotion = useRef(null);
   const trigger = useRef(null);
   const panel = useRef(null);
   const scrollTrackRef = useRef(null);
@@ -102,6 +104,7 @@ export default function Events({ standalone = false }) {
   const portalVideoRef = useRef(null);
   const jumpTimerRef = useRef(null);
 
+  const showTrail = standalone && !savedOnly;
   const realm = realms[active];
   const focusIndex = hovered !== null ? hovered : active;
   const all = realms.flatMap((r, index) =>
@@ -259,7 +262,7 @@ export default function Events({ standalone = false }) {
   }, [portalJump]);
 
   useLayoutEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (showTrail || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.event-card',
@@ -268,24 +271,46 @@ export default function Events({ standalone = false }) {
       );
     }, panel);
     return () => ctx.revert();
-  }, [active, query, savedOnly, saved.length]);
+  }, [active, query, savedOnly, saved.length, showTrail]);
 
-  useEffect(() => {
+  function closeEvent() {
+    const motion = modalMotion.current;
+    if (motion && motion.progress() > 0) {
+      motion.timeScale(1.8).reverse();
+    } else {
+      setEvent(null);
+    }
+  }
+
+  useLayoutEffect(() => {
     if (!event) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    modal.current?.querySelector('button')?.focus();
+    const dialog = modal.current;
+    dialog.querySelector('button')?.focus({ preventScroll: true });
     const ctx = gsap.context(() => {
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.fromTo(
-          modal.current,
-          { opacity: 0, y: 25, scale: 0.97 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out' }
-        );
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const source = trigger.current?.querySelector('.trail-brief');
+      if (!source) {
+        gsap.from(dialog, { opacity: 0, y: 25, scale: 0.97, duration: 0.35, ease: 'power3.out' });
+        return;
       }
+
+      const card = source.getBoundingClientRect();
+      const x = (card.left + card.width / 2 - window.innerWidth / 2) * 0.15;
+      const y = (card.top + card.height / 2 - window.innerHeight / 2) * 0.15;
+      modalMotion.current = gsap.timeline({ onReverseComplete: () => setEvent(null) })
+        .from(dialog.parentElement, { opacity: 0, duration: 0.3, ease: 'sine.out' })
+        .fromTo(dialog, { opacity: 0, scale: 0.92 }, {
+          motionPath: `M${x},${y} Q${x * 0.25},${y + 16} 0,0`,
+          opacity: 1,
+          scale: 1,
+          duration: 0.44,
+          ease: 'power2.out',
+        }, 0);
     });
     const key = (e) => {
-      if (e.key === 'Escape') setEvent(null);
+      if (e.key === 'Escape') closeEvent();
       if (e.key === 'Tab') {
         const nodes = [...modal.current.querySelectorAll('button,a[href],input')];
         const first = nodes[0];
@@ -302,10 +327,11 @@ export default function Events({ standalone = false }) {
     };
     document.addEventListener('keydown', key);
     return () => {
+      modalMotion.current = null;
       ctx.revert();
       document.body.style.overflow = previous;
       document.removeEventListener('keydown', key);
-      trigger.current?.focus();
+      trigger.current?.focus({ preventScroll: true });
     };
   }, [event]);
 
@@ -335,6 +361,11 @@ export default function Events({ standalone = false }) {
     jumpTimerRef.current = setTimeout(() => {
       finishPortalJump(idx);
     }, 3000);
+  }
+
+  function openEvent(e, item, division) {
+    trigger.current = e.currentTarget;
+    setEvent({ item, realm: division });
   }
 
   function switchTimeline(e, index) {
@@ -566,7 +597,7 @@ export default function Events({ standalone = false }) {
         role={active === -1 ? 'region' : 'tabpanel'}
         aria-labelledby={active === -1 ? 'all-realms-title' : `stone-${realm.id}`}
         tabIndex={0}
-        className="realm-panel"
+        className={showTrail ? 'realm-panel trail-panel' : 'realm-panel'}
       >
         <div className="realm-heading">
           <div>
@@ -597,32 +628,38 @@ export default function Events({ standalone = false }) {
           {results.length} events found
         </p>
 
-        <div className="event-grid">
-          {results.map(({ item, realm: r, number }) => (
-            <button
-              className="event-card"
-              key={item[0]}
-              style={{ '--stone': r.color }}
-              onClick={(e) => {
-                trigger.current = e.currentTarget;
-                setEvent({ item, realm: r });
-              }}
-            >
-              <div className="event-card-top">
-                <span>
-                  {r.id.slice(0, 3).toUpperCase()} / 0{number}
+        {showTrail ? (
+          <EventTrail
+            results={results}
+            saved={saved}
+            onOpen={openEvent}
+            filtered={Boolean(query.trim()) || active !== -1}
+          />
+        ) : (
+          <div className="event-grid">
+            {results.map(({ item, realm: r, number }) => (
+              <button
+                className="event-card"
+                key={item[0]}
+                style={{ '--stone': r.color }}
+                onClick={(e) => openEvent(e, item, r)}
+              >
+                <div className="event-card-top">
+                  <span>
+                    {r.id.slice(0, 3).toUpperCase()} / 0{number}
+                  </span>
+                  <span>{saved.includes(item[0]) ? '◆' : '↗'}</span>
+                </div>
+                <span className="event-category">{item[2]}</span>
+                <h4>{item[0]}</h4>
+                <p>{item[1]}</p>
+                <span className="event-open">
+                  {saved.includes(item[0]) ? 'IN YOUR MISSION' : 'VIEW & REGISTER'} <span>&#8599;</span>
                 </span>
-                <span>{saved.includes(item[0]) ? '◆' : '↗'}</span>
-              </div>
-              <span className="event-category">{item[2]}</span>
-              <h4>{item[0]}</h4>
-              <p>{item[1]}</p>
-              <span className="event-open">
-                {saved.includes(item[0]) ? 'IN YOUR MISSION' : 'VIEW & REGISTER'} <span>&#8599;</span>
-              </span>
-            </button>
-          ))}
-        </div>
+              </button>
+            ))}
+          </div>
+        )}
 
         {!results.length && (
           <div className="event-empty">
@@ -711,7 +748,7 @@ export default function Events({ standalone = false }) {
         <div
           className="event-modal-backdrop"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setEvent(null);
+            if (e.target === e.currentTarget) closeEvent();
           }}
         >
           <div
@@ -725,7 +762,7 @@ export default function Events({ standalone = false }) {
           >
             <button
               className="modal-close"
-              onClick={() => setEvent(null)}
+              onClick={closeEvent}
               aria-label="Close event details"
             >
               &#215;

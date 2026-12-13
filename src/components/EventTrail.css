@@ -1,0 +1,389 @@
+.realm-panel.trail-panel {
+  padding-inline: 0;
+  max-width: none;
+  scroll-margin-top: 90px;
+}
+
+.trail-panel .realm-heading,
+.trail-panel .event-empty {
+  max-width: 1400px;
+  padding-inline: 6vw;
+  margin-inline: auto;
+}
+
+.trail-panel .realm-heading h3 {
+  color: #eefff2;
+  font: 500 clamp(30px, 3.1vw, 56px)/1.2 Cinzel, Georgia, serif;
+  letter-spacing: .04em;
+}
+
+.trail-panel .realm-heading h3 span,
+.trail-panel .programme-note { color: #b6db95; }
+.trail-panel .realm-quote,
+.trail-panel .programme-note span { color: #b3c9bd; }
+
+.trail-view {
+  --trail-width: 1080px;
+  --trail-ease: cubic-bezier(.22, .75, .23, 1);
+  position: relative;
+  margin-top: 16px;
+}
+
+.trail-zoom {
+  position: sticky;
+  top: 96px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 max(12px, (100% - var(--trail-width)) / 2) 8px auto;
+  background: #031914f5;
+  border: 1px solid #76ae8e7d;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px #0005;
+}
+
+.trail-zoom button {
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: #ecfff2;
+  min-width: 42px;
+  min-height: 42px;
+  font: 21px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.trail-zoom span { font: 13px/1 monospace; vertical-align: middle; }
+.trail-zoom button:hover:enabled { background: #255638; }
+.trail-zoom button:disabled { opacity: .4; cursor: default; }
+
+.trail-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow-x: auto;
+  overflow-anchor: none;
+}
+
+/* Cover the viewport and any extra width available for panning at high zoom. */
+.trail-viewport::before,
+.trail-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  min-width: calc(min(100%, var(--trail-width)) * var(--trail-scale));
+  transition-property: none;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black min(32vw, 360px) calc(100% - 220px), transparent);
+}
+
+.trail-viewport::before {
+  background: #011c19 url('/assets/festival_background_1920x1080.png') center / 100% 100%;
+}
+
+.trail-viewport::after {
+  --forest-height: max(1300px, 150vw, min(150vw, 1.5 * var(--trail-width)) * var(--trail-scale));
+  background: url('/assets/event-forest.png') center top / auto var(--forest-height) repeat-y;
+  mask-image: linear-gradient(transparent, black min(40vw, 460px) calc(100% - 180px), transparent),
+    linear-gradient(transparent, black 8% 92%, transparent);
+  mask-size: 100% 100%, 100% var(--forest-height);
+  mask-composite: intersect;
+}
+
+.event-trail {
+  zoom: var(--trail-scale);
+  width: min(calc(100% * var(--trail-scale)), var(--trail-width));
+  transition-property: none;
+  margin-inline: auto;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f6fff8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.trail-definitions { position: absolute; }
+
+.trail-keeper {
+  --keeper-rise: 0;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1200 / 560;
+  overflow: hidden;
+}
+
+.trail-keeper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/ending_background_1920x1080.png') center / cover;
+  mask-image: radial-gradient(ellipse closest-side, black 38%, transparent 100%);
+}
+
+.trail-keeper svg {
+  /* Anchor the lower ends while the upper branches follow the palms. */
+  transform-origin: bottom;
+  transform: scaleY(calc(1 + .074 * var(--keeper-rise)));
+  mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent),
+    linear-gradient(transparent, black 12% 97%, transparent);
+  mask-composite: intersect;
+}
+
+.keeper-nebula {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .8;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse closest-side, black 38%, transparent 100%),
+    linear-gradient(transparent 15%, black 34%);
+  mask-composite: intersect;
+}
+
+/* Keep the hover target still as the cutout lifts. */
+.keeper-target {
+  position: absolute;
+  top: 4.1%;
+  left: 35.5%;
+  width: 29%;
+}
+
+.keeper-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The palms are 323 units above the base of the 1200-unit drawing. */
+  transform: translateY(calc(-100cqw * 323 / 1200 * .074 * var(--keeper-rise)));
+  filter: drop-shadow(0 8px 16px #00100bc9) drop-shadow(0 0 12px transparent);
+  transition: filter .45s var(--trail-ease);
+}
+
+.keeper-target:is(:hover, :active) .keeper-figure {
+  filter: brightness(1.15) drop-shadow(0 0 5px #c8ff8880) drop-shadow(0 0 18px #5affb396);
+}
+
+.trail-keeper svg,
+.trail-vines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.keeper-light {
+  fill: #e0ff93;
+  filter: blur(6px) drop-shadow(0 0 13px #a6ff27);
+}
+
+.keeper-spark,
+.trail-pulse {
+  stroke: #faffb2;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 17 4 4 12 1100;
+  filter: drop-shadow(0 0 4px #daff12);
+}
+
+.trail-worlds {
+  position: relative;
+  isolation: isolate;
+  mask-image: linear-gradient(transparent, black 2cqw calc(100% - 3cqw), transparent);
+}
+
+.trail-keeper + .trail-worlds { margin-top: -2cqw; }
+
+.trail-stop {
+  /* Keep card dimensions tied to the original 960px layout. */
+  --box-unit: min(1cqw, 9.6px);
+  position: relative;
+  isolation: isolate;
+}
+
+.trail-vines {
+  z-index: -1;
+  height: 100%;
+  /* Skip offscreen effects without estimating the height of the event text. */
+  content-visibility: auto;
+  overflow-clip-margin: 48px;
+}
+
+.trail-stop:nth-child(even) .trail-vines { transform: scaleX(-1); }
+.trail-stop:first-child .trail-vines {
+  mask-image: linear-gradient(transparent, #000 19%),
+    linear-gradient(90deg, #000 12%, transparent 20% 80%, #000 88%);
+}
+.trail-glow { filter: blur(4px); }
+
+.trail-event {
+  width: 100%;
+  min-height: 224px;
+  column-gap: calc(34cqw - 34 * var(--box-unit));
+  padding: 0 12% 0 3%;
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.trail-stop:nth-child(even) .trail-event {
+  flex-direction: row-reverse;
+  padding-inline: 12% 3%;
+}
+
+.trail-cloud {
+  flex: 1;
+  height: 224px;
+  transition: filter .55s var(--trail-ease);
+}
+
+/* Mask the sprite edges before applying the glow to its silhouette. */
+.trail-cloud::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: url('/assets/event-worlds.png') no-repeat;
+  background-position: inherit;
+  background-size: 200% 300%;
+  mask-image: linear-gradient(90deg, transparent, #000 4% 96%, transparent);
+  transition: transform .65s var(--trail-ease);
+}
+
+.trail-event:is(:hover, :focus-visible) .trail-cloud {
+  filter: brightness(1.12) drop-shadow(0 0 6px #cdff79db) drop-shadow(0 0 17px #4efb9e9e);
+}
+
+.trail-brief {
+  position: relative;
+  flex: 0 0 calc(34 * var(--box-unit));
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+  padding: calc(1.45 * var(--box-unit)) calc(3 * var(--box-unit));
+  margin-block: calc(1.6 * var(--box-unit));
+  background: linear-gradient(120deg, #06332bf5, #001811fa);
+  border: 1px solid #6fc7997a;
+  border-radius: calc(2.45 * var(--box-unit));
+  box-shadow: inset 0 5px 2.6cqw #16875336, 0 0 1.8cqw #14835b26;
+  transition: border-color .45s var(--trail-ease), box-shadow .45s var(--trail-ease);
+}
+
+.trail-division {
+  font: 500 10px/1.3 'Space Grotesk', sans-serif;
+  color: #b6db95;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+.trail-name {
+  text-transform: uppercase;
+  font: 500 max(22px, 2.35 * var(--box-unit))/1.15 Cinzel, Georgia, serif;
+  letter-spacing: .06em;
+  text-shadow: 0 0 .5em #afffda66;
+  text-wrap: balance;
+}
+
+.trail-name::after {
+  content: '';
+  display: inline-block;
+  height: 1px;
+  width: calc(3 * var(--box-unit));
+  margin-left: calc(1.2 * var(--box-unit));
+  vertical-align: middle;
+  background: linear-gradient(90deg, transparent, #efdda1, transparent);
+}
+
+.trail-summary {
+  color: #d4e3d9;
+  font-size: 15px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.trail-action {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  border: 1px solid #addecaab;
+  border-radius: .5em;
+  margin-top: .18em;
+  padding: .4em 1.3em;
+  font-size: 15px;
+  transition: background-color .35s, color .35s, border-color .35s;
+}
+
+.trail-event:is(:hover, :focus-visible) .trail-brief {
+  border-color: #cdff9a;
+  box-shadow: inset 0 0 40px #32896647, 0 0 28px #63e29f26;
+}
+
+.trail-event:focus-visible { outline-offset: -5px; }
+.trail-event:is(:hover, :focus-visible) .trail-action {
+  background: #bbef9a;
+  border-color: #bbef9a;
+  color: #06241d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .keeper-spark { animation: vine-current 5s linear infinite; }
+  .trail-pulse { animation: vine-current 8s linear infinite; }
+  .trail-stop:nth-child(even) .trail-pulse { animation-delay: -2.5s; }
+  .trail-event:is(:hover, :focus-visible) .trail-cloud::before {
+    transform: translateY(-5px) scale(1.035);
+  }
+  .trail-action > span {
+    transition: transform .45s var(--trail-ease);
+  }
+  .trail-event:is(:hover, :focus-visible) .trail-action > span {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes vine-current {
+  to { stroke-dashoffset: -1138; }
+}
+
+@media (max-width: 900px) {
+  .trail-zoom { top: 80px; }
+}
+
+@media (max-width: 800px) {
+  .trail-panel .programme-note { display: none; }
+}
+
+@container (max-width: 740px) {
+  .trail-stop .trail-event,
+  .trail-stop:nth-child(even) .trail-event {
+    flex-direction: column;
+    padding: 0 0 10px;
+  }
+
+  .trail-cloud {
+    flex: none;
+    width: min(86%, 380px);
+    height: min(43cqw, 188px);
+  }
+
+  .trail-brief {
+    flex: none;
+    width: min(80%, 380px, calc(94cqw / var(--trail-scale)));
+    margin: -2cqw 0 0;
+    padding: 14px 5%;
+    gap: 5px;
+    border-radius: 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .trail-name { font-size: 20px; overflow-wrap: anywhere; }
+  .trail-name::after { display: none; }
+  .trail-action { min-height: 38px; }
+}
