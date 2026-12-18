@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabaseClient';
 import { callEmailApi } from '../lib/apiClient';
 import AuthModal from './AuthModal';
+import DeskQrScanner from './DeskQrScanner';
 import './PortalPages.css';
 
 export default function AdminDashboard() {
@@ -11,6 +12,7 @@ export default function AdminDashboard() {
   const [signedUrls, setSignedUrls] = useState({});
   const [filter, setFilter] = useState('pending');
   const [search, setSearch] = useState('');
+  const [scannerOpen, setScannerOpen] = useState(true);
   const [fetching, setFetching] = useState(false);
   const [busyId, setBusyId] = useState(null);
   const [rejectTarget, setRejectTarget] = useState(null);
@@ -156,15 +158,185 @@ export default function AdminDashboard() {
     }
   }
 
+  async function handleCheckIn(reg, expectedEvent = '', explicitTicketCode = '') {
+    if (!supabase) {
+      return { ok: false, message: 'Supabase client is not configured.' };
+    }
+
+    const cleanCode = String(explicitTicketCode || reg?.ticket_code || '')
+      .trim()
+      .toUpperCase();
+    const targetReg =
+      reg ||
+      rows.find((item) => String(item.ticket_code || '').trim().toUpperCase() === cleanCode) ||
+      null;
+
+    setBusyId(targetReg?.id || cleanCode || 'checkin');
+    setFeedback({ type: '', text: '' });
+
+    try {
+      try {
+        const data = await callEmailApi({
+          type: 'checkin',
+          registrationId: targetReg?.id,
+          ticketCode: cleanCode,
+          expectedEvent,
+        });
+        const updatedReg = data?.registration;
+        if (updatedReg) {
+          setRows((prev) => {
+            const exists = prev.some((item) => item.id === updatedReg.id);
+            return exists
+              ? prev.map((item) => (item.id === updatedReg.id ? updatedReg : item))
+              : [updatedReg, ...prev];
+          });
+          setFeedback({
+            type: 'success',
+            text: `Checked in ${updatedReg.participant_name} (${updatedReg.ticket_code}) for ${updatedReg.event_name}. Re-entry is now locked.`,
+          });
+          return { ok: true, registration: updatedReg };
+        }
+      } catch (apiErr) {
+        // Authoritative JSON error from backend API (ignore Vite proxy 500 / 404 when server is offline)
+        if (apiErr?.data?.error) {
+          const errReg = apiErr.data?.registration || targetReg;
+          if (apiErr.data?.registration) {
+            setRows((prev) =>
+              prev.map((item) =>
+                item.id === apiErr.data.registration.id ? apiErr.data.registration : item
+              )
+            );
+          }
+          setFeedback({ type: 'error', text: apiErr.message });
+          return {
+            ok: false,
+            alreadyCheckedIn: Boolean(apiErr.data?.alreadyCheckedIn),
+            wrongEvent: Boolean(apiErr.data?.wrongEvent),
+            message: apiErr.message,
+            registration: errReg,
+          };
+        }
+        // Network / proxy error (backend offline) -> fall back to direct Supabase RLS atomic check-in
+      }
+
+      let resolvedReg = targetReg;
+      if (!resolvedReg && cleanCode) {
+        const { data: found, error: findErr } = await supabase
+          .from('registrations')
+          .select('*')
+          .eq('ticket_code', cleanCode)
+          .maybeSingle();
+        if (findErr) throw findErr;
+        resolvedReg = found;
+      }
+
+      if (!resolvedReg) {
+        const msg = cleanCode
+          ? `Ticket ${cleanCode} not found.`
+          : 'Registration record not found.';
+        setFeedback({ type: 'error', text: msg });
+        return { ok: false, message: msg };
+      }
+
+      if (resolvedReg.status !== 'confirmed') {
+        const msg = `Entry denied: ticket status is "${resolvedReg.status}", not confirmed.`;
+        setFeedback({ type: 'error', text: msg });
+        return { ok: false, message: msg, registration: resolvedReg };
+      }
+
+      const cleanGate = String(expectedEvent || '').trim();
+      if (
+        cleanGate &&
+        cleanGate.toLowerCase() !== String(resolvedReg.event_name || '').trim().toLowerCase()
+      ) {
+        const msg = `Wrong event gate: pass is for "${resolvedReg.event_name}", not "${cleanGate}".`;
+        setFeedback({ type: 'error', text: msg });
+        return { ok: false, wrongEvent: true, message: msg, registration: resolvedReg };
+      }
+
+      if (resolvedReg.checked_in_at) {
+        const msg = `Already checked in at ${new Date(resolvedReg.checked_in_at).toLocaleString()} by ${resolvedReg.checked_in_by || 'organizer'}. Second entry blocked.`;
+        setFeedback({ type: 'error', text: msg });
+        return { ok: false, alreadyCheckedIn: true, message: msg, registration: resolvedReg };
+      }
+
+      const { data: updated, error: updErr } = await supabase
+        .from('registrations')
+        .update({
+          checked_in_at: new Date().toISOString(),
+          checked_in_by: (user?.email || '').toLowerCase(),
+        })
+        .eq('id', resolvedReg.id)
+        .eq('status', 'confirmed')
+        .is('checked_in_at', null)
+        .select('*')
+        .maybeSingle();
+
+      if (updErr) {
+        if ((updErr.message || '').includes('checked_in_at')) {
+          throw new Error(
+            'Missing check-in database columns (checked_in_at / checked_in_by). Run the SQL in supabase/schema.sql in your Supabase SQL Editor.'
+          );
+        }
+        throw updErr;
+      }
+
+      if (!updated) {
+        const { data: latest } = await supabase
+          .from('registrations')
+          .select('*')
+          .eq('id', resolvedReg.id)
+          .maybeSingle();
+        if (latest) {
+          setRows((prev) => prev.map((item) => (item.id === latest.id ? latest : item)));
+        }
+        const msg = `Already checked in${latest?.checked_in_at ? ` at ${new Date(latest.checked_in_at).toLocaleString()}` : ''}. Second entry blocked.`;
+        setFeedback({ type: 'error', text: msg });
+        return {
+          ok: false,
+          alreadyCheckedIn: true,
+          message: msg,
+          registration: latest || resolvedReg,
+        };
+      }
+
+      setRows((prev) => {
+        const exists = prev.some((item) => item.id === updated.id);
+        return exists
+          ? prev.map((item) => (item.id === updated.id ? updated : item))
+          : [updated, ...prev];
+      });
+      setFeedback({
+        type: 'success',
+        text: `Checked in ${updated.participant_name} (${updated.ticket_code}) for ${updated.event_name}. Re-entry is now locked.`,
+      });
+      return { ok: true, registration: updated };
+    } catch (err) {
+      const msg = err?.message || 'Failed to complete check-in.';
+      setFeedback({ type: 'error', text: msg });
+      return { ok: false, message: msg, registration: targetReg };
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   const pendingCount = rows.filter((r) => r.status === 'pending').length;
   const confirmedCount = rows.filter((r) => r.status === 'confirmed').length;
+  const checkedInCount = rows.filter((r) => r.status === 'confirmed' && Boolean(r.checked_in_at)).length;
+  const readyCheckInCount = confirmedCount - checkedInCount;
   const rejectedCount = rows.filter((r) => r.status === 'rejected').length;
   const confirmedRevenue = rows
     .filter((r) => r.status === 'confirmed')
     .reduce((sum, r) => sum + (Number(r.amount_inr) || 0), 0);
 
   const visible = rows.filter((r) => {
-    if (filter !== 'all' && r.status !== filter) return false;
+    if (filter === 'checked_in') {
+      if (r.status !== 'confirmed' || !r.checked_in_at) return false;
+    } else if (filter === 'ready_checkin') {
+      if (r.status !== 'confirmed' || r.checked_in_at) return false;
+    } else if (filter !== 'all' && r.status !== filter) {
+      return false;
+    }
     const q = search.trim().toLowerCase();
     if (!q) return true;
     return [
@@ -180,6 +352,22 @@ export default function AdminDashboard() {
       .some((v) => v.toLowerCase().includes(q));
   });
 
+  const allSearchMatches = search.trim()
+    ? rows.filter((r) =>
+        [
+          r.participant_name,
+          r.participant_email,
+          r.event_name,
+          r.college,
+          r.team_name,
+          r.utr_number,
+          r.ticket_code,
+        ]
+          .filter(Boolean)
+          .some((v) => v.toLowerCase().includes(search.trim().toLowerCase()))
+      ).length
+    : 0;
+
   return (
     <section className="portal-page">
       <div className="portal-page-header">
@@ -192,9 +380,18 @@ export default function AdminDashboard() {
             <span className="account-email">{user.email}</span>
             <a className="portal-secondary-btn" href="#/account">MY ACCOUNT</a>
             {isAdmin && (
-              <button type="button" className="portal-secondary-btn" onClick={loadQueue}>
-                REFRESH QUEUE
-              </button>
+              <>
+                <button
+                  type="button"
+                  className={scannerOpen ? 'portal-primary-btn small' : 'portal-secondary-btn'}
+                  onClick={() => setScannerOpen((v) => !v)}
+                >
+                  {scannerOpen ? 'HIDE QR SCANNER' : 'OPEN QR SCANNER'}
+                </button>
+                <button type="button" className="portal-secondary-btn" onClick={loadQueue}>
+                  REFRESH QUEUE
+                </button>
+              </>
             )}
             <button type="button" className="portal-secondary-btn" onClick={signOut}>
               SIGN OUT
@@ -224,9 +421,13 @@ export default function AdminDashboard() {
           <div className="admin-stats">
             <div className="stat-card"><span>PENDING VERIFICATION</span><strong>{pendingCount}</strong></div>
             <div className="stat-card"><span>TICKETS ISSUED</span><strong>{confirmedCount}</strong></div>
-            <div className="stat-card"><span>REJECTED</span><strong>{rejectedCount}</strong></div>
+            <div className="stat-card"><span>CHECKED IN AT DESK</span><strong>{checkedInCount}</strong></div>
             <div className="stat-card"><span>VERIFIED COLLECTION</span><strong>₹{confirmedRevenue.toLocaleString('en-IN')}</strong></div>
           </div>
+
+          {scannerOpen && (
+            <DeskQrScanner rows={rows} onCheckIn={handleCheckIn} busyId={busyId} />
+          )}
 
           {feedback.text && <div className={`portal-alert ${feedback.type}`}>{feedback.text}</div>}
 
@@ -235,6 +436,8 @@ export default function AdminDashboard() {
               {[
                 ['pending', `Pending (${pendingCount})`],
                 ['confirmed', `Confirmed (${confirmedCount})`],
+                ['ready_checkin', `Ready for Entry (${readyCheckInCount})`],
+                ['checked_in', `Checked In (${checkedInCount})`],
                 ['rejected', `Rejected (${rejectedCount})`],
                 ['all', `All (${rows.length})`],
               ].map(([key, label]) => (
@@ -260,13 +463,43 @@ export default function AdminDashboard() {
           {fetching ? (
             <div className="portal-empty">Loading payment screenshots...</div>
           ) : visible.length === 0 ? (
-            <div className="portal-empty">No registrations matching this filter.</div>
+            <div className="portal-empty">
+              <p>No registrations matching this filter.</p>
+              {search.trim() && filter !== 'all' && allSearchMatches > 0 && (
+                <button
+                  type="button"
+                  className="portal-primary-btn small"
+                  onClick={() => setFilter('all')}
+                >
+                  SHOW {allSearchMatches} MATCH{allSearchMatches === 1 ? '' : 'ES'} IN ALL REGISTRATIONS
+                </button>
+              )}
+            </div>
           ) : (
             <div className="admin-queue">
               {visible.map((reg) => {
                 const thumbUrl = signedUrls[reg.proof_path];
-                return (
-                  <article key={reg.id} className={`queue-card status-${reg.status}`}>
+                const allSearchMatches = search.trim()
+    ? rows.filter((r) =>
+        [
+          r.participant_name,
+          r.participant_email,
+          r.event_name,
+          r.college,
+          r.team_name,
+          r.utr_number,
+          r.ticket_code,
+        ]
+          .filter(Boolean)
+          .some((v) => v.toLowerCase().includes(search.trim().toLowerCase()))
+      ).length
+    : 0;
+
+  return (
+                  <article
+                    key={reg.id}
+                    className={`queue-card status-${reg.status}${reg.checked_in_at ? ' is-checked-in' : ''}`}
+                  >
                     <div className="queue-proof-col">
                       {reg.proof_path === 'free-entry' ? (
                         <div className="proof-free">FREE ENTRY</div>
@@ -300,6 +533,16 @@ export default function AdminDashboard() {
                         <div><span>AMOUNT</span><strong>{reg.amount_inr === 0 ? 'FREE' : `₹${reg.amount_inr}`}</strong></div>
                         <div><span>UTR / REF</span><strong>{reg.utr_number || 'Not entered'}</strong></div>
                         {reg.ticket_code && <div><span>TICKET CODE</span><strong>{reg.ticket_code}</strong></div>}
+                        {reg.status === 'confirmed' && (
+                          <div>
+                            <span>VENUE ENTRY</span>
+                            <strong className={reg.checked_in_at ? 'entry-used-text' : 'entry-pending-text'}>
+                              {reg.checked_in_at
+                                ? `Checked in · ${new Date(reg.checked_in_at).toLocaleTimeString()}`
+                                : 'Not checked in yet'}
+                            </strong>
+                          </div>
+                        )}
                       </div>
                       {reg.admin_note && <p className="reject-reason">Reason: {reg.admin_note}</p>}
                     </div>
@@ -357,9 +600,30 @@ export default function AdminDashboard() {
                         </>
                       )}
                       {reg.status === 'confirmed' && (
-                        <span className="issued-note">
-                          Ticket sent by {reg.reviewed_by || 'organizer'}
-                        </span>
+                        <>
+                          {reg.checked_in_at ? (
+                            <div className="checkin-locked-box">
+                              <span className="checkin-locked-badge">CHECKED IN ✓</span>
+                              <small>
+                                Entered at {new Date(reg.checked_in_at).toLocaleString()}
+                                {reg.checked_in_by ? ` · ${reg.checked_in_by}` : ''}
+                              </small>
+                              <em>Duplicate entry blocked</em>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              className="portal-primary-btn small"
+                              disabled={busyId === reg.id}
+                              onClick={() => handleCheckIn(reg)}
+                            >
+                              {busyId === reg.id ? 'CHECKING IN...' : 'CHECK IN ENTRY ✓'}
+                            </button>
+                          )}
+                          <span className="issued-note">
+                            Ticket sent by {reg.reviewed_by || 'organizer'}
+                          </span>
+                        </>
                       )}
                     </div>
                   </article>

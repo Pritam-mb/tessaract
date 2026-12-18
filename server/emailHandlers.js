@@ -337,21 +337,45 @@ export async function handleEmail(req, res) {
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) return sendJson(res, 401, { error: 'Unauthorized' });
 
-    const { registrationId, reason } = payload;
-    if (!registrationId || !['submitted', 'ticket', 'rejected'].includes(type)) {
+    const { registrationId, ticketCode: rawTicketCode, expectedEvent, reason } = payload;
+    const cleanTicketCode = String(rawTicketCode || '').trim().toUpperCase();
+    if (!['submitted', 'ticket', 'rejected', 'checkin'].includes(type)) {
       return sendJson(res, 400, { error: 'Invalid request payload' });
     }
-
-    const dbReader = adminClient || userClient;
-    const { data: reg, error: regErr } = await dbReader
-      .from('registrations')
-      .select('*')
-      .eq('id', registrationId)
-      .single();
-
-    if (regErr || !reg) return sendJson(res, 404, { error: 'Registration not found' });
+    if (type !== 'checkin' && !registrationId) {
+      return sendJson(res, 400, { error: 'Invalid request payload' });
+    }
+    if (type === 'checkin' && !registrationId && !cleanTicketCode) {
+      return sendJson(res, 400, { error: 'Missing registrationId or ticketCode for check-in' });
+    }
 
     const callerEmail = (userData.user.email || '').toLowerCase();
+    const dbReader = adminClient || userClient;
+
+    if (type !== 'submitted') {
+      let isAuthorizedAdmin = ADMIN_EMAILS.includes(callerEmail);
+      if (!isAuthorizedAdmin) {
+        const { data: rpcAdmin } = await userClient.rpc('is_organizer');
+        isAuthorizedAdmin = Boolean(rpcAdmin);
+      }
+      if (!isAuthorizedAdmin) {
+        return sendJson(res, 403, { error: 'Organizer authorization required' });
+      }
+    }
+
+    let regQuery = dbReader.from('registrations').select('*');
+    if (registrationId) {
+      regQuery = regQuery.eq('id', registrationId);
+    } else {
+      regQuery = regQuery.eq('ticket_code', cleanTicketCode);
+    }
+    const { data: reg, error: regErr } = await regQuery.maybeSingle();
+
+    if (regErr || !reg) {
+      return sendJson(res, 404, {
+        error: cleanTicketCode ? `Ticket ${cleanTicketCode} not found` : 'Registration not found',
+      });
+    }
 
     if (type === 'submitted') {
       if (reg.user_id !== userData.user.id) {
@@ -375,13 +399,70 @@ export async function handleEmail(req, res) {
       return sendJson(res, 200, { ok: true, mail });
     }
 
-    let isAuthorizedAdmin = ADMIN_EMAILS.includes(callerEmail);
-    if (!isAuthorizedAdmin) {
-      const { data: rpcAdmin } = await userClient.rpc('is_organizer');
-      isAuthorizedAdmin = Boolean(rpcAdmin);
-    }
-    if (!isAuthorizedAdmin) {
-      return sendJson(res, 403, { error: 'Organizer authorization required' });
+    if (type === 'checkin') {
+      if (reg.status !== 'confirmed') {
+        return sendJson(res, 409, {
+          error: `Entry denied: ticket status is "${reg.status}", not confirmed.`,
+          registration: reg,
+        });
+      }
+      const cleanExpectedEvent = String(expectedEvent || '').trim();
+      if (
+        cleanExpectedEvent &&
+        cleanExpectedEvent.toLowerCase() !== String(reg.event_name || '').trim().toLowerCase()
+      ) {
+        return sendJson(res, 409, {
+          error: `Wrong event gate: this ticket is for "${reg.event_name}", not "${cleanExpectedEvent}".`,
+          wrongEvent: true,
+          registration: reg,
+        });
+      }
+      if (reg.checked_in_at) {
+        return sendJson(res, 409, {
+          error: `Already checked in at ${new Date(reg.checked_in_at).toLocaleString()} by ${reg.checked_in_by || 'organizer'}. Second entry blocked.`,
+          alreadyCheckedIn: true,
+          registration: reg,
+        });
+      }
+
+      // Atomic conditional update so two simultaneous scans cannot check in twice
+      const { data: updated, error: updErr } = await dbReader
+        .from('registrations')
+        .update({
+          checked_in_at: new Date().toISOString(),
+          checked_in_by: callerEmail,
+        })
+        .eq('id', reg.id)
+        .eq('status', 'confirmed')
+        .is('checked_in_at', null)
+        .select('*')
+        .maybeSingle();
+
+      if (updErr) {
+        const msg = updErr.message || 'Failed to update check-in status';
+        if (msg.includes('checked_in_at')) {
+          return sendJson(res, 500, {
+            error:
+              'Database is missing check-in columns (checked_in_at / checked_in_by). Run the SQL in supabase/schema.sql first.',
+          });
+        }
+        return sendJson(res, 500, { error: msg });
+      }
+
+      if (!updated) {
+        const { data: latest } = await dbReader
+          .from('registrations')
+          .select('*')
+          .eq('id', reg.id)
+          .maybeSingle();
+        return sendJson(res, 409, {
+          error: `Already checked in${latest?.checked_in_at ? ` at ${new Date(latest.checked_in_at).toLocaleString()}` : ''}. Second entry blocked.`,
+          alreadyCheckedIn: true,
+          registration: latest || reg,
+        });
+      }
+
+      return sendJson(res, 200, { ok: true, registration: updated });
     }
 
     if (type === 'ticket') {

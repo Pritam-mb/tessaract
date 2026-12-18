@@ -51,11 +51,14 @@ create table if not exists public.registrations (
   admin_note text,
   reviewed_by text,
   reviewed_at timestamptz,
+  checked_in_at timestamptz,
+  checked_in_by text,
   created_at timestamptz not null default now()
 );
 
 create index if not exists idx_registrations_user on public.registrations(user_id, created_at desc);
 create index if not exists idx_registrations_status on public.registrations(status, created_at asc);
+create index if not exists idx_registrations_ticket_code on public.registrations(ticket_code);
 
 alter table public.registrations enable row level security;
 
@@ -122,3 +125,9 @@ grant select, insert, update, delete on public.email_otps to service_role;
 
 -- EXAMPLE: After running this script, add your organizer email(s):
 -- insert into public.admin_emails (email) values ('tesseract.2k26@gmail.com');
+
+-- 5. Migration helper if table already exists: add event-day check-in columns
+alter table public.registrations add column if not exists checked_in_at timestamptz;
+alter table public.registrations add column if not exists checked_in_by text;
+create index if not exists idx_registrations_ticket_code on public.registrations(ticket_code);
+notify pgrst, 'reload schema';

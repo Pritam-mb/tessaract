@@ -17,7 +17,10 @@ export async function callEmailApi(body) {
   });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok || data?.error) {
-    throw new Error(data?.error || `Backend error (${resp.status})`);
+    const err = new Error(data?.error || `Backend error (${resp.status})`);
+    err.status = resp.status;
+    err.data = data;
+    throw err;
   }
   return data;
 }

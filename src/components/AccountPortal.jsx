@@ -28,10 +28,15 @@ function TicketPassCard({ reg }) {
       <div className="ticket-pass-left">
         <div className="ticket-pass-top">
           <span>{division ? `${division.name.toUpperCase()} DIVISION` : 'TESSERACT 2.0'}</span>
-          <span className="ticket-verified">CONFIRMED PASS</span>
+          <span className={reg.checked_in_at ? 'ticket-used-badge' : 'ticket-verified'}>
+            {reg.checked_in_at ? 'CHECKED IN ✓' : 'CONFIRMED PASS'}
+          </span>
         </div>
         <h4>{reg.event_name}</h4>
-        <p className="ticket-tier">{reg.tier_label} · {reg.amount_inr === 0 ? 'FREE ENTRY' : `₹${reg.amount_inr} PAID`}</p>
+        <p className="ticket-tier">
+          {reg.tier_label} · {reg.amount_inr === 0 ? 'FREE ENTRY' : `₹${reg.amount_inr} PAID`}
+          {reg.checked_in_at ? ` · Entered ${new Date(reg.checked_in_at).toLocaleString()}` : ''}
+        </p>
         <div className="ticket-meta-grid">
           <div>
             <span>PARTICIPANT</span>
@@ -55,7 +60,7 @@ function TicketPassCard({ reg }) {
       </div>
       <div className="ticket-pass-right">
         {qrUrl && <img src={qrUrl} alt={`QR pass for ${reg.ticket_code}`} className="ticket-qr" />}
-        <span>SHOW AT VENUE</span>
+        <span>{reg.checked_in_at ? 'ENTRY RECORDED' : 'SHOW AT VENUE'}</span>
       </div>
     </article>
   );

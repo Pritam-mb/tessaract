@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  const checkAdminStatus = useCallback(async (activeUser) => {
+  const checkAdminStatus = useCallback(async (activeUser, isCurrent = () => true) => {
     if (!activeUser || !supabase) {
       setIsAdmin(false);
       return false;
@@ -18,14 +18,14 @@ export function AuthProvider({ children }) {
       const { data, error } = await supabase.rpc('is_organizer');
       if (!error && typeof data === 'boolean') {
         const allowed = data || ADMIN_EMAIL_HINTS.includes(email);
-        setIsAdmin(allowed);
+        if (isCurrent()) setIsAdmin(allowed);
         return allowed;
       }
     } catch {
       // Fallback to env hint if RPC is not deployed yet
     }
     const hintMatch = ADMIN_EMAIL_HINTS.includes(email);
-    setIsAdmin(hintMatch);
+    if (isCurrent()) setIsAdmin(hintMatch);
     return hintMatch;
   }, []);
 
@@ -34,25 +34,33 @@ export function AuthProvider({ children }) {
       setLoading(false);
       return;
     }
-    let mounted = true;
-
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!mounted) return;
-      const currentUser = data?.session?.user ?? null;
-      setUser(currentUser);
-      await checkAdminStatus(currentUser);
-      if (mounted) setLoading(false);
-    });
-
-    const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    let revision = 0;
+    let timer;
+    let activeUserId;
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       const nextUser = session?.user ?? null;
       setUser(nextUser);
-      await checkAdminStatus(nextUser);
-      setLoading(false);
+      if (event === 'TOKEN_REFRESHED' && nextUser && activeUserId === nextUser.id) return;
+      activeUserId = nextUser?.id;
+      const current = ++revision;
+      clearTimeout(timer);
+      if (!nextUser) {
+        setIsAdmin(false);
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      setIsAdmin(false);
+      // Supabase delivers INITIAL_SESSION and refresh events while holding its auth lock.
+      timer = setTimeout(async () => {
+        await checkAdminStatus(nextUser, () => current === revision);
+        if (current === revision) setLoading(false);
+      }, 0);
     });
 
     return () => {
-      mounted = false;
+      revision++;
+      clearTimeout(timer);
       listener?.subscription?.unsubscribe();
     };
   }, [checkAdminStatus]);
